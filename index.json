@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-28T19:26:12Z",
+ "updatedAt": "2026-11-28T19:26:59Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -655,8 +655,8 @@
    "file": "packs/arabic-g9-s1.json",
    "count": 47,
    "v": 1,
-   "bytes": 354699,
-   "sha256": "c346da83860dc51e07c61ef839efe07037d9238c3848d0da2c905ee45c81bbda",
+   "bytes": 354979,
+   "sha256": "84e70d99db7dcf2039755b32a6a8aa58c7babde69d43c84eea7ced8ce4f2cc9c",
    "reviewed": true,
    "images": "none"
   },
