@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T07:49:40Z",
+ "updatedAt": "2026-11-29T07:52:26Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -149,8 +149,8 @@
    "file": "packs/arabic-g12-s2-mufeed.json",
    "count": 17,
    "v": 1,
-   "bytes": 93371,
-   "sha256": "c6be8d28b0e9ab595391ae0c6a23b5221588808a932660efc7cb30a3c9c7239e",
+   "bytes": 265892,
+   "sha256": "3cf48cc6ba859769ea68314bac045a5867cc3d2487df5ee56715b26b8cbf1d99",
    "reviewed": true,
    "images": "none",
    "title": "المفيد"
@@ -391,8 +391,8 @@
    "file": "packs/biology-g11-s1.json",
    "count": 25,
    "v": 1,
-   "bytes": 248400,
-   "sha256": "281ce726d086389c38fa51cbba2c518ed6be5233f5dc2f46e26df326f02a3697",
+   "bytes": 263650,
+   "sha256": "c5974df0c77652efff81dcefc52171f4a6f5698928a5ad5efde22fd6a1d8da06",
    "reviewed": true,
    "images": "none"
   },
@@ -1135,8 +1135,8 @@
    "file": "packs/islamic-g10-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 156020,
-   "sha256": "58f5471b255ce6bb2c2cad156eb742dbf17d64e38c877b3557642dfca3b1491d",
+   "bytes": 159447,
+   "sha256": "1023a97c1c207021105bb937aa404d24f9ceb2dd278534a960b19663be99a4a5",
    "reviewed": true,
    "images": "none"
   },
