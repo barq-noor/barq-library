@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T09:10:55Z",
+ "updatedAt": "2026-11-29T09:23:52Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -84,8 +84,8 @@
    "file": "packs/arabic-g11-s1.json",
    "count": 32,
    "v": 1,
-   "bytes": 178269,
-   "sha256": "364811c08209220ffac33806533ea0160c867c16cf14552edbc158230506397b",
+   "bytes": 448909,
+   "sha256": "c02040010cc99700628b6bdf2e532279719b0c90d342c132f2ed536eae9cc2ed",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس"
@@ -377,10 +377,10 @@
    "grade": "الصف العاشر",
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/biology-g10-s2.json",
-   "count": 19,
+   "count": 11,
    "v": 1,
-   "bytes": 159445,
-   "sha256": "baf56831941ed1663069a15bbd485af08d983b4660a1e03aac45e5e00665a972",
+   "bytes": 142970,
+   "sha256": "81f43e66a4b823e1b0390fcf22515ccafd479e8f51b33302a54b0ad0fb553a73",
    "reviewed": true,
    "images": "none"
   },
@@ -953,10 +953,10 @@
    "grade": "الصف الحادي عشر",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/ict-g11-s1.json",
-   "count": 14,
+   "count": 20,
    "v": 1,
-   "bytes": 107515,
-   "sha256": "b368b8cc66f31a81c4d945fa14c350e340f11e97dd27727c55243060cca93b96",
+   "bytes": 164259,
+   "sha256": "b7b4bb5b93fea0085f6de6bcd4de78876d95a07402df86d4869605ff665658ad",
    "reviewed": true,
    "images": "none"
   },
@@ -1303,8 +1303,8 @@
    "file": "packs/islamic-g9-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 224020,
-   "sha256": "5ec69f2a99ab59420da5712aa4d43cbea9b02165adeac367f4e1a56bd31bd076",
+   "bytes": 277273,
+   "sha256": "fdb84d9264ca89f495885abdc34e6aeb6ae3d5de5155c85c5286136ee9b0633d",
    "reviewed": true,
    "images": "none"
   },
@@ -1681,10 +1681,10 @@
    "grade": "الصف التاسع",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g9-s1.json",
-   "count": 32,
+   "count": 53,
    "v": 1,
-   "bytes": 267758,
-   "sha256": "59ea4d1e5f718f85013ab14db40a577bde7ce96d0893d90d8f065057ed2d0d39",
+   "bytes": 462703,
+   "sha256": "164b2402bb75a35b6704ec7f4af745f7a51a10b6f55c72df4221a462fa947724",
    "reviewed": true,
    "images": "none"
   },
@@ -1971,8 +1971,8 @@
    "file": "packs/science-g8-s1.json",
    "count": 45,
    "v": 1,
-   "bytes": 322412,
-   "sha256": "368fa93a8dea014ba8d81574d9a8c9d252226507fb219e0e8783f0a3ea741386",
+   "bytes": 500794,
+   "sha256": "a081974b75a058ba5d893c04b825ba9a0c12c3253301fa243dbe9f00c7fa0cb6",
    "reviewed": true,
    "images": "none"
   },
