@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T11:39:33Z",
+ "updatedAt": "2026-11-29T11:47:20Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -175,8 +175,8 @@
    "file": "packs/arabic-g5-s1.json",
    "count": 54,
    "v": 1,
-   "bytes": 418769,
-   "sha256": "1c4fa12db496364a58a391b1f4b25f0f83156d3c2830fc1306993ff3ef33ea52",
+   "bytes": 433583,
+   "sha256": "b320342753d346c4fab63a94e89b6269eab39a872fdd366d12c04850ee01deca",
    "reviewed": true,
    "images": "none"
   },
@@ -211,8 +211,8 @@
    "file": "packs/arabic-g6-s2.json",
    "count": 51,
    "v": 1,
-   "bytes": 355289,
-   "sha256": "c1184c4fcf9078b6ace6714139596c83c0f00ddb380d764632a64310b0f1a662",
+   "bytes": 400914,
+   "sha256": "315833fc92af9967c8667cee47010ad10d97576c1390dcf790c01300d0aeb920",
    "reviewed": true,
    "images": "none"
   },
@@ -271,8 +271,8 @@
    "file": "packs/arabic-g9-s1.json",
    "count": 47,
    "v": 1,
-   "bytes": 518804,
-   "sha256": "5017ba8a6d05a748e634b3b20b807e873e33c4fb3f8bf964b3e64d54341d7978",
+   "bytes": 612619,
+   "sha256": "ce32e3a3c0a1ad6958d95c0fbfc5f50b6a20b29650e27ef5d464e382bac56830",
    "reviewed": true,
    "images": "none"
   },
@@ -679,8 +679,8 @@
    "file": "packs/english-g12-insights3-wb.json",
    "count": 57,
    "v": 1,
-   "bytes": 308275,
-   "sha256": "b0f2f9d191fd62132bb90799bf1054db33bba35497a30691f17c07f152d36786",
+   "bytes": 320452,
+   "sha256": "e4e05b145d597a8b5665f6ca64b4930a6882076b761e1efcb4e76e60bc8fef60",
    "reviewed": true,
    "images": "none"
   },
@@ -991,8 +991,8 @@
    "file": "packs/ict-g12-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 182839,
-   "sha256": "ffc950b439db36212a02bc46a3e1fc5e9bcfbc0cf2003b0576e1ceb36e9b3249",
+   "bytes": 183054,
+   "sha256": "726e6208d31ef202879e2d40cedebf69f345b6e53581c63563c09a251041c5a9",
    "reviewed": true,
    "images": "none"
   },
@@ -1171,8 +1171,8 @@
    "file": "packs/islamic-g12-s1.json",
    "count": 27,
    "v": 1,
-   "bytes": 367894,
-   "sha256": "a2d25466eef0dd275e65f0f6d4a659f45f2c3f1a7c2bb663ec9e04e4eeb3f56f",
+   "bytes": 411867,
+   "sha256": "37deb20c9678fc3cda9b5e012d324146c47f6454438b0dde04d7aaf09ac1e6d4",
    "reviewed": true,
    "images": "none"
   },
@@ -1183,8 +1183,8 @@
    "file": "packs/islamic-g12-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 317198,
-   "sha256": "817f54ed1968c21ba457f9b4d5882a1568b0e1dc5239d190fd1c0db1b4d18ead",
+   "bytes": 322735,
+   "sha256": "4c6488200cb76edc541d9748bce111de80b51d1888c8b96cabad5c813465e4f8",
    "reviewed": true,
    "images": "none"
   },
@@ -1683,8 +1683,8 @@
    "file": "packs/math-g9-s1.json",
    "count": 77,
    "v": 1,
-   "bytes": 768798,
-   "sha256": "74f73da664391150be04d45341698e95b6e688ea602b26bfbef18c3b989cca28",
+   "bytes": 780481,
+   "sha256": "2ceff7d14ebfa30649fc93c0161ca6ebd44d13c71ed4d44a1a6c5063b70d4854",
    "reviewed": true,
    "images": "none"
   },
@@ -2043,8 +2043,8 @@
    "file": "packs/social-g6-s1.json",
    "count": 8,
    "v": 1,
-   "bytes": 132719,
-   "sha256": "6e06009813a19b39230fb222d998adec940a55d3f497801a5ec2118ec5445afc",
+   "bytes": 132731,
+   "sha256": "ca338afda6869c696a83f2954bd663a068f0da02e17d031b2c5a45174de11e0c",
    "reviewed": true,
    "images": "none"
   },
@@ -2091,8 +2091,8 @@
    "file": "packs/social-g8-s1.json",
    "count": 8,
    "v": 1,
-   "bytes": 117251,
-   "sha256": "6877e5a53d60233c329064ba6888b18ac4c3e225adb159aac03a59a409f5fffa",
+   "bytes": 117660,
+   "sha256": "67508f27b0b1d0a5da386d18e766c94f428df2e185a5bef9845970e429ae3d32",
    "reviewed": true,
    "images": "none"
   },
@@ -2271,8 +2271,8 @@
    "file": "packs/watani-g12-s2.json",
    "count": 6,
    "v": 1,
-   "bytes": 89341,
-   "sha256": "cd23afef3fb28f22030f02660848cef21ffb8ba490cebf170434d3bf08ad77ce",
+   "bytes": 88195,
+   "sha256": "898b0186a3cc5f1555c32599839e4b1383fbf9e8fff1a82a9f635e1b31932804",
    "reviewed": true,
    "images": "none"
   }
