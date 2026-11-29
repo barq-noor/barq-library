@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T04:04:27Z",
+ "updatedAt": "2026-11-29T04:27:52Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -2065,10 +2065,10 @@
    "grade": "الصف التاسع",
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/lifeskills-g9-s2.json",
-   "count": 7,
+   "count": 4,
    "v": 1,
-   "bytes": 54574,
-   "sha256": "10f9d01e362400355fcf2738572dfdb720b35f7357652f19b72344a42f60b66b",
+   "bytes": 29652,
+   "sha256": "ee93720fc29f8a1c7315e7d98e2e90e308e62ecab82bdc9fe423014c5ac8ddbb",
    "reviewed": true,
    "images": "none"
   },
