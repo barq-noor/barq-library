@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T08:02:42Z",
+ "updatedAt": "2026-11-29T08:07:31Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -247,8 +247,8 @@
    "file": "packs/arabic-g8-s1.json",
    "count": 28,
    "v": 1,
-   "bytes": 144951,
-   "sha256": "72699dc22ce1c2d0c158c64dc26f89b2549f9ab45228226b4f9d0a926e12d8cd",
+   "bytes": 163680,
+   "sha256": "beefefc7275e3158d32c863d64fc798605058c05b88e352e101ee1e7ec539066",
    "reviewed": true,
    "images": "none"
   },
@@ -391,8 +391,8 @@
    "file": "packs/biology-g11-s1.json",
    "count": 25,
    "v": 1,
-   "bytes": 263650,
-   "sha256": "c5974df0c77652efff81dcefc52171f4a6f5698928a5ad5efde22fd6a1d8da06",
+   "bytes": 265949,
+   "sha256": "3399aaa17e53d8a8d998df1a2e6cc70f1cf79052a1e82bafdfed1cb413d2e8ba",
    "reviewed": true,
    "images": "none"
   },
@@ -401,10 +401,10 @@
    "grade": "الصف الحادي عشر",
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/biology-g11-s2.json",
-   "count": 43,
+   "count": 13,
    "v": 1,
-   "bytes": 302065,
-   "sha256": "18fa1b52cd5e597669cbdfe18a353cb58e4f7ef801f8784b8bb1a785a92d0878",
+   "bytes": 231443,
+   "sha256": "34c780794f63dc9da7c113a09c3632045e3c24441e6b935deafe58ff3c9a29e6",
    "reviewed": true,
    "images": "none"
   },
@@ -2127,8 +2127,8 @@
    "file": "packs/social-g9-s2.json",
    "count": 11,
    "v": 1,
-   "bytes": 144930,
-   "sha256": "97f60a3a22297cf6f895b50f4eb238933a1adf8119ff9f4bc6bd26bd66ed4fe3",
+   "bytes": 168933,
+   "sha256": "cb6d62e9668027f9e5165cbc43eebdafe558b21780f247d0e7415dceb299ecb5",
    "reviewed": true,
    "images": "none"
   },
