@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:36:10Z",
+ "updatedAt": "2026-11-29T06:38:14Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -212,10 +212,10 @@
    "grade": "الصف العاشر",
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/physics-g10-s2.json",
-   "count": 33,
+   "count": 17,
    "v": 1,
-   "bytes": 259348,
-   "sha256": "2efbfa727d82bcba0e08ffa72220cbee1f6b1557c3d1ae62b8f6605197890070",
+   "bytes": 221786,
+   "sha256": "815cb03b5d3dc9ecf70275bc46cd26a9c1495d74285e7be6a6956be832a1efb7",
    "reviewed": true,
    "images": "none"
   },
@@ -440,10 +440,10 @@
    "grade": "الصف الحادي عشر",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g11-s1-mufeed.json",
-   "count": 20,
+   "count": 21,
    "v": 1,
-   "bytes": 232507,
-   "sha256": "678848eb0d60c2f39783ff30afd8dd23c38df9b919b6c01f95e0b376d73f1234",
+   "bytes": 239530,
+   "sha256": "46c34395a263f645e4c123f7f4314ca4a2d184d87cad4543f9e62dd60abcbd9f",
    "reviewed": true,
    "images": "none",
    "title": "المفيد"
@@ -1227,8 +1227,8 @@
    "file": "packs/social-g8-s2.json",
    "count": 12,
    "v": 1,
-   "bytes": 156604,
-   "sha256": "3f840c3fcd958dc7d6fbfc92b1e36dfaf0191c4e5b97e61dd5c4927ab4b58153",
+   "bytes": 167250,
+   "sha256": "cda26497c494892ac634769f7cc4a5616a1fb47664bf6e2e2f12eb43e523688a",
    "reviewed": true,
    "images": "none"
   },
