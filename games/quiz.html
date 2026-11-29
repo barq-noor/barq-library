@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحدي السرعة — ألعاب برق</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡</div>
+  <div>
+    <h1>تحدي السرعة</h1>
+    <div class="sub" id="set-sub"></div>
+  </div>
+  <a class="back-link" href="index.html">الألعاب</a>
+</header>
+<main class="wrap">
+  <div class="meta-row">
+    <span class="score-chip" id="pos-chip"></span>
+    <span class="score-chip" id="score-chip"></span>
+    <span class="timer-chip" id="timer">١٥</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
+
+  <section class="q-card" id="q-card">
+    <div class="q-text" id="q-text"></div>
+    <div id="opts"></div>
+  </section>
+
+  <section class="card result-hero" id="result" style="display:none">
+    <div class="big" id="r-score"></div>
+    <div class="msg" id="r-msg"></div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="n" id="r-ok"></div><div class="l">إجابات صحيحة</div></div>
+      <div class="stat-box"><div class="n" id="r-streak"></div><div class="l">أطول سلسلة</div></div>
+      <div class="stat-box"><div class="n" id="r-time"></div><div class="l">الوقت الكلي</div></div>
+    </div>
+    <div class="row-btns">
+      <button class="btn yellow" id="again">تحدٍّ جديد</button>
+      <a class="btn ghost" href="index.html">اختر لعبة أخرى</a>
+    </div>
+  </section>
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/share.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/timer.js"></script>
+<script>
+(function () {
+  var set = BarqData.getActive();
+  var qs = BarqData.shuffle(set.questions);
+  document.getElementById('set-sub').textContent = set.title + ' — ١٥ ثانية لكل سؤال';
+  var LIMIT = 15;
+  var i = 0, score = 0, ok = 0, streak = 0, bestStreak = 0, left = LIMIT, timer = null, startAt = Date.now();
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function arNum(n) { return String(n).split('').map(function (c) { return /\d/.test(c) ? AR[+c] : c; }).join(''); }
+
+  function render() {
+    var q = qs[i];
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('pos-chip').textContent = 'سؤال ' + arNum(i + 1) + ' / ' + arNum(qs.length);
+    document.getElementById('score-chip').textContent = 'النقاط: ' + arNum(score);
+    document.getElementById('fill').style.width = (i / qs.length * 100) + '%';
+    var box = document.getElementById('opts');
+    box.innerHTML = '';
+    q.options.forEach(function (opt, idx) {
+      var b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.innerHTML = '<span class="letter">' + BarqData.LETTERS[idx] + '</span>' + opt;
+      b.addEventListener('click', function () { answer(q, idx, b); });
+      box.appendChild(b);
+    });
+    startTimer();
+  }
+  function startTimer() {
+    left = LIMIT;
+    var t = document.getElementById('timer');
+    t.textContent = arNum(left); t.classList.remove('low');
+    clearInterval(timer);
+    timer = setInterval(function () {
+      left--;
+      t.textContent = arNum(Math.max(left, 0));
+      if (left <= 5) t.classList.add('low');
+      if (left <= 0) { clearInterval(timer); timeout(qs[i]); }
+    }, 1000);
+  }
+  function lock() {
+    var bs = document.getElementById('opts').children;
+    for (var k = 0; k < bs.length; k++) bs[k].disabled = true;
+    clearInterval(timer);
+  }
+  function answer(q, idx, btn) {
+    lock();
+    if (idx === q.answer) {
+      btn.classList.add('correct');
+      ok++; streak++; bestStreak = Math.max(bestStreak, streak);
+      score += 10 + Math.max(left, 0) + (streak >= 3 ? 5 : 0); // سرعة + مكافأة سلسلة
+    } else {
+      btn.classList.add('wrong');
+      document.getElementById('opts').children[q.answer].classList.add('correct');
+      streak = 0;
+    }
+    setTimeout(next, 1100);
+  }
+  function timeout(q) {
+    lock();
+    document.getElementById('opts').children[q.answer].classList.add('correct');
+    streak = 0;
+    setTimeout(next, 1100);
+  }
+  function next() {
+    if (i < qs.length - 1) { i++; render(); }
+    else finish();
+  }
+  function finish() {
+    var secs = Math.round((Date.now() - startAt) / 1000);
+    document.getElementById('fill').style.width = '100%';
+    document.getElementById('q-card').style.display = 'none';
+    document.getElementById('timer').style.display = 'none';
+    document.getElementById('r-score').textContent = arNum(score) + ' نقطة';
+    var pct = ok / qs.length;
+    document.getElementById('r-msg').textContent = pct === 1 ? 'علامة كاملة في التحدي! ' : pct >= 0.7 ? 'أداء قوي ' : 'حاول مرة أخرى وارفع نقاطك ';
+    document.getElementById('r-ok').textContent = arNum(ok) + ' / ' + arNum(qs.length);
+    document.getElementById('r-streak').textContent = arNum(bestStreak);
+    document.getElementById('r-time').textContent = arNum(secs) + ' ث';
+    document.getElementById('result').style.display = 'block';
+  }
+  document.getElementById('again').addEventListener('click', function () {
+    qs = BarqData.shuffle(set.questions);
+    i = 0; score = 0; ok = 0; streak = 0; bestStreak = 0; startAt = Date.now();
+    document.getElementById('result').style.display = 'none';
+    document.getElementById('q-card').style.display = 'block';
+    document.getElementById('timer').style.display = '';
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

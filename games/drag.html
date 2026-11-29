@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اسحب وأفلت — ألعاب برق</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .slot { background:#fff; border:2px dashed #b8c6e0; border-radius:14px; padding:10px 12px; margin-bottom:10px; min-height:74px; box-shadow:var(--shadow); transition:border-color .12s, background .12s; }
+  .slot .qt { font-size:14.5px; font-weight:700; color:var(--blue-dark); margin-bottom:6px; }
+  .slot .drop { min-height:34px; border-radius:10px; background:#f2f5fa; font-size:13.5px; display:flex; align-items:center; justify-content:center; color:#8a93a3; padding:4px 8px; text-align:center; }
+  .slot.over { border-color:var(--yellow-dark); background:#fff9e0; }
+  .slot.ok { border-style:solid; border-color:var(--green); background:#e3f6ec; }
+  .slot.ok .drop { background:#cdeed9; color:#14663a; font-weight:700; }
+  .slot.bad { animation: shake .3s; border-color:var(--red); }
+  .tray { display:flex; flex-wrap:wrap; gap:8px; padding:12px; background:#e8ecf4; border-radius:14px; margin-top:6px; min-height:64px; position:sticky; bottom:8px; }
+  .chip { background:var(--blue); color:#fff; border-radius:12px; padding:9px 13px; font-size:13.5px; font-weight:700; cursor:grab; touch-action:none; user-select:none; box-shadow:var(--shadow); max-width:100%; }
+  .chip.sel { outline:3px solid var(--yellow); }
+  .chip.drag { position:fixed; z-index:90; pointer-events:none; opacity:.92; transform:scale(1.05); max-width:70vw; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡</div>
+  <div><h1>اسحب وأفلت</h1><div class="sub" id="set-sub"></div></div>
+  <a class="back-link" href="index.html">الألعاب</a>
+</header>
+<main class="wrap">
+  <div class="meta-row">
+    <span class="score-chip" id="pairs-chip"></span>
+    <span class="score-chip" id="err-chip"></span>
+    <span id="sound-slot"></span>
+  </div>
+  <p class="hint" style="margin-bottom:10px">اسحب كل إجابة من الأسفل وأفلتها على سؤالها (أو المس الإجابة ثم المس السؤال).</p>
+  <div id="slots"></div>
+  <div class="tray" id="tray"></div>
+
+  <section class="card result-hero" id="result" style="display:none">
+    <div class="big">★</div>
+    <div class="msg" id="r-msg"></div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="n" id="r-pairs"></div><div class="l">أزواج صحيحة</div></div>
+      <div class="stat-box"><div class="n" id="r-err"></div><div class="l">محاولات خاطئة</div></div>
+    </div>
+    <div class="row-btns"><button class="btn yellow" id="again">من جديد</button><a class="btn ghost" href="index.html">اختر لعبة أخرى</a></div>
+  </section>
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/cheer.js"></script>
+<script src="js/share.js"></script>
+<script>
+(function () {
+  var set = BarqData.getActive();
+  document.getElementById('set-sub').textContent = set.title;
+  document.getElementById('sound-slot').appendChild(BarqSound.button());
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function arNum(n){return String(n).split('').map(function(c){return /\d/.test(c)?AR[+c]:c;}).join('');}
+  function short(t,n){return t.length>n?t.slice(0,n-1)+'\u2026':t;}
+  var PER=5, queue, done=0, errs=0, sel=null, roundLeft=0;
+
+  function chips(){document.getElementById('pairs-chip').textContent='طابقت '+arNum(done)+' / '+arNum(set.questions.length);document.getElementById('err-chip').textContent='أخطاء: '+arNum(errs);}
+
+  function deal(){
+    var round=queue.splice(0,PER); roundLeft=round.length;
+    if(!roundLeft){finish();return;}
+    var slots=document.getElementById('slots'), tray=document.getElementById('tray');
+    slots.innerHTML='';tray.innerHTML='';sel=null;
+    round.forEach(function(q){
+      var s=document.createElement('div');s.className='slot';s.dataset.id=q.id;
+      s.innerHTML='<div class="qt"></div><div class="drop">أفلت الإجابة هنا</div>';
+      s.querySelector('.qt').textContent=q.q;
+      s.addEventListener('click',function(){if(sel)tryDrop(sel,s);});
+      slots.appendChild(s);
+    });
+    BarqData.shuffle(round).forEach(function(q){
+      var c=document.createElement('div');c.className='chip';c.dataset.id=q.id;c.textContent=q.options[q.answer];
+      c._text=q.options[q.answer];
+      c.addEventListener('click',function(){if(c._moved){c._moved=false;return;}if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel');BarqSound.click();});
+      attachDrag(c);tray.appendChild(c);
+    });
+    chips();
+  }
+
+  function slotAt(x,y){var els=document.elementsFromPoint(x,y);for(var i=0;i<els.length;i++){var s=els[i].closest&&els[i].closest('.slot');if(s&&!s.classList.contains('ok'))return s;}return null;}
+
+  function attachDrag(c){
+    c.addEventListener('pointerdown',function(e){
+      var r=c.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,moved=false,ghost=null,over=null;
+      c.setPointerCapture(e.pointerId);
+      function mv(ev){
+        if(!moved&&Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)<6)return;
+        if(!moved){moved=true;ghost=c.cloneNode(true);ghost.className='chip drag';ghost.style.width=r.width+'px';document.body.appendChild(ghost);c.style.opacity=.3;}
+        ghost.style.left=(ev.clientX-r.width/2)+'px';ghost.style.top=(ev.clientY-20)+'px';
+        var s=slotAt(ev.clientX,ev.clientY);
+        if(over&&over!==s)over.classList.remove('over');
+        over=s;if(s)s.classList.add('over');
+      }
+      function up(ev){
+        c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up);c.removeEventListener('pointercancel',up);
+        if(ghost)ghost.remove();c.style.opacity='';
+        if(over)over.classList.remove('over');
+        if(moved){c._moved=true;var s=slotAt(ev.clientX,ev.clientY);if(s)tryDrop(c,s);setTimeout(function(){c._moved=false;},50);}
+      }
+      c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+    });
+  }
+
+  function tryDrop(c,s){
+    if(c.dataset.id===s.dataset.id){
+      s.classList.add('ok');s.querySelector('.drop').textContent=c._text;
+      c.remove();sel=null;done++;roundLeft--;BarqCheer.good();chips();
+      if(!roundLeft)setTimeout(deal,900);
+    }else{
+      errs++;s.classList.add('bad');setTimeout(function(){s.classList.remove('bad');},350);
+      if(sel){sel.classList.remove('sel');sel=null;}
+      BarqCheer.tryAgain();chips();
+    }
+  }
+  function finish(){
+    document.getElementById('slots').style.display='none';document.getElementById('tray').style.display='none';
+    document.getElementById('r-msg').textContent=errs===0?'سحب مثالي بلا أي خطأ!':'أنهيت كل الأزواج، أحسنت';
+    document.getElementById('r-pairs').textContent=arNum(done);document.getElementById('r-err').textContent=arNum(errs);
+    document.getElementById('result').style.display='block';BarqSound.win();
+  }
+  document.getElementById('again').addEventListener('click',function(){location.reload();});
+  queue=BarqData.shuffle(set.questions);deal();
+})();
+</script>
+</body>
+</html>

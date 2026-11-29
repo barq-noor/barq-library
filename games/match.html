@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المطابقة — ألعاب برق</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.match-tile{font-size:13px;line-height:1.5;min-height:64px}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡</div>
+  <div>
+    <h1>المطابقة</h1>
+    <div class="sub" id="set-sub"></div>
+  </div>
+  <a class="back-link" href="index.html">الألعاب</a>
+</header>
+<main class="wrap">
+  <div class="meta-row">
+    <span class="score-chip" id="round-chip"></span>
+    <span class="score-chip" id="err-chip"></span>
+  </div>
+  <p class="hint" style="margin-bottom:10px">اضغط سؤالًا من العمود الأيمن ثم إجابته الصحيحة من العمود الأيسر.</p>
+  <section class="match-grid" id="grid">
+    <div class="match-col" id="col-q"></div>
+    <div class="match-col" id="col-a"></div>
+  </section>
+
+  <section class="card result-hero" id="result" style="display:none">
+    <div class="big"></div>
+    <div class="msg" id="r-msg"></div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="n" id="r-pairs"></div><div class="l">أزواج صحيحة</div></div>
+      <div class="stat-box"><div class="n" id="r-err"></div><div class="l">محاولات خاطئة</div></div>
+    </div>
+    <div class="row-btns">
+      <button class="btn yellow" id="again">إعادة اللعبة</button>
+      <a class="btn ghost" href="index.html">اختر لعبة أخرى</a>
+    </div>
+  </section>
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/share.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/timer.js"></script>
+<script>
+(function () {
+  var set = BarqData.getActive();
+  var all = set.questions;
+  document.getElementById('set-sub').textContent = set.title;
+  var ROUND = 6;
+  var pool, errors = 0, donePairs = 0, selQ = null, selA = null;
+
+  function short(t, n) { return t.length > n ? t.slice(0, n - 1) + '…' : t; }
+
+  function startRound() {
+    document.getElementById('round-chip').textContent = 'تبقى ' + pool.length + ' سؤالًا';
+    document.getElementById('err-chip').textContent = 'أخطاء: ' + errors;
+    if (!pool.length) { finish(); return; }
+    var round = pool.slice(0, ROUND);
+    var colQ = document.getElementById('col-q'), colA = document.getElementById('col-a');
+    colQ.innerHTML = ''; colA.innerHTML = '';
+    selQ = selA = null;
+    round.forEach(function (q) {
+      var b = document.createElement('button');
+      b.className = 'match-tile';
+      b.textContent = q.q;
+      b.title = q.q;
+      b.dataset.qid = q.id;
+      b.addEventListener('click', function () {
+        if (b.classList.contains('done')) return;
+        if (selQ) selQ.classList.remove('sel');
+        selQ = b; b.classList.add('sel');
+        tryMatch();
+      });
+      colQ.appendChild(b);
+    });
+    BarqData.shuffle(round).forEach(function (q) {
+      var b = document.createElement('button');
+      b.className = 'match-tile';
+      b.textContent = q.options[q.answer];
+      b.title = q.options[q.answer];
+      b.dataset.aid = q.id;
+      b.addEventListener('click', function () {
+        if (b.classList.contains('done')) return;
+        if (selA) selA.classList.remove('sel');
+        selA = b; b.classList.add('sel');
+        tryMatch();
+      });
+      colA.appendChild(b);
+    });
+  }
+  function tryMatch() {
+    if (!selQ || !selA) return;
+    if (selQ.dataset.qid === selA.dataset.aid) {
+      selQ.classList.remove('sel'); selA.classList.remove('sel');
+      selQ.classList.add('done'); selA.classList.add('done');
+      donePairs++;
+      pool = pool.filter(function (q) { return q.id !== selQ.dataset.qid; });
+      selQ = selA = null;
+      setTimeout(startRound, 350);
+    } else {
+      errors++;
+      document.getElementById('err-chip').textContent = 'أخطاء: ' + errors;
+      selQ.classList.add('shake'); selA.classList.add('shake');
+      var q = selQ, a = selA;
+      selQ = selA = null;
+      setTimeout(function () { q.classList.remove('shake', 'sel'); a.classList.remove('shake', 'sel'); }, 350);
+    }
+  }
+  function finish() {
+    document.getElementById('grid').style.display = 'none';
+    document.getElementById('r-msg').textContent = errors === 0 ? 'مطابقة كاملة بلا خطأ واحد! ' : 'أنهيت كل الأزواج ';
+    document.getElementById('r-pairs').textContent = donePairs;
+    document.getElementById('r-err').textContent = errors;
+    document.getElementById('result').style.display = 'block';
+  }
+  document.getElementById('again').addEventListener('click', function () {
+    document.getElementById('result').style.display = 'none';
+    document.getElementById('grid').style.display = 'grid';
+    init();
+  });
+  function init() {
+    pool = BarqData.shuffle(all); errors = 0; donePairs = 0;
+    startRound();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

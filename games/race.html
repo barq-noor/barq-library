@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سباق الأسئلة — ألعاب برق</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  #track { display: block; width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); background: #e9eef7; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡</div>
+  <div>
+    <h1>سباق الأسئلة</h1>
+    <div class="sub" id="set-sub"></div>
+  </div>
+  <a class="back-link" href="index.html">الألعاب</a>
+</header>
+<main class="wrap">
+  <div class="meta-row">
+    <span class="score-chip" id="lead-chip"></span>
+    <span class="score-chip" id="left-chip"></span>
+    <span id="sound-slot"></span>
+  </div>
+  <canvas id="track" width="760" height="360"></canvas>
+  <p class="hint" style="margin:8px 0 12px">كل إجابة صحيحة تدفع صاروخك ⚡ نحو خط النهاية، والخاطئة تقدّم منافسيك.</p>
+
+  <section class="q-card" id="q-panel">
+    <div class="q-text" id="q-text"></div>
+    <div id="opts"></div>
+  </section>
+
+  <section class="card result-hero" id="result" style="display:none">
+    <div class="big" id="r-place"></div>
+    <div class="msg" id="r-msg"></div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="n" id="r-ok"></div><div class="l">إجابات صحيحة</div></div>
+      <div class="stat-box"><div class="n" id="r-asked"></div><div class="l">أسئلة السباق</div></div>
+    </div>
+    <div class="row-btns">
+      <button class="btn yellow" id="again">سباق جديد</button>
+      <a class="btn ghost" href="index.html">اختر لعبة أخرى</a>
+    </div>
+  </section>
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/share.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/timer.js"></script>
+<script>
+(function () {
+  var set = BarqData.getActive();
+  var qs = BarqData.shuffle(set.questions);
+  document.getElementById('set-sub').textContent = set.title;
+  document.getElementById('sound-slot').appendChild(BarqSound.button());
+
+  var cv = document.getElementById('track'), g = cv.getContext('2d');
+  var W = 760, H = 360, MARGIN = 70, TRACK = W - MARGIN * 2;
+  // السباق من اليمين إلى اليسار (RTL): pos من 0 (البداية يمين) إلى 1 (النهاية يسار)
+  var racers = [
+    { name: 'أنت ⚡', color: '#1a3a6b', accent: '#ffd22e', pos: 0, target: 0, y: 100 },
+    { name: 'المنافس ١', color: '#8a93a3', accent: '#c3cad6', pos: 0, target: 0, y: 190 },
+    { name: 'المنافس ٢', color: '#b08968', accent: '#e0cba8', pos: 0, target: 0, y: 280 }
+  ];
+  var qi = 0, asked = 0, okCount = 0, over = false, winner = null;
+  var STEP_ME = 0.16, STEP_FOE = 0.13;
+
+  function arNum(n) { var A = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩']; return String(n).split('').map(function (c) { return /\d/.test(c) ? A[+c] : c; }).join(''); }
+  function xOf(pos) { return W - MARGIN - pos * TRACK; }
+
+  function drawTrack() {
+    g.clearRect(0, 0, W, H);
+    // مسارات
+    g.strokeStyle = '#cdd6e6'; g.lineWidth = 2;
+    racers.forEach(function (r) {
+      g.beginPath(); g.moveTo(MARGIN, r.y + 26); g.lineTo(W - MARGIN, r.y + 26); g.stroke();
+    });
+    // خط النهاية (يسار) — مربعات
+    for (var i = 0; i < 14; i++) {
+      for (var j = 0; j < 2; j++) {
+        g.fillStyle = (i + j) % 2 ? '#12294d' : '#ffffff';
+        g.fillRect(MARGIN - 14 + j * 14, 40 + i * 22, 14, 22);
+      }
+    }
+  }
+
+  function drawRacer(r) {
+    var x = xOf(r.pos), y = r.y;
+    var bob = Math.sin(performance.now() / 130 + y) * 2;
+    g.save();
+    g.translate(x, y + bob);
+    // جسم الصاروخ (رأسه يسارًا باتجاه النهاية)
+    g.fillStyle = r.color;
+    g.beginPath();
+    g.moveTo(-34, 0); g.quadraticCurveTo(-10, -20, 26, -14); g.quadraticCurveTo(34, 0, 26, 14); g.quadraticCurveTo(-10, 20, -34, 0);
+    g.fill();
+    // لهب
+    g.fillStyle = r.accent;
+    var fl = 10 + Math.random() * 8;
+    g.beginPath(); g.moveTo(30, -6); g.lineTo(30 + fl, 0); g.lineTo(30, 6); g.closePath(); g.fill();
+    // نجمة
+    g.fillStyle = r.accent;
+    g.beginPath(); g.arc(-8, 0, 5, 0, 7); g.fill();
+    g.restore();
+    // الاسم
+    g.fillStyle = '#41506299';
+    g.font = '700 19px "Noto Sans Arabic", sans-serif';
+    g.textAlign = 'right';
+    g.fillText(r.name, W - MARGIN + 4, r.y - 26);
+  }
+
+  function loop() {
+    drawTrack();
+    racers.forEach(function (r) {
+      r.pos += (r.target - r.pos) * 0.06;
+      if (r.pos > 1) r.pos = 1;
+      drawRacer(r);
+    });
+    if (!over || racers.some(function (r) { return Math.abs(r.target - r.pos) > 0.005; })) requestAnimationFrame(loop);
+  }
+
+  function updateChips() {
+    var lead = racers[0].target >= racers[1].target && racers[0].target >= racers[2].target;
+    document.getElementById('lead-chip').textContent = lead ? 'أنت في الصدارة ' : 'المنافسون يتقدمون ';
+    document.getElementById('left-chip').textContent = 'سؤال ' + arNum(Math.min(asked + 1, qs.length)) + ' / ' + arNum(qs.length);
+  }
+
+  function ask() {
+    if (over) return;
+    if (qi >= qs.length) { endByPosition(); return; }
+    var q = qs[qi];
+    document.getElementById('q-text').textContent = q.q;
+    var box = document.getElementById('opts'); box.innerHTML = '';
+    q.options.forEach(function (opt, idx) {
+      var b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.innerHTML = '<span class="letter">' + BarqData.LETTERS[idx] + '</span>' + opt;
+      b.addEventListener('click', function () { answer(q, idx, b); });
+      box.appendChild(b);
+    });
+    updateChips();
+  }
+
+  function answer(q, idx, btn) {
+    var bs = document.getElementById('opts').children;
+    for (var k = 0; k < bs.length; k++) bs[k].disabled = true;
+    asked++;
+    if (idx === q.answer) {
+      btn.classList.add('correct');
+      okCount++;
+      racers[0].target = Math.min(1, racers[0].target + STEP_ME);
+      // المنافسان يزحفان قليلًا
+      racers[1].target = Math.min(1, racers[1].target + 0.03);
+      racers[2].target = Math.min(1, racers[2].target + 0.04);
+      BarqSound.correct();
+    } else {
+      btn.classList.add('wrong');
+      bs[q.answer].classList.add('correct');
+      racers[1].target = Math.min(1, racers[1].target + STEP_FOE);
+      racers[2].target = Math.min(1, racers[2].target + STEP_FOE * 0.9);
+      racers[0].target = Math.min(1, racers[0].target + 0.02);
+      BarqSound.wrong();
+    }
+    qi++;
+    // نهاية فورية إن وصل أحد خط النهاية
+    var done = racers.find(function (r) { return r.target >= 1; });
+    setTimeout(function () {
+      if (done) finish(done);
+      else if (qi >= qs.length) endByPosition();
+      else ask();
+    }, 1200);
+    updateChips();
+  }
+
+  function endByPosition() {
+    var sorted = racers.slice().sort(function (a, b) { return b.target - a.target; });
+    finish(sorted[0]);
+  }
+  function finish(win) {
+    over = true; winner = win;
+    loop();
+    document.getElementById('q-panel').style.display = 'none';
+    var place = racers.slice().sort(function (a, b) { return b.target - a.target; }).indexOf(racers[0]) + 1;
+    document.getElementById('r-place').textContent = win === racers[0] ? ' الأول!' : (place === 2 ? ' الثاني' : ' الثالث');
+    document.getElementById('r-msg').textContent = win === racers[0] ? 'سباق نظيف وفوز مستحق ' : 'المنافسون سبقوك هذه المرة، أعد التحدي ';
+    document.getElementById('r-ok').textContent = arNum(okCount);
+    document.getElementById('r-asked').textContent = arNum(asked);
+    document.getElementById('result').style.display = 'block';
+    if (win === racers[0]) BarqSound.win();
+  }
+  document.getElementById('again').addEventListener('click', function () { location.reload(); });
+
+  loop();
+  ask();
+})();
+</script>
+</body>
+</html>

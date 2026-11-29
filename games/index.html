@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ألعاب برق — تجربة أولى</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡</div>
+  <div>
+    <h1>ألعاب برق التعليمية</h1>
+    <div class="sub">تجربة أولى — ألعاب تُبنى من أسئلة الدرس</div>
+  </div>
+</header>
+<main class="wrap">
+
+  <section class="card">
+    <div class="meta-row">
+            <span class="pill" id="count-pill"></span>
+    </div>
+    <p class="hint"><b id="title-line"></b> — ألصق أسئلتك بالأسفل لتلعب بها، ثم اضغط «مشاركة» لتحصل على رابط أو ملف.</p>
+  </section>
+
+  <h2 style="color:var(--blue);font-size:16px;margin:6px 0 10px"> ألعاب هادئة</h2>
+  <section class="game-grid">
+    <a class="game-tile" href="cards.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="4" y="10" width="22" height="26" rx="5" fill="#ffd22e"/><rect x="12" y="4" width="22" height="26" rx="5" fill="#1a3a6b"/><circle cx="23" cy="17" r="6" fill="#ffd22e"/></svg>
+      <h3>بطاقات الوميض</h3>
+      <p>سؤال في بطاقة، اختر الإجابة واعرف النتيجة فورًا، بطاقة بعد بطاقة.</p>
+    </a>
+    <a class="game-tile" href="match.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="4" y="6" width="14" height="10" rx="4" fill="#1a3a6b"/><rect x="22" y="24" width="14" height="10" rx="4" fill="#ffd22e"/><path d="M18 11 L26 29" stroke="#2a5298" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3>المطابقة</h3>
+      <p>طابق كل سؤال بإجابته الصحيحة قبل انتهاء الجولة.</p>
+    </a>
+    <a class="game-tile" href="quiz.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="22" r="13" stroke="#1a3a6b" stroke-width="3.5" fill="#fff"/><path d="M20 15 V22 L26 25" stroke="#e8b800" stroke-width="3.5" stroke-linecap="round"/><rect x="16" y="2" width="8" height="5" rx="2" fill="#1a3a6b"/></svg>
+      <h3>تحدي السرعة</h3>
+      <p>١٥ ثانية لكل سؤال، نقاط ومكافأة للإجابات المتتالية الصحيحة.</p>
+    </a>
+  </section>
+
+  <h2 style="color:var(--blue);font-size:16px;margin:20px 0 10px"> ألعاب الحركة والحماس</h2>
+  <section class="game-grid">
+    <a class="game-tile" href="wheel.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="#1a3a6b" stroke-width="3" fill="#fff"/><path d="M20 4 V36 M4 20 H36 M9 9 L31 31 M31 9 L9 31" stroke="#2a5298" stroke-width="2"/><circle cx="20" cy="20" r="5" fill="#ffd22e"/></svg>
+      <h3>عجلة الحظ</h3>
+      <p>نقاط أو أسماء طلابك: أدر العجلة، وأجب صحيحًا لتحصد ما وقفت عنده.</p>
+    </a>
+    <a class="game-tile" href="plane.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M20 4 L26 22 L38 26 L26 28 L22 36 L18 36 L14 28 L2 26 L14 22 Z" fill="#1a3a6b"/><circle cx="20" cy="18" r="3.5" fill="#ffd22e"/></svg>
+      <h3>طائرة الإجابات</h3>
+      <p>قُد الطائرة بلمسك نحو سحابة الإجابة الصحيحة وتفادَ الخاطئة.</p>
+    </a>
+    <a class="game-tile" href="race.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M4 20 Q14 8 30 12 Q38 14 36 20 Q38 26 30 28 Q14 32 4 20 Z" fill="#1a3a6b"/><path d="M2 16 L8 20 L2 24 Z" fill="#ffd22e"/></svg>
+      <h3>سباق الأسئلة</h3>
+      <p>كل إجابة صحيحة تدفع صاروخك، والخاطئة تقدّم منافسيك.</p>
+    </a>
+    <a class="game-tile" href="flip.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="14" height="24" rx="4" fill="#1a3a6b"/><rect x="22" y="8" width="14" height="24" rx="4" fill="#fff" stroke="#1a3a6b" stroke-width="2.5"/><circle cx="11" cy="20" r="3.5" fill="#ffd22e"/></svg>
+      <h3>اقلب وطابق</h3>
+      <p>لعبة ذاكرة: اقلب البطاقات وطابق كل سؤال بإجابته.</p>
+    </a>
+    <a class="game-tile" href="cups.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M8 14 h14 v14 a6 6 0 0 1 -14 0 Z" fill="#1a3a6b"/><path d="M24 14 h8 v14 a6 6 0 0 1 -8 0 Z" fill="#2a5298" opacity=".6"/><circle cx="15" cy="10" r="4" fill="#ffd22e"/></svg>
+      <h3>اختر كوبًا</h3>
+      <p>خلف كل رقم سؤال أو مفاجأة… اختر رقمك المحظوظ!</p>
+    </a>
+      <a class="game-tile" href="drag.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="3" y="5" width="20" height="12" rx="4" fill="#1a3a6b"/><rect x="17" y="23" width="20" height="12" rx="4" fill="#ffd22e"/><path d="M13 19 L22 27" stroke="#2a5298" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/></svg>
+      <h3>اسحب وأفلت</h3>
+      <p>اسحب كل إجابة وأفلتها على سؤالها الصحيح.</p>
+    </a>
+      <a class="game-tile" href="whack.html"><svg width="40" height="40" viewBox="0 0 40 40"><ellipse cx="20" cy="32" rx="14" ry="5" fill="#3b2f2a"/><path d="M9 32 Q9 12 20 12 Q31 12 31 32 Z" fill="#a97c50"/><circle cx="16" cy="22" r="2" fill="#2a1c10"/><circle cx="24" cy="22" r="2" fill="#2a1c10"/></svg><h3>اضرب الجواب</h3><p>إجابات تطلّ من الحفر، اضرب الصحيحة.</p></a>
+    <a class="game-tile" href="balloon.html"><svg width="40" height="40" viewBox="0 0 40 40"><ellipse cx="20" cy="16" rx="11" ry="13" fill="#d64545"/><path d="M20 29 V38" stroke="#6a7382" stroke-width="2"/></svg><h3>فرقعة البالونات</h3><p>بالونات تطير، افرقع بالون الإجابة الصحيحة.</p></a>
+    <a class="game-tile" href="truefalse.html"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="3" y="8" width="16" height="24" rx="5" fill="#1e9e5a"/><rect x="21" y="8" width="16" height="24" rx="5" fill="#d64545"/></svg><h3>صح أم خطأ</h3><p>سؤال وإجابة مقترحة، احكم بسرعة.</p></a>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h3 style="color:var(--blue);margin-bottom:8px">العب بأسئلتك أنت</h3>
+    <p class="hint" style="margin-bottom:10px">
+      اكتب أو ألصق أسئلتك بهذا الشكل (سؤال ثم خياراته ثم الإجابة):
+    </p>
+    <div class="hint" style="background:#f2f5fa;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-family:inherit">
+      س: ما إعراب كلمة (الكريم) في: هذا رجلٌ كريم؟<br>
+      أ) نعت &nbsp;&nbsp; ب) فاعل &nbsp;&nbsp; ج) خبر &nbsp;&nbsp; د) حال<br>
+      الإجابة: أ
+    </div>
+    <input type="text" id="set-title" placeholder="عنوان المجموعة (مثال: مراجعة درس العطف)" style="margin-bottom:8px">
+    <textarea id="paste" placeholder="ألصق أسئلتك هنا..."></textarea>
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button class="btn yellow" id="use-mine" style="flex:1">استخدم أسئلتي في الألعاب</button>
+      <button class="btn ghost" id="use-lib" style="flex:1">ارجع لأسئلة الدرس</button>
+    </div>
+    <div id="parse-note"></div>
+    <p class="hint" style="margin-top:10px"> أسئلتك تُحفظ على جهازك فقط (لا تُرسل لأي خادم).</p>
+  </section>
+
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص، غير منشور</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/share.js"></script>
+<script>
+(function () {
+  var lib = window.BARQ_LIBRARY_LESSON ? BarqData.normalizeLibraryLesson(window.BARQ_LIBRARY_LESSON) : null;
+  if (lib) BarqData.saveSet(lib); else document.getElementById('use-lib').style.display = 'none';
+  var active = BarqData.getActive();
+  var SRC = { teacher: 'أسئلتك', link: 'من الرابط', embedded: 'من الملف', demo: 'مجموعة تجريبية', library: 'من المكتبة' };
+  document.getElementById('count-pill').textContent = active.questions.length + ' سؤالًا — ' + (SRC[active.source] || '');
+  document.getElementById('title-line').textContent = active.title;
+  // الرابط يحمل المجموعة إلى اللعبة المختارة
+  if (location.hash) [].forEach.call(document.querySelectorAll('a.game-tile'), function (a) { a.href += location.hash; });
+
+  document.getElementById('use-mine').addEventListener('click', function () {
+    var text = document.getElementById('paste').value;
+    var title = document.getElementById('set-title').value.trim();
+    var res = BarqData.parseTeacherText(text);
+    var note = document.getElementById('parse-note');
+    if (!res.questions.length) {
+      note.innerHTML = '<div class="notice err">لم أجد سؤالًا مكتملًا. تأكد من الشكل: سؤال، ثم خياران على الأقل، ثم سطر «الإجابة: …».</div>';
+      return;
+    }
+    var set = BarqData.makeTeacherSet(title || 'أسئلة المعلم', res.questions);
+    BarqData.saveSet(set);
+    BarqData.setActive(set.id);
+    var msg = 'تم حفظ ' + res.questions.length + ' سؤالًا. الألعاب بالأعلى تلعب الآن بأسئلتك.';
+    if (res.invalidBlocks.length) msg += ' (تجاهلت ' + res.invalidBlocks.length + ' فقرة ناقصة: رقم ' + res.invalidBlocks.join('، ') + ')';
+    note.innerHTML = '<div class="notice ok">' + msg + '</div>';
+    document.getElementById('count-pill').textContent = set.questions.length + ' سؤالًا — أسئلتك';
+  });
+
+  document.getElementById('use-lib').addEventListener('click', function () {
+    BarqData.setActive(lib.id);
+    document.getElementById('count-pill').textContent = lib.questions.length + ' سؤالًا — من المكتبة';
+    document.getElementById('parse-note').innerHTML = '<div class="notice ok">رجعت الألعاب لأسئلة درس «النعت» من المكتبة.</div>';
+  });
+})();
+</script>
+</body>
+</html>

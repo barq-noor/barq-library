@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختر كوبًا — ألعاب برق</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .cups-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px; }
+  .cup {
+    position: relative; height: 130px; cursor: pointer;
+    display: flex; align-items: flex-end; justify-content: center;
+    transition: transform .15s ease;
+  }
+  .cup:hover { transform: translateY(-4px); }
+  .cup .prize {
+    position: absolute; bottom: 8px; right: 50%; transform: translateX(50%) scale(0);
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--yellow); color: var(--blue-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 15px; box-shadow: var(--shadow);
+    transition: transform .35s cubic-bezier(.3,1.6,.5,1) .25s;
+    z-index: 1;
+  }
+  .cup .bowl {
+    position: relative; z-index: 2;
+    width: 84px; height: 64px;
+    background: linear-gradient(160deg, var(--blue-light), var(--blue-dark));
+    border-radius: 10px 10px 26px 26px;
+    box-shadow: 0 6px 14px rgba(18,41,77,.35);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--yellow); font-weight: 900; font-size: 24px;
+    transition: transform .35s ease;
+  }
+  .cup.open .bowl { transform: translateY(-52px) rotate(-14deg); }
+  .cup.open .prize { transform: translateX(50%) scale(1); }
+  .cup.open { cursor: default; }
+  .cup.open .bowl { opacity: .75; }
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(18,41,77,.55);
+    display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-box { background: #fff; border-radius: var(--radius); padding: 20px; max-width: 560px; width: 100%; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡</div>
+  <div>
+    <h1>اختر كوبًا</h1>
+    <div class="sub" id="set-sub"></div>
+  </div>
+  <a class="back-link" href="index.html">الألعاب</a>
+</header>
+<main class="wrap">
+  <div class="meta-row">
+    <span class="score-chip" id="score-chip"></span>
+    <span class="score-chip" id="left-chip"></span>
+    <span id="sound-slot"></span>
+  </div>
+  <p class="hint">خلف كل كوب سؤال أو مفاجأة… اختر رقمك المحظوظ!</p>
+  <section class="cups-row" id="cups"></section>
+
+  <div class="modal-mask" id="modal">
+    <div class="modal-box">
+      <div class="meta-row"><span class="pill" id="m-stake"></span></div>
+      <div class="q-text" id="m-q"></div>
+      <div id="m-opts"></div>
+    </div>
+  </div>
+
+  <section class="card result-hero" id="result" style="display:none">
+    <div class="big" id="r-score"></div>
+    <div class="msg" id="r-msg"></div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="n" id="r-ok"></div><div class="l">إجابات صحيحة</div></div>
+      <div class="stat-box"><div class="n" id="r-gifts"></div><div class="l">هدايا</div></div>
+    </div>
+    <div class="row-btns">
+      <button class="btn yellow" id="again">أكواب جديدة</button>
+      <a class="btn ghost" href="index.html">اختر لعبة أخرى</a>
+    </div>
+  </section>
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/cheer.js"></script>
+<script src="js/share.js"></script>
+<script>
+(function () {
+  var set = BarqData.getActive();
+  var qs = BarqData.shuffle(set.questions);
+  document.getElementById('set-sub').textContent = set.title;
+  document.getElementById('sound-slot').appendChild(BarqSound.button());
+
+  var NCUPS = 6;
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function arNum(n) { return String(n).split('').map(function (c) { return /\d/.test(c) ? AR[+c] : c; }).join(''); }
+
+  var cups = [], score = 0, ok = 0, gifts = 0, opened = 0, round = 0, qi = 0;
+
+  function setupRound() {
+    var row = document.getElementById('cups');
+    row.innerHTML = '';
+    cups = [];
+    // محتوى الأكواب: حتى ٤ أسئلة + مفاجآت
+    var contents = [];
+    for (var i = 0; i < NCUPS - 2 && qi + i < qs.length; i++) contents.push({ type: 'q', q: qs[qi + i] });
+    while (contents.length < NCUPS) contents.push({ type: Math.random() < 0.6 ? 'gift' : 'zero' });
+    qi += contents.filter(function (c) { return c.type === 'q'; }).length;
+    if (!contents.some(function (c) { return c.type === 'q'; }) && qi < qs.length) contents[0] = { type: 'q', q: qs[qi++] };
+    BarqData.shuffle(contents).forEach(function (content, i) {
+      var el = document.createElement('div');
+      el.className = 'cup';
+      el.innerHTML = '<div class="prize">' + (content.type === 'q' ? '؟' : content.type === 'gift' ? '' : '٠') + '</div>' +
+                     '<div class="bowl">' + arNum(i + 1) + '</div>';
+      el.addEventListener('click', function () { openCup(el, content); });
+      row.appendChild(el);
+      cups.push(el);
+    });
+    chips();
+  }
+
+  function openCup(el, content) {
+    if (el.classList.contains('open')) return;
+    el.classList.add('open');
+    opened++;
+    BarqSound.click();
+    if (content.type === 'gift') {
+      gifts++; score += 5;
+      setTimeout(function () { BarqCheer.good(); }, 400);
+      chips(); maybeNext();
+    } else if (content.type === 'zero') {
+      setTimeout(function () { BarqCheer.tryAgain(); }, 400);
+      chips(); maybeNext();
+    } else {
+      setTimeout(function () { askModal(content.q, content); }, 650);
+    }
+  }
+
+  function askModal(q) {
+    var mask = document.getElementById('modal');
+    document.getElementById('m-stake').textContent = 'سؤال الكوب — ١٠ نقاط';
+    document.getElementById('m-q').textContent = q.q;
+    var box = document.getElementById('m-opts'); box.innerHTML = '';
+    q.options.forEach(function (opt, idx) {
+      var b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.innerHTML = '<span class="letter">' + BarqData.LETTERS[idx] + '</span>' + opt;
+      b.addEventListener('click', function () {
+        var bs = box.children;
+        for (var k = 0; k < bs.length; k++) bs[k].disabled = true;
+        if (idx === q.answer) { b.classList.add('correct'); ok++; score += 10; BarqCheer.good(); }
+        else { b.classList.add('wrong'); bs[q.answer].classList.add('correct'); BarqCheer.tryAgain(); }
+        chips();
+        setTimeout(function () { mask.classList.remove('show'); maybeNext(); }, 1100);
+      });
+      box.appendChild(b);
+    });
+    mask.classList.add('show');
+  }
+
+  function maybeNext() {
+    var allOpen = cups.every(function (c) { return c.classList.contains('open'); });
+    if (!allOpen) return;
+    if (qi < qs.length) {
+      setTimeout(function () { round++; setupRound(); }, 900);
+    } else finish();
+  }
+
+  function chips() {
+    document.getElementById('score-chip').textContent = 'النقاط: ' + arNum(score);
+    document.getElementById('left-chip').textContent = 'بقي ' + arNum(Math.max(qs.length - (ok + (qi - ok) ) , 0)) + ' سؤالًا';
+  }
+  function finish() {
+    document.getElementById('cups').style.display = 'none';
+    document.getElementById('r-score').textContent = arNum(score) + ' نقطة';
+    document.getElementById('r-msg').textContent = score >= qs.length * 8 ? 'حظ ومعرفة معًا! ' : 'جولة أكواب ممتعة ';
+    document.getElementById('r-ok').textContent = arNum(ok);
+    document.getElementById('r-gifts').textContent = arNum(gifts);
+    document.getElementById('result').style.display = 'block';
+    BarqSound.win();
+  }
+  document.getElementById('again').addEventListener('click', function () { location.reload(); });
+
+  setupRound();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقات الوميض — ألعاب برق</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡</div>
+  <div>
+    <h1>بطاقات الوميض</h1>
+    <div class="sub" id="set-sub"></div>
+  </div>
+  <a class="back-link" href="index.html">الألعاب</a>
+</header>
+<main class="wrap">
+  <div class="meta-row">
+    <span class="score-chip" id="pos-chip"></span>
+    <span class="score-chip" id="score-chip"></span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
+
+  <section class="q-card" id="q-card">
+    <div class="q-text" id="q-text"></div>
+    <div id="opts"></div>
+  </section>
+
+  <div class="row-btns">
+    <button class="btn ghost" id="prev">السابق</button>
+    <button class="btn" id="next">التالي</button>
+  </div>
+
+  <section class="card result-hero" id="result" style="display:none">
+    <div class="big" id="r-pct"></div>
+    <div class="msg" id="r-msg"></div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="n" id="r-ok"></div><div class="l">صحيحة من أول محاولة</div></div>
+      <div class="stat-box"><div class="n" id="r-total"></div><div class="l">إجمالي البطاقات</div></div>
+    </div>
+    <div class="row-btns">
+      <button class="btn yellow" id="again">إعادة البطاقات</button>
+      <a class="btn ghost" href="index.html">اختر لعبة أخرى</a>
+    </div>
+  </section>
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/share.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/timer.js"></script>
+<script>
+(function () {
+  var set = BarqData.getActive();
+  var qs = set.questions;
+  document.getElementById('set-sub').textContent = set.title + ' — ' + qs.length + ' بطاقة';
+  var i = 0, state = {}; // id -> 'first-ok' | 'ok' | 'wrong'
+
+  function render() {
+    var q = qs[i];
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('pos-chip').textContent = 'بطاقة ' + (i + 1) + ' / ' + qs.length;
+    document.getElementById('fill').style.width = ((i) / qs.length * 100) + '%';
+    var box = document.getElementById('opts');
+    box.innerHTML = '';
+    q.options.forEach(function (opt, idx) {
+      var b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.innerHTML = '<span class="letter">' + BarqData.LETTERS[idx] + '</span>' + opt;
+      b.addEventListener('click', function () { answer(q, idx, b); });
+      box.appendChild(b);
+    });
+    updateScore();
+  }
+  function answer(q, idx, btn) {
+    var buttons = document.getElementById('opts').children;
+    for (var k = 0; k < buttons.length; k++) buttons[k].disabled = true;
+    if (idx === q.answer) {
+      btn.classList.add('correct');
+      if (!state[q.id]) state[q.id] = 'first-ok'; else if (state[q.id] !== 'first-ok') state[q.id] = 'ok';
+    } else {
+      btn.classList.add('wrong');
+      buttons[q.answer].classList.add('correct');
+      state[q.id] = 'wrong';
+    }
+    updateScore();
+  }
+  function firstOk() {
+    var n = 0; qs.forEach(function (q) { if (state[q.id] === 'first-ok') n++; });
+    return n;
+  }
+  function answeredCount() { return Object.keys(state).length; }
+  function updateScore() {
+    document.getElementById('score-chip').textContent = 'صحيحة من أول مرة: ' + firstOk() + ' / ' + answeredCount();
+  }
+  document.getElementById('next').addEventListener('click', function () {
+    if (i < qs.length - 1) { i++; render(); }
+    else finish();
+  });
+  document.getElementById('prev').addEventListener('click', function () {
+    if (i > 0) { i--; render(); }
+  });
+  function finish() {
+    document.getElementById('fill').style.width = '100%';
+    document.getElementById('q-card').style.display = 'none';
+    document.getElementById('r-pct').textContent = Math.round(firstOk() / qs.length * 100) + '٪';
+    var ok = firstOk();
+    document.getElementById('r-msg').textContent = ok === qs.length ? 'ممتاز! كل البطاقات صحيحة من أول محاولة '
+      : ok >= qs.length * 0.7 ? 'أحسنت، نتيجة قوية ' : 'جيد، أعد المحاولة لتثبيت المعلومة ';
+    document.getElementById('r-ok').textContent = ok;
+    document.getElementById('r-total').textContent = qs.length;
+    document.getElementById('result').style.display = 'block';
+  }
+  document.getElementById('again').addEventListener('click', function () {
+    qs = BarqData.shuffle(qs); i = 0; state = {};
+    document.getElementById('result').style.display = 'none';
+    document.getElementById('q-card').style.display = 'block';
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

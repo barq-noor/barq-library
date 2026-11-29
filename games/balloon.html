@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فرقعة البالونات — ألعاب برق</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.q-banner{background:linear-gradient(135deg,var(--blue-dark),var(--blue-light));color:#fff;border-radius:var(--radius);padding:14px 16px;font-size:16.5px;font-weight:700;box-shadow:var(--shadow);margin-bottom:10px;min-height:62px}
+.sky{position:relative;height:430px;border-radius:var(--radius);overflow:hidden;background:linear-gradient(#bfe3ff,#f0f8ff);box-shadow:var(--shadow)}
+.balloon{position:absolute;bottom:-150px;width:44%;min-height:96px;border-radius:50% 50% 48% 48%/58% 58% 42% 42%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:13.5px;line-height:1.35;color:#fff;padding:12px 14px 20px;cursor:pointer;border:none;font-family:inherit;box-shadow:inset -8px -10px 0 rgba(0,0,0,.12)}
+.balloon:after{content:"";position:absolute;bottom:-14px;right:50%;width:2px;height:16px;background:#6a7382}
+.balloon.pop{animation:pop .3s forwards}
+.balloon.ok{outline:4px solid var(--green)}
+@keyframes pop{to{transform:scale(1.5);opacity:0}}
+@keyframes rise{from{bottom:-150px}to{bottom:470px}}
+.hearts{color:var(--red);font-weight:800}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡</div>
+  <div><h1>فرقعة البالونات</h1><div class="sub" id="set-sub"></div></div>
+  <a class="back-link" href="index.html">الألعاب</a>
+</header>
+<main class="wrap">
+  <div class="meta-row"><span class="score-chip" id="c1"></span><span class="score-chip" id="c2"></span><span id="sound-slot"></span></div>
+  <div class="q-banner" id="qb"></div>
+  <div class="sky" id="sky"></div>
+  <p class="hint" style="margin-top:8px">المس البالون الذي عليه الإجابة الصحيحة قبل أن يطير. لديك ٣ قلوب.</p>
+  <section class="card result-hero" id="result" style="display:none">
+    <div class="big" id="r-big"></div><div class="msg" id="r-msg"></div>
+    <div class="stats-row"><div class="stat-box"><div class="n" id="r-a"></div><div class="l">صحيحة</div></div><div class="stat-box"><div class="n" id="r-b"></div><div class="l">أخطاء</div></div></div>
+    <div class="row-btns"><button class="btn yellow" id="again">من جديد</button><a class="btn ghost" href="index.html">اختر لعبة أخرى</a></div>
+  </section>
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/cheer.js"></script>
+<script src="js/share.js"></script>
+<script>
+(function () {
+  var set = BarqData.getActive(), qs = BarqData.shuffle(set.questions);
+  document.getElementById('set-sub').textContent = set.title;
+  document.getElementById('sound-slot').appendChild(BarqSound.button());
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return /\d/.test(c)?AR[+c]:c;}).join('');}
+  function $(id){return document.getElementById(id);}
+  $('again').addEventListener('click',function(){location.reload();});
+
+  var COLORS=['#d64545','#2a5298','#1e9e5a','#8b5cf6','#e07a1f','#2a9d8f'];
+  var qi=0,ok=0,err=0,hearts=3,locked=false,spawnT=null,missT=null;
+  function chips(){$('c1').textContent='السؤال '+ar(Math.min(qi+1,qs.length))+' / '+ar(qs.length);$('c2').innerHTML='<span class="hearts">'+'♥'.repeat(hearts)+'♡'.repeat(3-hearts)+'</span>';}
+  function ask(){
+    if(qi>=qs.length||hearts<=0){finish();return;}
+    var q=qs[qi];locked=false;$('qb').textContent=q.q;chips();
+    var sky=$('sky');sky.innerHTML='';
+    var order=BarqData.shuffle(q.options.map(function(_,i){return i;}));
+    order.forEach(function(oi,k){
+      var b=document.createElement('button');b.className='balloon';b.textContent=q.options[oi];
+      b.style.background=COLORS[(k+qi)%COLORS.length];
+      b.style.right=(2+(k%2)*50)+'%';
+      b.style.animation='rise '+(11+k*1.2)+'s linear '+(k*1.1)+'s forwards';
+      b.onclick=function(){hit(q,oi,b);};
+      sky.appendChild(b);
+    });
+    clearTimeout(missT);missT=setTimeout(function(){if(!locked){locked=true;hearts--;err++;qi++;BarqCheer.tryAgain();show(q);}},26000);
+  }
+  function show(q){
+    [].slice.call($('sky').children).forEach(function(b){if(b.textContent===q.options[q.answer]){b.style.animationPlayState='paused';b.classList.add('ok');}});
+    setTimeout(ask,1600);
+  }
+  function hit(q,idx,b){
+    if(locked)return;locked=true;clearTimeout(missT);
+    if(idx===q.answer){b.classList.add('pop');ok++;BarqCheer.good();qi++;chips();setTimeout(ask,700);}
+    else{hearts--;err++;BarqCheer.tryAgain();b.classList.add('pop');qi++;chips();show(q);}
+  }
+  function finish(){
+    clearTimeout(missT);$('sky').style.display='none';$('qb').style.display='none';
+    $('r-big').textContent=ar(ok)+' / '+ar(qs.length);$('r-msg').textContent=hearts<=0?'نفدت القلوب، حاول مجددًا':(ok===qs.length?'فرقعة كاملة!':'أحسنت');
+    $('r-a').textContent=ar(ok);$('r-b').textContent=ar(err);$('result').style.display='block';if(hearts>0)BarqSound.win();
+  }
+  ask();
+
+})();
+</script>
+</body>
+</html>

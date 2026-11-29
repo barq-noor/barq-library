@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عجلة الحظ — ألعاب برق</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .wheel-stage { position: relative; width: min(340px, 88vw); margin: 8px auto 4px; }
+  .wheel-stage canvas { width: 100%; display: block; }
+  .pointer { position: absolute; top: -6px; right: 50%; transform: translateX(50%); z-index: 5;
+    width: 0; height: 0; border-inline-start: 13px solid transparent; border-inline-end: 13px solid transparent;
+    border-top: 22px solid var(--red); filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+  .hub { position: absolute; top: 50%; right: 50%; transform: translate(50%, -50%);
+    width: 56px; height: 56px; border-radius: 50%; background: var(--yellow);
+    display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900;
+    color: var(--blue-dark); box-shadow: 0 2px 8px rgba(0,0,0,.3); z-index: 4; }
+  #q-panel { display: none; }
+  .mode-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .mode-tab { flex: 1; border: 2px solid #d7deea; background: #fff; border-radius: 12px; padding: 10px;
+    font-family: inherit; font-size: 14.5px; font-weight: 700; color: #5b6472; cursor: pointer; }
+  .mode-tab.on { border-color: var(--blue); background: #eaf0fb; color: var(--blue); }
+  .board { display: flex; flex-wrap: wrap; gap: 8px; }
+  .board .st { background: #fff; border-radius: 12px; box-shadow: var(--shadow); padding: 8px 14px;
+    font-size: 14px; font-weight: 700; display: flex; gap: 8px; align-items: center; }
+  .board .st .pts { color: var(--blue); font-weight: 900; }
+  .board .st.me { border: 2px solid var(--yellow); }
+  #names-box { display: none; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡</div>
+  <div>
+    <h1>عجلة الحظ</h1>
+    <div class="sub" id="set-sub"></div>
+  </div>
+  <a class="back-link" href="index.html">الألعاب</a>
+</header>
+<main class="wrap">
+  <div class="mode-tabs">
+    <button class="mode-tab on" id="tab-points">عجلة النقاط</button>
+    <button class="mode-tab" id="tab-students">عجلة الطلاب (أسماء)</button>
+  </div>
+  <div class="meta-row">
+    <span class="score-chip" id="score-chip"></span>
+    <span class="score-chip" id="left-chip"></span>
+    <span id="sound-slot"></span>
+  </div>
+
+  <section class="card" id="names-box">
+    <h3 style="color:var(--blue);font-size:15px;margin-bottom:6px">أسماء الطلاب</h3>
+    <p class="hint" style="margin-bottom:8px">اسم في كل سطر (حتى ١٢ اسمًا يظهرون على العجلة، والباقون في السبورة).  الأسماء تُحفظ على جهازك فقط ولا تُرسل لأي مكان.</p>
+    <textarea id="names-input" placeholder="محمد&#10;سارة&#10;عائشة&#10;يوسف" style="min-height:110px"></textarea>
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button class="btn" id="save-names" style="flex:1">احفظ الأسماء وابدأ</button>
+      <button class="btn ghost" id="clear-names">مسح</button>
+    </div>
+    <div class="board" id="board" style="margin-top:12px"></div>
+  </section>
+
+  <div class="wheel-stage">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="680" height="680"></canvas>
+    <div class="hub">⚡</div>
+  </div>
+  <p class="hint" style="text-align:center" id="wheel-hint">أدر العجلة لتربح نقاطًا… بشرط أن تجيب صحيحًا!</p>
+  <button class="btn yellow big" id="spin" style="margin-top:8px">أدر العجلة</button>
+
+  <section class="q-card" id="q-panel" style="margin-top:14px">
+    <div class="meta-row"><span class="pill" id="stake"></span><span class="pill src-teacher" id="who" style="display:none"></span></div>
+    <div class="q-text" id="q-text"></div>
+    <div id="opts"></div>
+  </section>
+
+  <section class="card result-hero" id="result" style="display:none">
+    <div class="big" id="r-score"></div>
+    <div class="msg" id="r-msg"></div>
+    <div class="board" id="r-board" style="justify-content:center;margin-bottom:14px"></div>
+    <div class="row-btns">
+      <button class="btn yellow" id="again">العب من جديد</button>
+      <a class="btn ghost" href="index.html">اختر لعبة أخرى</a>
+    </div>
+  </section>
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/cheer.js"></script>
+<script src="js/share.js"></script>
+<script>
+(function () {
+  var set = BarqData.getActive();
+  var qs = BarqData.shuffle(set.questions);
+  document.getElementById('set-sub').textContent = set.title;
+  document.getElementById('sound-slot').appendChild(BarqSound.button());
+
+  var PALETTE = ['#2a5298', '#ffd22e', '#1e9e5a', '#d64545', '#8b5cf6', '#1a3a6b', '#e8b800', '#2a9d8f', '#b08968', '#4361ee', '#e76f51', '#6a994e'];
+  var cv = document.getElementById('wheel'), g = cv.getContext('2d');
+  var R = 330, CX = 340, CY = 340, angle = -Math.PI / 2, spinning = false;
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function arNum(n) { return String(n).split('').map(function (c) { return /\d/.test(c) ? AR[+c] : c; }).join(''); }
+
+  var POINT_SEGS = [
+    { label: '١٠', pts: 10 }, { label: '٣٠', pts: 30 }, { label: '٠', pts: 0 }, { label: '٥٠', pts: 50 },
+    { label: '٢٠', pts: 20 }, { label: '×٢', mult: 2 }, { label: '٤٠', pts: 40 }, { label: '١٥', pts: 15 }
+  ];
+
+  var mode = 'points';           // points | students
+  var segs = POINT_SEGS;
+  var score = 0, spins = 0, qi = 0, pendingMult = 1;
+  var students = [], curStudent = null;
+
+  function segColor(i) { return PALETTE[i % PALETTE.length]; }
+  function draw() {
+    g.clearRect(0, 0, 680, 680);
+    var n = segs.length, arc = 2 * Math.PI / n;
+    for (var i = 0; i < n; i++) {
+      var a0 = angle + i * arc, a1 = a0 + arc;
+      var col = segColor(i);
+      g.beginPath(); g.moveTo(CX, CY); g.arc(CX, CY, R, a0, a1); g.closePath();
+      g.fillStyle = col; g.fill();
+      g.strokeStyle = '#12294d'; g.lineWidth = 3; g.stroke();
+      g.save();
+      var mid = a0 + arc / 2;
+      g.translate(CX, CY); g.rotate(mid);
+      var flipText = Math.cos(mid) < 0;
+      if (flipText) g.rotate(Math.PI);
+      g.direction = 'rtl';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      var darkText = (col === '#ffd22e' || col === '#e8b800');
+      g.fillStyle = darkText ? '#12294d' : '#fff';
+      var label = segs[i].label;
+      var fs = mode === 'students' ? (label.length > 7 ? 30 : 38) : 46;
+      g.font = '700 ' + fs + 'px "Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif';
+      if (mode === 'students' && label.length > 10) label = label.slice(0, 9) + '\u2026';
+      g.fillText(label, flipText ? -R * 0.62 : R * 0.62, 0);
+      g.restore();
+    }
+    g.beginPath(); g.arc(CX, CY, R, 0, 7); g.lineWidth = 10; g.strokeStyle = '#12294d'; g.stroke();
+  }
+
+  function segAtPointer() {
+    var n = segs.length, arc = 2 * Math.PI / n;
+    var a = ((-Math.PI / 2 - angle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+    return segs[Math.floor(a / arc) % n];
+  }
+
+  // ====== الأسماء ======
+  function loadNames() {
+    try { return JSON.parse(localStorage.getItem('barq-wheel-names')) || []; } catch (e) { return []; }
+  }
+  function saveNames(list) { localStorage.setItem('barq-wheel-names', JSON.stringify(list)); }
+
+  function buildStudents(list) {
+    students = list.map(function (name) { return { name: name, pts: 0, turns: 0, ok: 0 }; });
+    segs = students.slice(0, 12).map(function (s) { return { label: s.name, student: s }; });
+    if (!segs.length) segs = POINT_SEGS;
+    draw(); renderBoard();
+  }
+  function renderBoard() {
+    var b = document.getElementById('board');
+    if (!students.length) { b.innerHTML = ''; return; }
+    b.innerHTML = '';
+    students.forEach(function (s) {
+      var d = document.createElement('div');
+      d.className = 'st' + (s === curStudent ? ' me' : '');
+      d.innerHTML = '<span>' + s.name + '</span><span class="pts">' + arNum(s.pts) + '</span>';
+      b.appendChild(d);
+    });
+  }
+
+  // ====== تبديل الوضع ======
+  var tabP = document.getElementById('tab-points'), tabS = document.getElementById('tab-students');
+  function setMode(m) {
+    mode = m;
+    tabP.classList.toggle('on', m === 'points');
+    tabS.classList.toggle('on', m === 'students');
+    document.getElementById('names-box').style.display = m === 'students' ? 'block' : 'none';
+    document.getElementById('wheel-hint').textContent = m === 'students'
+      ? 'أدر العجلة لتختار طالبًا… يجيب فيكسب النقاط باسمه!' : 'أدر العجلة لتربح نقاطًا… بشرط أن تجيب صحيحًا!';
+    if (m === 'students') {
+      var saved = loadNames();
+      document.getElementById('names-input').value = saved.join('\n');
+      buildStudents(saved);
+      if (!saved.length) segs = [{ label: '؟' }, { label: '؟' }, { label: '؟' }, { label: '؟' }];
+    } else segs = POINT_SEGS;
+    draw(); chips();
+  }
+  tabP.addEventListener('click', function () { BarqSound.click(); setMode('points'); });
+  tabS.addEventListener('click', function () { BarqSound.click(); setMode('students'); });
+  document.getElementById('save-names').addEventListener('click', function () {
+    var list = document.getElementById('names-input').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    // إزالة التكرار
+    list = list.filter(function (v, i) { return list.indexOf(v) === i; });
+    saveNames(list);
+    buildStudents(list);
+    BarqSound.click();
+    if (list.length) BarqCheer.good();
+  });
+  document.getElementById('clear-names').addEventListener('click', function () {
+    document.getElementById('names-input').value = '';
+    saveNames([]); buildStudents([]);
+  });
+
+  // ====== الدوران ======
+  document.getElementById('spin').addEventListener('click', function () {
+    if (spinning) return;
+    if (qi >= qs.length) { finish(); return; }
+    if (mode === 'students' && !students.length) { BarqCheer.tryAgain(); return; }
+    spinning = true;
+    BarqSound.click();
+    document.getElementById('q-panel').style.display = 'none';
+    var spinBtn = this; spinBtn.disabled = true; spinBtn.style.opacity = .5;
+    spins++;
+    var turns = 5 + Math.random() * 3, dur = 3600 + Math.random() * 800;
+    var start = angle, total = turns * 2 * Math.PI + Math.random() * 2 * Math.PI, t0 = performance.now();
+    var lastTick = 0;
+    (function anim(t) {
+      var p = Math.min((t - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 4);
+      angle = start + total * e;
+      draw();
+      var tickIdx = Math.floor((angle / (2 * Math.PI)) * segs.length);
+      if (tickIdx !== lastTick) { lastTick = tickIdx; if (p < 0.97) BarqSound.tick(); }
+      if (p < 1) requestAnimationFrame(anim);
+      else { spinning = false; landed(); }
+    })(t0);
+  });
+
+  var curSeg = null;
+  function landed() {
+    curSeg = segAtPointer();
+    var stake = document.getElementById('stake'), who = document.getElementById('who');
+    if (mode === 'students') {
+      curStudent = curSeg.student;
+      if (!curStudent) { spinning = false; document.getElementById('spin').disabled = false; document.getElementById('spin').style.opacity = 1; return; }
+      curStudent.turns++;
+      who.style.display = ''; who.textContent = ' ' + curStudent.name;
+      stake.textContent = 'إجابة صحيحة = ١٠ نقاط باسم ' + curStudent.name;
+      renderBoard();
+    } else {
+      who.style.display = 'none';
+      if (curSeg.mult) { pendingMult *= curSeg.mult; stake.textContent = 'مضاعفة! الجائزة القادمة ×' + arNum(pendingMult); }
+      else if (curSeg.pts === 0) { stake.textContent = 'صفر! أجب صحيحًا لتحافظ على رصيدك فقط'; }
+      else { stake.textContent = 'على المحك: ' + arNum(curSeg.pts) + (pendingMult > 1 ? ' ×' + arNum(pendingMult) : '') + ' نقطة'; }
+    }
+    showQuestion();
+  }
+
+  function showQuestion() {
+    var q = qs[qi];
+    document.getElementById('q-panel').style.display = 'block';
+    document.getElementById('q-text').textContent = q.q;
+    var box = document.getElementById('opts'); box.innerHTML = '';
+    q.options.forEach(function (opt, idx) {
+      var b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.innerHTML = '<span class="letter">' + BarqData.LETTERS[idx] + '</span>' + opt;
+      b.addEventListener('click', function () { answer(q, idx, b); });
+      box.appendChild(b);
+    });
+    document.getElementById('q-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function answer(q, idx, btn) {
+    var bs = document.getElementById('opts').children;
+    for (var k = 0; k < bs.length; k++) bs[k].disabled = true;
+    if (idx === q.answer) {
+      btn.classList.add('correct');
+      if (mode === 'students') { curStudent.pts += 10; curStudent.ok++; }
+      else {
+        var gain = (curSeg && !curSeg.mult ? curSeg.pts : 0) * pendingMult;
+        score += gain;
+        if (curSeg && !curSeg.mult) pendingMult = 1;
+      }
+      BarqCheer.good();
+    } else {
+      btn.classList.add('wrong');
+      bs[q.answer].classList.add('correct');
+      if (mode !== 'students' && curSeg) pendingMult = 1;
+      BarqCheer.tryAgain();
+    }
+    qi++;
+    chips(); renderBoard();
+    setTimeout(function () {
+      document.getElementById('q-panel').style.display = 'none';
+      var spinBtn = document.getElementById('spin');
+      if (qi < qs.length) { spinBtn.disabled = false; spinBtn.style.opacity = 1; }
+      else finish();
+    }, 1300);
+  }
+
+  function chips() {
+    if (mode === 'students') {
+      document.getElementById('score-chip').textContent = 'الطلاب: ' + arNum(students.length);
+    } else {
+      document.getElementById('score-chip').textContent = 'الرصيد: ' + arNum(score) + ' نقطة';
+    }
+    document.getElementById('left-chip').textContent = 'بقي ' + arNum(Math.max(qs.length - qi, 0)) + ' سؤالًا';
+  }
+  function finish() {
+    document.getElementById('spin').style.display = 'none';
+    document.querySelector('.wheel-stage').style.display = 'none';
+    document.getElementById('wheel-hint').style.display = 'none';
+    var rb = document.getElementById('r-board'); rb.innerHTML = '';
+    if (mode === 'students' && students.length) {
+      var sorted = students.slice().sort(function (a, b) { return b.pts - a.pts; });
+      document.getElementById('r-score').textContent = ' ' + sorted[0].name;
+      document.getElementById('r-msg').textContent = 'فائز العجلة بـ' + arNum(sorted[0].pts) + ' نقطة! ';
+      sorted.forEach(function (s, i) {
+        var d = document.createElement('div');
+        d.className = 'st';
+        d.innerHTML = '<span>' + ['','',''][i] || (arNum(i+1) + '.') + ' ' + s.name + '</span><span class="pts">' + arNum(s.pts) + '</span>';
+        rb.appendChild(d);
+      });
+    } else {
+      document.getElementById('r-score').textContent = arNum(score) + ' نقطة';
+      document.getElementById('r-msg').textContent = score >= 150 ? 'عجلة محظوظة! ' : 'انتهت الأسئلة ';
+    }
+    document.getElementById('result').style.display = 'block';
+    BarqSound.win();
+  }
+  document.getElementById('again').addEventListener('click', function () { location.reload(); });
+
+  draw(); chips();
+})();
+</script>
+</body>
+</html>

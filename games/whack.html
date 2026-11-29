@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اضرب الجواب — ألعاب برق</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.q-banner{background:linear-gradient(135deg,var(--blue-dark),var(--blue-light));color:#fff;border-radius:var(--radius);padding:14px 16px;font-size:16.5px;font-weight:700;box-shadow:var(--shadow);margin-bottom:12px;min-height:62px}
+.holes{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding-top:6px}
+.hole{position:relative;height:118px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:0 0 40px 40px}
+.hole:before{content:"";position:absolute;bottom:0;left:6%;right:6%;height:26px;background:#3b2f2a;border-radius:50%;z-index:1}
+.mole{position:absolute;bottom:8px;right:6%;left:6%;min-height:74px;background:linear-gradient(#c89b6d,#a97c50);border-radius:36px 36px 14px 14px;border:3px solid #7d5a38;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:13.5px;line-height:1.4;color:#2a1c10;padding:8px 8px 14px;transform:translateY(105%);transition:transform .28s cubic-bezier(.3,1.5,.5,1);z-index:2;cursor:pointer;font-family:inherit}
+.hole.up .mole{transform:translateY(0)}
+.mole.ok{background:#cdeed9;border-color:var(--green);color:#14663a}
+.mole.bad{background:#f6d3d3;border-color:var(--red);color:#8f2020}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡</div>
+  <div><h1>اضرب الجواب</h1><div class="sub" id="set-sub"></div></div>
+  <a class="back-link" href="index.html">الألعاب</a>
+</header>
+<main class="wrap">
+  <div class="meta-row"><span class="score-chip" id="c1"></span><span class="score-chip" id="c2"></span><span id="sound-slot"></span></div>
+  <div class="q-banner" id="qb"></div>
+  <p class="hint">اضرب الجواب الصحيح عندما يطلّ من الحفرة. الإجابات تتبدّل أماكنها كل بضع ثوانٍ.</p>
+  <div class="holes" id="holes"></div>
+  <section class="card result-hero" id="result" style="display:none">
+    <div class="big" id="r-big"></div><div class="msg" id="r-msg"></div>
+    <div class="stats-row"><div class="stat-box"><div class="n" id="r-a"></div><div class="l">صحيحة</div></div><div class="stat-box"><div class="n" id="r-b"></div><div class="l">أخطاء</div></div></div>
+    <div class="row-btns"><button class="btn yellow" id="again">من جديد</button><a class="btn ghost" href="index.html">اختر لعبة أخرى</a></div>
+  </section>
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/cheer.js"></script>
+<script src="js/share.js"></script>
+<script>
+(function () {
+  var set = BarqData.getActive(), qs = BarqData.shuffle(set.questions);
+  document.getElementById('set-sub').textContent = set.title;
+  document.getElementById('sound-slot').appendChild(BarqSound.button());
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).split('').map(function(c){return /\d/.test(c)?AR[+c]:c;}).join('');}
+  function $(id){return document.getElementById(id);}
+  $('again').addEventListener('click',function(){location.reload();});
+
+  var qi=0,ok=0,err=0,locked=false,cycle=null;
+  function chips(){$('c1').textContent='السؤال '+ar(Math.min(qi+1,qs.length))+' / '+ar(qs.length);$('c2').textContent='أخطاء: '+ar(err);}
+  function ask(){
+    if(qi>=qs.length){finish();return;}
+    var q=qs[qi];locked=false;$('qb').textContent=q.q;chips();
+    var h=$('holes');h.innerHTML='';
+    for(var i=0;i<6;i++){var d=document.createElement('div');d.className='hole';d.innerHTML='<button class="mole"></button>';h.appendChild(d);}
+    pop(q);clearInterval(cycle);cycle=setInterval(function(){if(!locked)pop(q);},3200);
+  }
+  function pop(q){
+    var holes=[].slice.call($('holes').children);
+    holes.forEach(function(x){x.classList.remove('up');});
+    var pick=BarqData.shuffle(holes.map(function(_,i){return i;})).slice(0,q.options.length);
+    var opts=BarqData.shuffle(q.options.map(function(_,i){return i;}));
+    setTimeout(function(){
+      pick.forEach(function(hi,k){
+        var m=holes[hi].querySelector('.mole');m.className='mole';m.textContent=q.options[opts[k]];
+        m.onclick=function(){hit(q,opts[k],m);};
+        setTimeout(function(){holes[hi].classList.add('up');},k*120);
+      });
+    },350);
+  }
+  function hit(q,idx,m){
+    if(locked)return;locked=true;
+    if(idx===q.answer){m.classList.add('ok');ok++;BarqCheer.good();}
+    else{m.classList.add('bad');err++;BarqCheer.tryAgain();
+      [].slice.call($('holes').querySelectorAll('.mole')).forEach(function(x){if(x.textContent===q.options[q.answer])x.classList.add('ok');});}
+    qi++;chips();clearInterval(cycle);
+    setTimeout(ask,1500);
+  }
+  function finish(){
+    clearInterval(cycle);$('holes').style.display='none';$('qb').style.display='none';
+    $('r-big').textContent=ar(ok)+' / '+ar(qs.length);$('r-msg').textContent=ok===qs.length?'ضربات دقيقة كلها!':'أحسنت، حاول رفع نتيجتك';
+    $('r-a').textContent=ar(ok);$('r-b').textContent=ar(err);$('result').style.display='block';BarqSound.win();
+  }
+  ask();
+
+})();
+</script>
+</body>
+</html>

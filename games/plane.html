@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طائرة الإجابات — ألعاب برق</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .q-banner {
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-light));
+    color: #fff; border-radius: var(--radius); padding: 14px 16px;
+    font-size: 16.5px; font-weight: 700; box-shadow: var(--shadow);
+    margin-bottom: 10px; min-height: 62px;
+  }
+  #sky { display: block; width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); touch-action: none; background: linear-gradient(#bfe3ff, #eaf6ff); }
+  .hearts { font-size: 13.5px; font-weight: 800; color: var(--red); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡</div>
+  <div>
+    <h1>طائرة الإجابات</h1>
+    <div class="sub" id="set-sub"></div>
+  </div>
+  <a class="back-link" href="index.html">الألعاب</a>
+</header>
+<main class="wrap">
+  <div class="meta-row">
+    <span class="score-chip" id="score-chip"></span>
+    <span class="score-chip hearts" id="hearts"></span>
+    <span id="sound-slot"></span>
+  </div>
+  <div class="q-banner" id="q-banner"></div>
+  <canvas id="sky" width="760" height="980"></canvas>
+  <p class="hint" style="margin-top:8px">اسحب إصبعك (أو حرّك الفأرة) يمينًا ويسارًا لتقود الطائرة نحو سحابة الإجابة الصحيحة وتتفادى الخاطئة.</p>
+
+  <section class="card result-hero" id="result" style="display:none">
+    <div class="big" id="r-score"></div>
+    <div class="msg" id="r-msg"></div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="n" id="r-ok"></div><div class="l">إجابات صحيحة</div></div>
+      <div class="stat-box"><div class="n" id="r-hearts"></div><div class="l">قلوب متبقية</div></div>
+    </div>
+    <div class="row-btns">
+      <button class="btn yellow" id="again">رحلة جديدة</button>
+      <a class="btn ghost" href="index.html">اختر لعبة أخرى</a>
+    </div>
+  </section>
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/share.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/timer.js"></script>
+<script>
+(function () {
+  var set = BarqData.getActive();
+  var qs = BarqData.shuffle(set.questions);
+  document.getElementById('set-sub').textContent = set.title;
+  document.getElementById('sound-slot').appendChild(BarqSound.button());
+
+  var cv = document.getElementById('sky'), g = cv.getContext('2d');
+  var W = 760, H = 980;
+  var plane = { x: W / 2, y: H - 130, w: 96, h: 66, tilt: 0 };
+  var clouds = [], score = 0, hearts = 3, qi = 0, okCount = 0;
+  var state = 'play'; // play | feedback | over
+  var feedbackMsg = '', feedbackUntil = 0;
+  var bgOff = 0;
+
+  function arNum(n) { var A = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩']; return String(n).split('').map(function (c) { return /\d/.test(c) ? A[+c] : c; }).join(''); }
+  function updateChips() {
+    document.getElementById('score-chip').textContent = 'النقاط: ' + arNum(score);
+    document.getElementById('hearts').textContent = '♥'.repeat(hearts) + '♡'.repeat(3 - hearts) + '  (' + arNum(hearts) + ')';
+  }
+
+  function spawnClouds() {
+    var q = qs[qi];
+    document.getElementById('q-banner').textContent = 'س' + arNum(qi + 1) + '/' + arNum(qs.length) + ' — ' + q.q;
+    clouds = [];
+    var n = q.options.length, laneW = W / n;
+    var order = q.options.map(function (_, i) { return i; });
+    order = BarqData.shuffle(order);
+    order.forEach(function (optIdx, lane) {
+      clouds.push({
+        text: q.options[optIdx], correct: optIdx === q.answer,
+        x: laneW * lane + laneW / 2, y: -60 - Math.random() * 160,
+        w: Math.min(laneW - 18, 210), speed: 1.5 + Math.random() * 0.5, gone: false
+      });
+    });
+  }
+
+  // قيادة الطائرة
+  function pointX(clientX) {
+    var r = cv.getBoundingClientRect();
+    return (clientX - r.left) / r.width * W;
+  }
+  var targetX = plane.x;
+  cv.addEventListener('pointerdown', function (e) { targetX = pointX(e.clientX); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) { if (e.buttons || e.pointerType === 'touch') targetX = pointX(e.clientX); });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') targetX = Math.max(50, targetX - 60);
+    if (e.key === 'ArrowRight') targetX = Math.min(W - 50, targetX + 60);
+  });
+
+  function drawPlane() {
+    g.save();
+    g.translate(plane.x, plane.y);
+    g.rotate(plane.tilt);
+    // جسم الطائرة
+    g.fillStyle = '#1a3a6b';
+    g.beginPath();
+    g.moveTo(0, -38); g.quadraticCurveTo(16, -10, 12, 26); g.lineTo(-12, 26); g.quadraticCurveTo(-16, -10, 0, -38);
+    g.fill();
+    // الأجنحة
+    g.fillStyle = '#2a5298';
+    g.beginPath(); g.moveTo(-52, 6); g.lineTo(52, 6); g.lineTo(14, 20); g.lineTo(-14, 20); g.closePath(); g.fill();
+    // الذيل
+    g.beginPath(); g.moveTo(-24, 30); g.lineTo(24, 30); g.lineTo(8, 20); g.lineTo(-8, 20); g.closePath(); g.fill();
+    // البرق
+    g.fillStyle = '#ffd22e';
+    g.beginPath(); g.moveTo(2, -18); g.lineTo(-8, 0); g.lineTo(0, 0); g.lineTo(-4, 14); g.lineTo(8, -4); g.lineTo(0, -4); g.closePath(); g.fill();
+    // قمرة
+    g.fillStyle = '#bfe3ff';
+    g.beginPath(); g.ellipse(0, -22, 6, 10, 0, 0, 7); g.fill();
+    g.restore();
+  }
+
+  function drawCloud(c) {
+    g.save();
+    g.translate(c.x, c.y);
+    g.fillStyle = c.hit ? (c.correct ? '#cdeed9' : '#f6d3d3') : '#ffffff';
+    g.strokeStyle = c.hit ? (c.correct ? '#1e9e5a' : '#d64545') : '#a8c4e4';
+    g.lineWidth = 3;
+    var w = c.w, h = 74;
+    g.beginPath();
+    g.ellipse(-w * 0.22, 0, w * 0.26, h * 0.42, 0, 0, 7);
+    g.ellipse(w * 0.22, 0, w * 0.26, h * 0.42, 0, 0, 7);
+    g.ellipse(0, -10, w * 0.3, h * 0.5, 0, 0, 7);
+    g.fill(); g.stroke();
+    g.fillStyle = '#12294d';
+    g.font = '700 20px "Noto Sans Arabic", sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    var words = c.text.split(' '), lines = [], cur = '';
+    words.forEach(function (wd) { var t = cur ? cur + ' ' + wd : wd; if (g.measureText(t).width > w * 0.78 && cur) { lines.push(cur); cur = wd; } else cur = t; });
+    lines.push(cur);
+    lines.forEach(function (ln, i) { g.fillText(ln, 0, 2 + (i - (lines.length - 1) / 2) * 22); });
+    g.restore();
+  }
+
+  function drawBg() {
+    bgOff += 0.6;
+    g.fillStyle = 'rgba(255,255,255,.45)';
+    for (var i = 0; i < 5; i++) {
+      var x = (i * 190 + 80) % W;
+      var y = ((i * 260 + bgOff * (0.4 + i * 0.13)) % (H + 120)) - 60;
+      g.beginPath(); g.ellipse(x, y, 46, 16, 0, 0, 7); g.fill();
+    }
+  }
+
+  function loop() {
+    g.clearRect(0, 0, W, H);
+    drawBg();
+    if (state === 'play') {
+      var dx = targetX - plane.x;
+      plane.x += dx * 0.12;
+      plane.tilt = Math.max(-0.35, Math.min(0.35, dx * 0.002));
+      var allGone = true;
+      clouds.forEach(function (c) {
+        if (c.gone) return;
+        c.y += c.speed;
+        if (c.y > H + 60) { c.gone = true; return; }
+        allGone = false;
+        // التصادم
+        if (!c.hit && Math.abs(c.x - plane.x) < c.w * 0.4 + 40 && Math.abs(c.y - plane.y) < 60) {
+          c.hit = true; c.gone = true;
+          var q = qs[qi];
+          if (c.correct) {
+            score += 10; okCount++;
+            BarqSound.correct();
+            feedbackMsg = 'أصبت! +١٠ ✓';
+            feedbackUntil = performance.now() + 1000;
+            state = 'feedback';
+            setTimeout(function () {
+              qi++;
+              if (qi < qs.length) { spawnClouds(); state = 'play'; }
+              else finish(true);
+            }, 1050);
+          } else {
+            hearts--;
+            BarqSound.wrong();
+            feedbackMsg = 'سحابة خاطئة! الصحيح: ' + q.options[q.answer];
+            feedbackUntil = performance.now() + 1600;
+            if (hearts <= 0) { setTimeout(function () { finish(false); }, 1650); state = 'feedback'; }
+            else {
+              state = 'feedback';
+              setTimeout(function () {
+                // أعد إسقاط سحابة صحيحة لنفس السؤال
+                var laneW = W / q.options.length;
+                var lane = Math.floor(Math.random() * q.options.length);
+                clouds = clouds.filter(function (x) { return !x.gone && !x.hit; });
+                clouds.push({ text: q.options[q.answer], correct: true, x: laneW * lane + laneW / 2, y: -80, w: Math.min(laneW - 18, 210), speed: 1.6, gone: false });
+                state = 'play';
+              }, 1650);
+            }
+          }
+          updateChips();
+        }
+      });
+      if (allGone && state === 'play') {
+        // لم يلتقط شيئًا: أعد نفس السؤال
+        spawnClouds();
+      }
+    }
+    clouds.forEach(function (c) { if (!c.gone) drawCloud(c); });
+    drawPlane();
+    if (state === 'feedback' && performance.now() < feedbackUntil) {
+      g.fillStyle = 'rgba(18,41,77,.85)';
+      g.font = '800 30px "Noto Sans Arabic", sans-serif';
+      g.textAlign = 'center';
+      g.fillText(feedbackMsg, W / 2, H * 0.32);
+    }
+    if (state !== 'over') requestAnimationFrame(loop);
+  }
+
+  function finish(completed) {
+    state = 'over';
+    cv.style.display = 'none';
+    document.getElementById('q-banner').style.display = 'none';
+    document.getElementById('r-score').textContent = arNum(score) + ' نقطة';
+    document.getElementById('r-msg').textContent = !completed ? 'نفدت القلوب! حاول رحلة أهدأ '
+      : (okCount === qs.length ? 'هبوط مثالي! كل الإجابات صحيحة ' : 'أنهيت الرحلة ');
+    document.getElementById('r-ok').textContent = arNum(okCount) + ' / ' + arNum(qs.length);
+    document.getElementById('r-hearts').textContent = arNum(Math.max(hearts, 0));
+    document.getElementById('result').style.display = 'block';
+    if (completed) BarqSound.win();
+  }
+  document.getElementById('again').addEventListener('click', function () { location.reload(); });
+
+  updateChips();
+  spawnClouds();
+  loop();
+})();
+</script>
+</body>
+</html>
