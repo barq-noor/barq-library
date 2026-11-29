@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T02:22:22Z",
+ "updatedAt": "2026-11-29T02:26:36Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -986,8 +986,8 @@
    "file": "packs/math-g12-s2-pure.json",
    "count": 24,
    "v": 1,
-   "bytes": 143112,
-   "sha256": "45137547ab0cb92d7bb77fcdb74fc41d412887fcf3d9eabb8ce7e9fad3d24814",
+   "bytes": 142968,
+   "sha256": "79031dcea51bd99c7b4ee29a9dc172ef603a3d4cc831ead1e701634d0ecef908",
    "reviewed": true,
    "images": "none",
    "title": "بحتة"
