@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:38:14Z",
+ "updatedAt": "2026-11-29T06:40:36Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -2113,10 +2113,10 @@
    "grade": "الصف السابع",
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/english-g7-s2.json",
-   "count": 43,
-   "v": 1,
-   "bytes": 182846,
-   "sha256": "f2b5582c0c57daaa9a8e5022f94484cd29ba9805bc326303ed290f2ee09b3d4c",
+   "count": 45,
+   "v": 2,
+   "bytes": 260371,
+   "sha256": "75a852c5a6c06568955fe83e9476bcd52558a63ada5d68c71318d532c54dc08e",
    "reviewed": true,
    "images": "none"
   },
