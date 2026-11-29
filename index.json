@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T09:38:36Z",
+ "updatedAt": "2026-11-29T09:56:28Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -58,8 +58,8 @@
    "file": "packs/arabic-g11-s1-mufeed.json",
    "count": 21,
    "v": 1,
-   "bytes": 239530,
-   "sha256": "46c34395a263f645e4c123f7f4314ca4a2d184d87cad4543f9e62dd60abcbd9f",
+   "bytes": 365689,
+   "sha256": "4cda977069b8c8083c5abb7d58b5f5d70ba4b2b1ab90bb4e3a318f082ab52283",
    "reviewed": true,
    "images": "none",
    "title": "المفيد"
@@ -535,8 +535,8 @@
    "file": "packs/chemistry-g11-s2.json",
    "count": 18,
    "v": 1,
-   "bytes": 168103,
-   "sha256": "d1c2bf5720e17438f70fcab132790463f4694cbc386ae6aedf7d1e64fa57ade0",
+   "bytes": 174019,
+   "sha256": "21e8c7d7b3e4c1eda5adce3b5c561843a75df5764ee0d0682f7fa04f000e3865",
    "reviewed": true,
    "images": "none"
   },
@@ -547,8 +547,8 @@
    "file": "packs/chemistry-g12-s1.json",
    "count": 23,
    "v": 1,
-   "bytes": 222787,
-   "sha256": "c790bba5a345502e753c720ab3354e7ef3da268829f49beba912ee25baa59214",
+   "bytes": 230538,
+   "sha256": "550e2dc31e0ae7229605477f1263d198116bd97e1db99326d5e51f3adad22cc6",
    "reviewed": true,
    "images": "none"
   },
@@ -931,8 +931,8 @@
    "file": "packs/ict-g10-s1.json",
    "count": 5,
    "v": 1,
-   "bytes": 43198,
-   "sha256": "f1ffd24424368a34c796fb8ce2fb22c3eb09c2a0d0c5d3ef53c138fb3c3fd401",
+   "bytes": 50352,
+   "sha256": "9e0a2b5f8ed9eb936398ecc65fff3993f4aaba6908fa89372d09db989f6076b2",
    "reviewed": true,
    "images": "none"
   },
@@ -977,10 +977,10 @@
    "grade": "الصف الثاني عشر",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/ict-g12-s1.json",
-   "count": 9,
+   "count": 13,
    "v": 1,
-   "bytes": 77565,
-   "sha256": "4227698a279f4572387aecaa2c499405263741dce8995c921c226296b4fabed2",
+   "bytes": 112880,
+   "sha256": "1107dec60e8a85a64ad446a27b4b56ab101ffc9acc1bb1fb1258ba47e3918648",
    "reviewed": true,
    "images": "none"
   },
@@ -1087,8 +1087,8 @@
    "file": "packs/ict-g8-s2.json",
    "count": 9,
    "v": 1,
-   "bytes": 108755,
-   "sha256": "1af959db15f94ef9f331ffdee7d2a08fac40163f6259652bcf0a36d81a02f2c9",
+   "bytes": 130454,
+   "sha256": "1801ca8e5f8d3d98c90cf6d6821d4eaad471a28eae08ac404289ea9c30168cdb",
    "reviewed": true,
    "images": "none"
   },
@@ -1123,8 +1123,8 @@
    "file": "packs/islamic-g10-s1.json",
    "count": 23,
    "v": 1,
-   "bytes": 194137,
-   "sha256": "916f034336b78f522167ab5648d25aab20adb73e8b78f90b7f9938a7eae413db",
+   "bytes": 239999,
+   "sha256": "bf0b4792c2791cffc63e1dbba612a634e5c99041cf3553e580e7ae04055bef08",
    "reviewed": true,
    "images": "none"
   },
@@ -1546,10 +1546,10 @@
    "grade": "الصف الثاني عشر",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g12-s1-pure.json",
-   "count": 35,
+   "count": 28,
    "v": 1,
-   "bytes": 228626,
-   "sha256": "07bdd89b800961a2671be650f91579e82cc88cb84e97bfed4fa0875b5d981d6e",
+   "bytes": 207931,
+   "sha256": "be915f9d0289ca486be0d1d6caa6fea2909987c62a66499fd86da3864769924a",
    "reviewed": true,
    "images": "none",
    "title": "بحتة"
