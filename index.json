@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T07:52:26Z",
+ "updatedAt": "2026-11-29T08:02:42Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -10,8 +10,8 @@
    "file": "packs/alaalm-g12-s1.json",
    "count": 9,
    "v": 1,
-   "bytes": 151454,
-   "sha256": "9e1ce3607d801b5be52cd1574a00a0b22aca0bd11ba5e4db29a31f641537d68a",
+   "bytes": 176597,
+   "sha256": "d07cec61588b4dc360cf4ca2afd8666f840d90bac1d9980292a26c25423c8c0b",
    "reviewed": true,
    "images": "none"
   },
@@ -22,8 +22,8 @@
    "file": "packs/alaalm-g12-s2.json",
    "count": 10,
    "v": 1,
-   "bytes": 106747,
-   "sha256": "35514989ac5339bd065ab7a461187d347e7f8e12de221eafbad81b836bd63bef",
+   "bytes": 142541,
+   "sha256": "48433127302cb5a184660740074f2e96849da8b60a9e667899d3a5842eacca70",
    "reviewed": true,
    "images": "none"
   },
@@ -343,8 +343,8 @@
    "file": "packs/art-g12-s1.json",
    "count": 15,
    "v": 1,
-   "bytes": 128309,
-   "sha256": "653d7438da71272fce3e11f3e972f24b8a6a6847c5faac2cf6077e7f06a1b991",
+   "bytes": 128299,
+   "sha256": "e07c2e584ccedb51cd9dbdedb12557771017f4fd08fcc2d87bc5438bdf13d044",
    "reviewed": true,
    "images": "none"
   },
@@ -355,8 +355,8 @@
    "file": "packs/art-g12-s2.json",
    "count": 14,
    "v": 1,
-   "bytes": 110853,
-   "sha256": "36c69ff951f6b004d3bfa2d055e3ad610d318299677c1254d163b9591dc84771",
+   "bytes": 110866,
+   "sha256": "224fdc5c6dbd075ad287ed956e9771750d7393f22eaa05c952d1d6bf47f446b3",
    "reviewed": true,
    "images": "none"
   },
@@ -413,10 +413,10 @@
    "grade": "الصف الثاني عشر",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/biology-g12-s1.json",
-   "count": 86,
+   "count": 25,
    "v": 1,
-   "bytes": 599937,
-   "sha256": "0633ab914b48cda97abd1631cb25ee9e13b603545ca17f9b77a89b0e3164e336",
+   "bytes": 428580,
+   "sha256": "fc8a4053e8bbe5240164070655499c7c58adb64a41cb8895edab3ea4ea4c702d",
    "reviewed": true,
    "images": "none"
   },
@@ -679,8 +679,8 @@
    "file": "packs/english-g12-insights3-wb.json",
    "count": 57,
    "v": 1,
-   "bytes": 221844,
-   "sha256": "d0e096ae812e249adbb1b3a949cd4b1b7f338dc40e8c6f4d56703a7ffd53cb0e",
+   "bytes": 316800,
+   "sha256": "c0b3bafaa898b960463daf68c03c8728eb6ea61a8a5427c403104319b43c82cf",
    "reviewed": true,
    "images": "none"
   },
@@ -907,8 +907,8 @@
    "file": "packs/geotech-g12-year.json",
    "count": 17,
    "v": 1,
-   "bytes": 274223,
-   "sha256": "e5fa201f2be086e107e7c33241b2a73427c53ede591daa27aed07775e0b92813",
+   "bytes": 307717,
+   "sha256": "f57359aacde515dc7da570274651dc4b1bf444b63a5d38db529ac52eb886810c",
    "reviewed": true,
    "images": "none"
   },
@@ -1135,8 +1135,8 @@
    "file": "packs/islamic-g10-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 159447,
-   "sha256": "1023a97c1c207021105bb937aa404d24f9ceb2dd278534a960b19663be99a4a5",
+   "bytes": 166411,
+   "sha256": "95a446cec574a22964be554a4f1897aecef72feb238558800b37e97cd26a9c82",
    "reviewed": true,
    "images": "none"
   },
@@ -1575,7 +1575,7 @@
    "count": 24,
    "v": 1,
    "bytes": 142981,
-   "sha256": "73f41cf4e222d44b26385a05f8c29838499916bdc4ed3750506baf8923e527f5",
+   "sha256": "3f63937baed0a26eec4cdfdf540c37b22562532db70f032796c077477fd7ce07",
    "reviewed": true,
    "images": "none",
    "title": "بحتة"
@@ -1935,8 +1935,8 @@
    "file": "packs/science-g6-s2.json",
    "count": 17,
    "v": 1,
-   "bytes": 124170,
-   "sha256": "86da51fcd277ddf7b21b6d8e2c153fa350e6c28faab9c0da14fa2551e2377bb6",
+   "bytes": 180410,
+   "sha256": "8c4962af82a27462e47b25aa06ed33dc12af899745ea89aec613db9305ecdb41",
    "reviewed": true,
    "images": "none"
   },
