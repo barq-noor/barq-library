@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T02:19:17Z",
+ "updatedAt": "2026-11-29T02:22:22Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -2249,6 +2249,18 @@
    "v": 1,
    "bytes": 71990,
    "sha256": "d7f0ab4f9c41c571246fdf50f3cdacd0d80e5599ca9199c5952d8144b250464e",
+   "reviewed": true,
+   "images": "none"
+  },
+  {
+   "subject": "مسارك المهني",
+   "grade": "الصف العاشر",
+   "semester": "العام الدراسي (كتاب واحد)",
+   "file": "packs/career-g10.json",
+   "count": 10,
+   "v": 1,
+   "bytes": 70647,
+   "sha256": "f6a1ef98394089c3b7d60a45685865fd9851247df05aa603920a1b249c69cc0f",
    "reviewed": true,
    "images": "none"
   }
