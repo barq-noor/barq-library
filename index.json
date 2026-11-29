@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T01:59:41Z",
+ "updatedAt": "2026-11-29T02:01:44Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -2213,6 +2213,18 @@
    "v": 1,
    "bytes": 262404,
    "sha256": "ef237cbaac20bc0cc335117e2dcdb4533475daae9f5fc2efe0e9894604cc97cc",
+   "reviewed": true,
+   "images": "none"
+  },
+  {
+   "subject": "اللغة الإنجليزية",
+   "grade": "الصف الحادي عشر",
+   "semester": "الكتاب كاملاً (الفصلان)",
+   "file": "packs/english-g11-insights2-wb.json",
+   "count": 50,
+   "v": 1,
+   "bytes": 185665,
+   "sha256": "10f870f6e44b6f8d21241e2dba5e58ed2a2eebd2cfa6208a31b2b383f779a75e",
    "reviewed": true,
    "images": "none"
   }
