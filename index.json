@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:28:23Z",
+ "updatedAt": "2026-11-29T06:29:27Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -200,10 +200,10 @@
    "grade": "الصف العاشر",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/physics-g10-s1.json",
-   "count": 39,
+   "count": 29,
    "v": 1,
-   "bytes": 314640,
-   "sha256": "e8a99cfee41ab189962b7c76804e061b5bef86918846992ed874d3b9b8965d64",
+   "bytes": 326894,
+   "sha256": "a378bdad1f4dd0f559750b8b263f4c5a4d48ec42a5a8c5f2c1e7f6ce7f261e10",
    "reviewed": true,
    "images": "none"
   },
@@ -1191,8 +1191,8 @@
    "file": "packs/social-g7-s1.json",
    "count": 8,
    "v": 1,
-   "bytes": 78491,
-   "sha256": "f11873ae9b362ed965ddadc54a88f04db9d1ffe6bd2e2eb5b9e0760e218412f9",
+   "bytes": 92423,
+   "sha256": "1e4f87d1a9c292add0345c5a84471609f5833a22801b0d7c44c4c6bf629676cb",
    "reviewed": true,
    "images": "none"
   },
@@ -1203,8 +1203,8 @@
    "file": "packs/social-g7-s2.json",
    "count": 9,
    "v": 1,
-   "bytes": 68598,
-   "sha256": "5faafbf4c79c780b3cf171615ef2c0c0e60e7b19c36960ecb4ecaccc6a5008e3",
+   "bytes": 68688,
+   "sha256": "a33e23a10fdd45b16767fee78fc69064876fc1969bb640c184b3f981e88b8d2d",
    "reviewed": true,
    "images": "none"
   },
@@ -1381,10 +1381,10 @@
    "grade": "الصف الثامن",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/english-g8-s1.json",
-   "count": 41,
+   "count": 44,
    "v": 1,
-   "bytes": 257086,
-   "sha256": "f2d3dda778cad6683f411698f8c1bd2fe1da98d89ea9f688eec7be6a26c05b7f",
+   "bytes": 263374,
+   "sha256": "99da2d9d25e3531a71e4e0df5e7e684bb666e057bdfe514a5d6be512cc586449",
    "reviewed": true,
    "images": "none"
   },
@@ -1707,8 +1707,8 @@
    "file": "packs/music-g10-s1.json",
    "count": 9,
    "v": 1,
-   "bytes": 63837,
-   "sha256": "278dbd3cd9dcdfc688c68f44be09ecfc1275a89e1f653fbff488e44b54ad01e8",
+   "bytes": 70440,
+   "sha256": "1d7fe1205b951fbac55404e97b841a235981488859ace8e60b23812e88dcb5c3",
    "reviewed": true,
    "images": "none"
   },
@@ -1719,8 +1719,8 @@
    "file": "packs/music-g10-s2.json",
    "count": 9,
    "v": 1,
-   "bytes": 69485,
-   "sha256": "1c7332c25d004225c9fd9733e7e94b878cd6c703547732098a7decb75477f045",
+   "bytes": 76280,
+   "sha256": "583f98a9109a9d90ffce58479b1d561ca6ac7a79864a7445d13e1366a6fb8ef6",
    "reviewed": true,
    "images": "none"
   },
@@ -1755,8 +1755,8 @@
    "file": "packs/music-g9-s1.json",
    "count": 9,
    "v": 1,
-   "bytes": 51777,
-   "sha256": "b0c005f313606985f6fa2db24a4831143af2f01fa4b3ccf8939a614304888b7f",
+   "bytes": 57526,
+   "sha256": "4b6a212d539a0e4d44b586948b792b5829c6118877ccdd4686b04ed2a247d47c",
    "reviewed": true,
    "images": "none"
   },
@@ -1767,8 +1767,8 @@
    "file": "packs/music-g9-s2.json",
    "count": 9,
    "v": 1,
-   "bytes": 51480,
-   "sha256": "5dd31e95844db64b677894beb7165de651b8ed0f2059999af7a32510a82813b1",
+   "bytes": 57429,
+   "sha256": "27bed9f051ff0f49ef61d578eb92b96631a56554cbf7d00446a9889c76e4d015",
    "reviewed": true,
    "images": "none"
   },
