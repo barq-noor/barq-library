@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T08:55:32Z",
+ "updatedAt": "2026-11-29T09:10:55Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -175,8 +175,8 @@
    "file": "packs/arabic-g5-s1.json",
    "count": 54,
    "v": 1,
-   "bytes": 367751,
-   "sha256": "71d388a42bc3a6df361d9cd6e3794d26f97b8680d7bbd5e1a86c32f169e285d8",
+   "bytes": 418410,
+   "sha256": "1be84e4bd563b66183c1350f321e021b5ba820c7d60c5e12dbe962a1e8590cc0",
    "reviewed": true,
    "images": "none"
   },
@@ -365,10 +365,10 @@
    "grade": "الصف العاشر",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/biology-g10-s1.json",
-   "count": 22,
+   "count": 13,
    "v": 1,
-   "bytes": 178541,
-   "sha256": "ddcfb85a7b97aabeb9a192fe175b1ae27a3d507cc3d5ba8ed9e0a02e7cb3927d",
+   "bytes": 166038,
+   "sha256": "e944a198c52435bf6f2b2f87fe7551d9f85a57105f94862e7995da2c497ee38a",
    "reviewed": true,
    "images": "none"
   },
@@ -991,8 +991,8 @@
    "file": "packs/ict-g12-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 133287,
-   "sha256": "acd33923bf8e2e0d47642edfe4a2f6a8c9860eaad3ab64f8ece76b18d826c5f1",
+   "bytes": 153881,
+   "sha256": "6d10fb8a338fb357f98b9e05b07779529b41bce29fe27dd1bfde5b3ec14f8684",
    "reviewed": true,
    "images": "none"
   },
@@ -1303,8 +1303,8 @@
    "file": "packs/islamic-g9-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 183417,
-   "sha256": "c25cd894a9cb62ac5d81d955e084df5a952909b31a7a9e15f46a1a68c1d902ff",
+   "bytes": 224020,
+   "sha256": "5ec69f2a99ab59420da5712aa4d43cbea9b02165adeac367f4e1a56bd31bd076",
    "reviewed": true,
    "images": "none"
   },
