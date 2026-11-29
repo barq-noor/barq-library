@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T08:21:02Z",
+ "updatedAt": "2026-11-29T08:26:57Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -123,8 +123,8 @@
    "file": "packs/arabic-g12-s1-mufeed.json",
    "count": 16,
    "v": 1,
-   "bytes": 202688,
-   "sha256": "e5324004e7dc1644e10d04dc0993ad495d8abf8a5bbafff38ecae8c596dc0fce",
+   "bytes": 221949,
+   "sha256": "cbc89ea8d774ff5b9cf0ed17d8f56f5a0b90db3d1a492e29830b77134e93a439",
    "reviewed": true,
    "images": "none",
    "title": "المفيد"
@@ -149,8 +149,8 @@
    "file": "packs/arabic-g12-s2-mufeed.json",
    "count": 17,
    "v": 1,
-   "bytes": 265892,
-   "sha256": "3cf48cc6ba859769ea68314bac045a5867cc3d2487df5ee56715b26b8cbf1d99",
+   "bytes": 288672,
+   "sha256": "21dbb542f82fb65418c1d0b51abdc27401f75a962c36723b1accb9b15e6fd3f3",
    "reviewed": true,
    "images": "none",
    "title": "المفيد"
@@ -175,8 +175,8 @@
    "file": "packs/arabic-g5-s1.json",
    "count": 54,
    "v": 1,
-   "bytes": 367810,
-   "sha256": "aa77b804ffece031cb7e99492c4fb46fa870fbd8af5357733c641a7bcef055a4",
+   "bytes": 367751,
+   "sha256": "71d388a42bc3a6df361d9cd6e3794d26f97b8680d7bbd5e1a86c32f169e285d8",
    "reviewed": true,
    "images": "none"
   },
@@ -187,8 +187,8 @@
    "file": "packs/arabic-g5-s2.json",
    "count": 51,
    "v": 1,
-   "bytes": 339426,
-   "sha256": "8c50948a556684893c8e0696d0c26be21374dc93b2d2008da3364038de1de846",
+   "bytes": 339866,
+   "sha256": "50068ecc97c9646922bcd4b61dfc1f246a7fa033ab9d0dfbc602e7187e30023d",
    "reviewed": true,
    "images": "none"
   },
@@ -211,8 +211,8 @@
    "file": "packs/arabic-g6-s2.json",
    "count": 51,
    "v": 1,
-   "bytes": 312746,
-   "sha256": "646c08aec5d607dcbe34f98a9aa32836a9d57f8f21d2c4cafc4a483283797cb5",
+   "bytes": 312720,
+   "sha256": "497afb026d72ec3e7b3b39d193be2d4553b086f234231aa11589c2c140a0b3c9",
    "reviewed": true,
    "images": "none"
   },
@@ -223,8 +223,8 @@
    "file": "packs/arabic-g7-s1.json",
    "count": 38,
    "v": 1,
-   "bytes": 412027,
-   "sha256": "d9343742b052a2ddcba189bda7d14bf079d9ee9d8f9744fdf3084e3ce210117e",
+   "bytes": 411754,
+   "sha256": "158a8da87d59841734767b59d6957d12803e883286ff869332c6b212fc877eb0",
    "reviewed": true,
    "images": "none"
   },
@@ -235,8 +235,8 @@
    "file": "packs/arabic-g7-s2.json",
    "count": 37,
    "v": 1,
-   "bytes": 274997,
-   "sha256": "49508c5e51abc07573a1d429dbae7624ee31c49eaa405848ec31b9d4657e0cd9",
+   "bytes": 274917,
+   "sha256": "698d8c791bbf645b0279cbe8a89d3a9197afeb3e1f7d220639844da13bb557ba",
    "reviewed": true,
    "images": "none"
   },
@@ -247,8 +247,8 @@
    "file": "packs/arabic-g8-s1.json",
    "count": 28,
    "v": 1,
-   "bytes": 211158,
-   "sha256": "7da83e64e80879fd917301bc0b40b7a1bd919cb914693c4d254f94570b0120c1",
+   "bytes": 211005,
+   "sha256": "b6b54bccc798203c718513a73bde4de6da4e375e6e43c1107de25a815490c289",
    "reviewed": true,
    "images": "none"
   },
@@ -259,8 +259,8 @@
    "file": "packs/arabic-g8-s2.json",
    "count": 29,
    "v": 1,
-   "bytes": 208116,
-   "sha256": "c5fae9627b65ad79d5314366bf88f0ab8108eeb427b6dd22320893e4f58a325c",
+   "bytes": 208065,
+   "sha256": "ba190aca5807b2ef8cc6bf0100c7e58299f3180f48b1188646348e67a042f917",
    "reviewed": true,
    "images": "none"
   },
@@ -343,8 +343,8 @@
    "file": "packs/art-g12-s1.json",
    "count": 15,
    "v": 1,
-   "bytes": 128299,
-   "sha256": "e07c2e584ccedb51cd9dbdedb12557771017f4fd08fcc2d87bc5438bdf13d044",
+   "bytes": 133683,
+   "sha256": "7d247090d638ed519c0a014152f79de335277621c2e71b7773c1db718e39713c",
    "reviewed": true,
    "images": "none"
   },
@@ -355,8 +355,8 @@
    "file": "packs/art-g12-s2.json",
    "count": 14,
    "v": 1,
-   "bytes": 110866,
-   "sha256": "224fdc5c6dbd075ad287ed956e9771750d7393f22eaa05c952d1d6bf47f446b3",
+   "bytes": 114575,
+   "sha256": "a9b599e2b4fd7f3802535fd035ee994bdcddde24fae111a09bb34bdf191ea95b",
    "reviewed": true,
    "images": "none"
   },
@@ -1483,8 +1483,8 @@
    "file": "packs/math-g11-s1-advanced.json",
    "count": 32,
    "v": 1,
-   "bytes": 222311,
-   "sha256": "7bfd9afbaf022394091ba34511f96b6ec80ea6b42875e38bead8c69dbeec5606",
+   "bytes": 222185,
+   "sha256": "4dd2c4188d3d0efc909ead2483e8629de69794a9cac40b27956f072cf2981b9c",
    "reviewed": true,
    "images": "none",
    "title": "متقدّم"
@@ -1496,8 +1496,8 @@
    "file": "packs/math-g11-s1-basic.json",
    "count": 24,
    "v": 1,
-   "bytes": 185154,
-   "sha256": "99af148504e8f663a445fd9ffdf1b6cdaaf80472d90be0812e27a983712cda6f",
+   "bytes": 185160,
+   "sha256": "004225befa9c19483554769550ac99716d13057383d1c9635263dcc80c67c333",
    "reviewed": true,
    "images": "none",
    "title": "أساسي"
@@ -1522,8 +1522,8 @@
    "file": "packs/math-g11-s2-basic.json",
    "count": 19,
    "v": 1,
-   "bytes": 119049,
-   "sha256": "6e14c68a4cea6d3b7ef84057fc66a096924259de9761460a27172894f920c82b",
+   "bytes": 119019,
+   "sha256": "61e92f47f0d78cf3abafdbb6680f56fd934bda6cc3d1ea2e7111c1093b63c59d",
    "reviewed": true,
    "images": "none",
    "title": "أساسي"
