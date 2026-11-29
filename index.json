@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:51:55Z",
+ "updatedAt": "2026-11-29T06:54:33Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -95,10 +95,10 @@
    "grade": "الصف الحادي عشر",
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/arabic-g11-s2-mufeed.json",
-   "count": 14,
+   "count": 16,
    "v": 1,
-   "bytes": 139441,
-   "sha256": "efb15259788321e4ff77baf798bc67f01e2de978409d8a42cef4196fbf8565dc",
+   "bytes": 146150,
+   "sha256": "23b6d8117fafe65d908155876633a356afd9115dbbf171b7aa3f2fbf2e55d7d4",
    "reviewed": true,
    "images": "none",
    "title": "المفيد"
@@ -511,8 +511,8 @@
    "file": "packs/chemistry-g10-s2.json",
    "count": 10,
    "v": 1,
-   "bytes": 109570,
-   "sha256": "5d1be3065ecb0c88250da033d31168aa647d43830e6c61a14c5ff9883e3b2399",
+   "bytes": 125813,
+   "sha256": "725d0fe5a394082211eefc18ef98c59b2b3bdabf5c19838cfbfab38f90c9a356",
    "reviewed": true,
    "images": "none"
   },
@@ -1837,10 +1837,10 @@
    "grade": "الصف الحادي عشر",
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/physics-g11-s2.json",
-   "count": 29,
+   "count": 34,
    "v": 1,
-   "bytes": 229267,
-   "sha256": "18489a66a75ca0329468536c3bc000ad2bb7924f2771412fa7df719515d7fa7b",
+   "bytes": 313289,
+   "sha256": "a63bb3bf5bf8b374a9aceb64c5e4dee273cea14824e4ad3a991b5f335ef25af0",
    "reviewed": true,
    "images": "none"
   },
@@ -1851,8 +1851,8 @@
    "file": "packs/physics-g12-s1.json",
    "count": 28,
    "v": 1,
-   "bytes": 188476,
-   "sha256": "4c1b4e541dc9b9ab186c4aa193079c2ac026bba250f1e9e1993e8eab320d8bab",
+   "bytes": 221527,
+   "sha256": "83efa8aa09c5b18a1f9ab0811eb313087f2ab1b285f97fb4dfad36157b324250",
    "reviewed": true,
    "images": "none"
   },
@@ -1863,8 +1863,8 @@
    "file": "packs/physics-g12-s2.json",
    "count": 24,
    "v": 1,
-   "bytes": 165757,
-   "sha256": "089d288c0e2b0b3af5d3c3575671e8697402b7084af71f8316ea0d3039b681bc",
+   "bytes": 195562,
+   "sha256": "c576c5949360b32a2b9c91a4506177551878b010f42accf35f385bced8de6c21",
    "reviewed": true,
    "images": "none"
   },
