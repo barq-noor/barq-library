@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:06:53Z",
+ "updatedAt": "2026-11-29T06:10:21Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -571,8 +571,8 @@
    "file": "packs/arabic-g5-s2.json",
    "count": 51,
    "v": 1,
-   "bytes": 310183,
-   "sha256": "03757e841d667ea435e563b3b47f5d7db183b2a23403ead9bcf57795636c2dcc",
+   "bytes": 311171,
+   "sha256": "3ded48f06bb2b4f59862a3be654016065a68440a44ff82d3b5fe075fe313e269",
    "reviewed": true,
    "images": "none"
   },
@@ -631,8 +631,8 @@
    "file": "packs/arabic-g8-s1.json",
    "count": 27,
    "v": 1,
-   "bytes": 131026,
-   "sha256": "0cc936bfb0800dd3a496b8f8e0cd77b6c6d6a338448df4225f34792ebcb66feb",
+   "bytes": 139345,
+   "sha256": "66fe1b260d08b7b7d7a0153fa2190d282ca3a940f6fad508d33dce5875d810de",
    "reviewed": true,
    "images": "none"
   },
