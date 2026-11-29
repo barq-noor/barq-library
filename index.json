@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:40:36Z",
+ "updatedAt": "2026-11-29T06:43:18Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -358,8 +358,8 @@
    "file": "packs/science-g7-s2.json",
    "count": 34,
    "v": 1,
-   "bytes": 307301,
-   "sha256": "cd91c88a5fd07f53281f9f9ff9aaeec102521cc6f5f88c4db38c809c60251ccd",
+   "bytes": 307305,
+   "sha256": "94bbbf126450b11303e5f1485aa3a0f7670a1ceb46db7b46fe9ba0b3cbfffa2d",
    "reviewed": true,
    "images": "none"
   },
@@ -494,8 +494,8 @@
    "file": "packs/arabic-g11-s2.json",
    "count": 35,
    "v": 1,
-   "bytes": 431191,
-   "sha256": "c22bd5267be8ad15b3c6e4b4295e6a6fdca8274909d79af8fcfcfc0f6db61ea4",
+   "bytes": 431028,
+   "sha256": "5cce519b3ed55a5eff1479e9ff8154fd48109ae15fb58b8034911fd479a3c9f8",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس"
@@ -1119,8 +1119,8 @@
    "file": "packs/social-g10-s1.json",
    "count": 10,
    "v": 1,
-   "bytes": 158737,
-   "sha256": "937c68aaa350652745b198b474abea7f42cbc3d4c975a5c2d8847d2d290f4adf",
+   "bytes": 184584,
+   "sha256": "8daac74a8721928592efb0eab7d85a39931927f1a95ecc32a750226be4b188ba",
    "reviewed": true,
    "images": "none"
   },
@@ -1393,10 +1393,10 @@
    "grade": "الصف التاسع",
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/english-g9-s2.json",
-   "count": 25,
+   "count": 49,
    "v": 1,
-   "bytes": 200288,
-   "sha256": "2dcfd553dfe21fb028089c831654bec53941674a3dc287536b79241adbfe63a6",
+   "bytes": 262683,
+   "sha256": "156739efe5f048e14ee9fd9ceff04f7b98ec865606cd2185e03a3fc5f134f295",
    "reviewed": true,
    "images": "none"
   },
@@ -2007,8 +2007,8 @@
    "file": "packs/sports-g12-s1.json",
    "count": 12,
    "v": 1,
-   "bytes": 104467,
-   "sha256": "7e81451cd5b3c32bb9cb6fa3df0a173c50c5fa501e38005b37af2defedd47a3d",
+   "bytes": 113673,
+   "sha256": "e16ab5a382cf02c3367c3d46d2595e1481e1489f94c5f1ad2234cdd5d9fa35b3",
    "reviewed": true,
    "images": "none"
   },
@@ -2019,8 +2019,8 @@
    "file": "packs/sports-g12-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 107601,
-   "sha256": "efe0db88ee8ab3d60467e19394ced425a38f83a8420138a275b1534d4d979647",
+   "bytes": 109276,
+   "sha256": "6f5c3006e8c9b793e274034a0f695cf6135307e6969640ad7b1e5513173405e5",
    "reviewed": true,
    "images": "none"
   },
