@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:54:33Z",
+ "updatedAt": "2026-11-29T06:56:26Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -69,10 +69,10 @@
    "grade": "الصف الحادي عشر",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g11-s1-munes-book.json",
-   "count": 28,
+   "count": 32,
    "v": 1,
-   "bytes": 192179,
-   "sha256": "3932e02f00e443a91f2808ef2e113fd7f81196426fb1ee8d682798d4211df1db",
+   "bytes": 216858,
+   "sha256": "29969ac9bf907e9746c66344e1b5fde3e6a1295da04cc77abd0d96900da26cc1",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس (نسخة مبنية من الكتاب)"
@@ -845,10 +845,10 @@
    "grade": "الصف الحادي عشر",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/envsci-g11-s1.json",
-   "count": 29,
+   "count": 10,
    "v": 1,
-   "bytes": 264959,
-   "sha256": "98f6e83e69ab66b126ab491771bc228df88719fc51d243500e18425f6c8ef228",
+   "bytes": 190018,
+   "sha256": "e1977b8015397a6eeba9932e1f4ae72ce2aea7b54f214a5e9cd31ed3326d72f5",
    "reviewed": true,
    "images": "none"
   },
@@ -857,10 +857,10 @@
    "grade": "الصف الحادي عشر",
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/envsci-g11-s2.json",
-   "count": 41,
+   "count": 9,
    "v": 1,
-   "bytes": 361235,
-   "sha256": "c21469610eba46d0b9908ff9ccfedd1ec1e3ab4792bb08e1f6ea794c5e282e32",
+   "bytes": 221129,
+   "sha256": "ddfb3d06b5c118469fd4abff82b3c3ff627448b214aa71d3cf9b81391cbcf312",
    "reviewed": true,
    "images": "none"
   },
@@ -871,8 +871,8 @@
    "file": "packs/envsci-g12-s1.json",
    "count": 64,
    "v": 1,
-   "bytes": 397846,
-   "sha256": "eb9ac2a13b579786ba4cec0abd680b00d2c43b6f66c83606de00df676e153d48",
+   "bytes": 504604,
+   "sha256": "ad5034a4acc4ea4096cb607e7108d32a1e99253e3bf1be7da3ca34372a2e5d73",
    "reviewed": true,
    "images": "none"
   },
@@ -883,8 +883,8 @@
    "file": "packs/envsci-g12-s2.json",
    "count": 65,
    "v": 1,
-   "bytes": 778553,
-   "sha256": "df10defcfaa9402f4c8998945914a71c288c2308fbd97f76f2f1bb05ba114efa",
+   "bytes": 826850,
+   "sha256": "fd698906b8f919321255b5e91bdf6e6261b3218650b748d7de734f5276f6da40",
    "reviewed": true,
    "images": "none"
   },
@@ -1887,8 +1887,8 @@
    "file": "packs/physics-g9-s2.json",
    "count": 12,
    "v": 1,
-   "bytes": 127036,
-   "sha256": "687fc737d9a0a040e74c4f56495cd2214b2e4062518b417abdae416846a82328",
+   "bytes": 151843,
+   "sha256": "c0fc2f805e84c6567031031579f20188d3edf496bfc5d6866ec72b1fe799fea8",
    "reviewed": true,
    "images": "none"
   },
