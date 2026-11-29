@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-28T19:26:59Z",
+ "updatedAt": "2026-11-29T01:57:50Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -2153,6 +2153,18 @@
    "v": 1,
    "bytes": 187645,
    "sha256": "4d9ce00d8a2926e68e140f903ae2afc5e91669298783ffb796e013685195a43c",
+   "reviewed": true,
+   "images": "none"
+  },
+  {
+   "subject": "العلوم البيئية",
+   "grade": "الصف الثاني عشر",
+   "semester": "الفصل الدراسي الأول",
+   "file": "packs/envsci-g12-s1.json",
+   "count": 64,
+   "v": 1,
+   "bytes": 397846,
+   "sha256": "eb9ac2a13b579786ba4cec0abd680b00d2c43b6f66c83606de00df676e153d48",
    "reviewed": true,
    "images": "none"
   }
