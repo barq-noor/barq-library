@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T08:11:02Z",
+ "updatedAt": "2026-11-29T08:21:02Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -415,8 +415,8 @@
    "file": "packs/biology-g12-s1.json",
    "count": 25,
    "v": 1,
-   "bytes": 428580,
-   "sha256": "fc8a4053e8bbe5240164070655499c7c58adb64a41cb8895edab3ea4ea4c702d",
+   "bytes": 474686,
+   "sha256": "f8e582b6eab799d7807f7d294bb84cc22046b47c583fa450e57301c458f87e62",
    "reviewed": true,
    "images": "none"
   },
@@ -847,8 +847,8 @@
    "file": "packs/envsci-g11-s1.json",
    "count": 10,
    "v": 1,
-   "bytes": 190018,
-   "sha256": "e1977b8015397a6eeba9932e1f4ae72ce2aea7b54f214a5e9cd31ed3326d72f5",
+   "bytes": 218733,
+   "sha256": "20b3f1e520e03e376b1b872be2bfc29edcbba93d1068aaf3b2041332a44e50f1",
    "reviewed": true,
    "images": "none"
   },
@@ -859,8 +859,8 @@
    "file": "packs/envsci-g11-s2.json",
    "count": 9,
    "v": 1,
-   "bytes": 221129,
-   "sha256": "ddfb3d06b5c118469fd4abff82b3c3ff627448b214aa71d3cf9b81391cbcf312",
+   "bytes": 269366,
+   "sha256": "5ed528e9bd6f0ea42b0e295e9bdd091b307626f24f9ecf51732e54062075cc73",
    "reviewed": true,
    "images": "none"
   },
@@ -965,10 +965,10 @@
    "grade": "الصف الحادي عشر",
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/ict-g11-s2.json",
-   "count": 11,
+   "count": 17,
    "v": 1,
-   "bytes": 75286,
-   "sha256": "f73ab6441dc82d8cc610b1f0e3e6a319d81a2992beb743a86ebdcc9c66698ca6",
+   "bytes": 134723,
+   "sha256": "c2a061a21c81ee3e3271c963e71aa6f1e37438b4968b56ae09d2f125b88683e0",
    "reviewed": true,
    "images": "none"
   },
@@ -1063,8 +1063,8 @@
    "file": "packs/ict-g7-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 107795,
-   "sha256": "9574f6b1f1c479b3350d0f1ea8a17f6b7a77ef00fe570d4cd0dfb00917b7d746",
+   "bytes": 126457,
+   "sha256": "2267c237a84db73ec88f813a02b7ddde87f186e653a9e7ecef9cb8a24c11cca5",
    "reviewed": true,
    "images": "none"
   },
@@ -1135,8 +1135,8 @@
    "file": "packs/islamic-g10-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 172003,
-   "sha256": "c9286f8a9f0f6b8bb2a91e1da46af52442a6e39190bdf0cd937300a354e2f8bd",
+   "bytes": 184177,
+   "sha256": "6e03c7e28e88afa4f602fe1016036d3a49f93466d0d447e43f6802b24590a2aa",
    "reviewed": true,
    "images": "none"
   },
@@ -1339,8 +1339,8 @@
    "file": "packs/lifeskills-g5-s1.json",
    "count": 4,
    "v": 1,
-   "bytes": 50750,
-   "sha256": "2f44b43ecb73fcc347659201b928fb0d5e258dda693b5bdbaa7eeccb6fe55144",
+   "bytes": 50748,
+   "sha256": "bfe867811c41263cc0a244ce45c8d8f0d4dc252e5bb0e9846313db8fa6b62182",
    "reviewed": true,
    "images": "none"
   },
@@ -1411,8 +1411,8 @@
    "file": "packs/lifeskills-g8-s1.json",
    "count": 6,
    "v": 1,
-   "bytes": 95960,
-   "sha256": "a5cad5b69cbd224cb815446c9268b433044e5a41635e116c430dc8f4cf4481b6",
+   "bytes": 95971,
+   "sha256": "4a456cc6e50a14eb6151422c4eca9469307a031ca07d91a34be69133f34faed5",
    "reviewed": true,
    "images": "none"
   },
@@ -1779,8 +1779,8 @@
    "file": "packs/music-g9-s1.json",
    "count": 9,
    "v": 1,
-   "bytes": 57526,
-   "sha256": "4b6a212d539a0e4d44b586948b792b5829c6118877ccdd4686b04ed2a247d47c",
+   "bytes": 57524,
+   "sha256": "345b2f3529bc1f719e62241cc3c4bb36500b3c6dc4f6dad8a51db85cc4b6a05b",
    "reviewed": true,
    "images": "none"
   },
@@ -1815,8 +1815,8 @@
    "file": "packs/physics-g10-s2.json",
    "count": 17,
    "v": 1,
-   "bytes": 221786,
-   "sha256": "815cb03b5d3dc9ecf70275bc46cd26a9c1495d74285e7be6a6956be832a1efb7",
+   "bytes": 248143,
+   "sha256": "9bea768150edce7f7c96331f572ef181570db7de085a5d4184ab6635408d308b",
    "reviewed": true,
    "images": "none"
   },
