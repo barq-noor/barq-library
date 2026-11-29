@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T01:57:50Z",
+ "updatedAt": "2026-11-29T01:59:41Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -1335,8 +1335,8 @@
    "file": "packs/english-g5-s1.json",
    "count": 55,
    "v": 1,
-   "bytes": 303710,
-   "sha256": "7ad2e3050ffe8fd971c865a72fe8ea7aa6fe4b518a9896f7b0f8dbc5c6ef2e34",
+   "bytes": 305163,
+   "sha256": "ab9525f70feec2f403146da190b0deb9354c428009f79f811606c7576af3e0e7",
    "reviewed": true,
    "images": "none"
   },
@@ -2165,6 +2165,54 @@
    "v": 1,
    "bytes": 397846,
    "sha256": "eb9ac2a13b579786ba4cec0abd680b00d2c43b6f66c83606de00df676e153d48",
+   "reviewed": true,
+   "images": "none"
+  },
+  {
+   "subject": "اللغة الإنجليزية",
+   "grade": "الصف الحادي عشر",
+   "semester": "الكتاب كاملاً (الفصلان)",
+   "file": "packs/english-g11-insights2.json",
+   "count": 72,
+   "v": 1,
+   "bytes": 280357,
+   "sha256": "a4a980773766224a7fc5c513485f1148fe746fef89bf86895b0ecec4c33bb1af",
+   "reviewed": true,
+   "images": "none"
+  },
+  {
+   "subject": "اللغة الإنجليزية",
+   "grade": "الصف الحادي عشر",
+   "semester": "القصص القرائية (العام الدراسي كاملاً)",
+   "file": "packs/english-g11-reader.json",
+   "count": 18,
+   "v": 1,
+   "bytes": 80026,
+   "sha256": "d89a226cbac80e01f0ec0a9c295cb97d2ba765f0aaa1928f5f44188058fc37f4",
+   "reviewed": true,
+   "images": "none"
+  },
+  {
+   "subject": "اللغة الإنجليزية",
+   "grade": "الصف الثاني عشر",
+   "semester": "الكتاب كاملاً (الفصلان)",
+   "file": "packs/english-g12-insights3-wb.json",
+   "count": 57,
+   "v": 1,
+   "bytes": 221844,
+   "sha256": "d0e096ae812e249adbb1b3a949cd4b1b7f338dc40e8c6f4d56703a7ffd53cb0e",
+   "reviewed": true,
+   "images": "none"
+  },
+  {
+   "subject": "اللغة الإنجليزية",
+   "grade": "الصف الثاني عشر",
+   "semester": "الكتاب كاملاً (الفصلان)",
+   "file": "packs/english-g12-insights3.json",
+   "count": 73,
+   "v": 1,
+   "bytes": 262404,
+   "sha256": "ef237cbaac20bc0cc335117e2dcdb4533475daae9f5fc2efe0e9894604cc97cc",
    "reviewed": true,
    "images": "none"
   }
