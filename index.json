@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:10:21Z",
+ "updatedAt": "2026-11-29T06:26:07Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -557,10 +557,10 @@
    "grade": "الصف الخامس",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g5-s1.json",
-   "count": 50,
+   "count": 54,
    "v": 1,
-   "bytes": 355108,
-   "sha256": "f5f55bc5641cec7be700302f504a49b33446d6dc123f2efd2549a35b75ac46d6",
+   "bytes": 367810,
+   "sha256": "aa77b804ffece031cb7e99492c4fb46fa870fbd8af5357733c641a7bcef055a4",
    "reviewed": true,
    "images": "none"
   },
@@ -629,10 +629,10 @@
    "grade": "الصف الثامن",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g8-s1.json",
-   "count": 27,
+   "count": 28,
    "v": 1,
-   "bytes": 139345,
-   "sha256": "66fe1b260d08b7b7d7a0153fa2190d282ca3a940f6fad508d33dce5875d810de",
+   "bytes": 144951,
+   "sha256": "72699dc22ce1c2d0c158c64dc26f89b2549f9ab45228226b4f9d0a926e12d8cd",
    "reviewed": true,
    "images": "none"
   },
