@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T08:40:41Z",
+ "updatedAt": "2026-11-29T08:55:32Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -199,8 +199,8 @@
    "file": "packs/arabic-g6-s1.json",
    "count": 51,
    "v": 1,
-   "bytes": 323243,
-   "sha256": "574689ae7bbc90e868e1bb8fea515c5d54e947db9a24cd2f198787c31deb15f3",
+   "bytes": 323307,
+   "sha256": "17ff896b029d0fc20768b032d5c5be5c1b278bf6207529e7dc72352e17e3cccc",
    "reviewed": true,
    "images": "none"
   },
@@ -451,8 +451,8 @@
    "file": "packs/biology-g9-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 138983,
-   "sha256": "378f8065950200230205ebbfc05bbf5e44616a461cb240668e7d3862b31c954a",
+   "bytes": 151650,
+   "sha256": "593f20c63c6d4c8304de8995046b01ffcca93bd524ea030419054f6b1402fc2f",
    "reviewed": true,
    "images": "none"
   },
@@ -1099,8 +1099,8 @@
    "file": "packs/ict-g9-s1.json",
    "count": 10,
    "v": 1,
-   "bytes": 158332,
-   "sha256": "3c811b7c3ac587dee7d041c86b12ff6c446475a501f2ae5bc4c74319ac11f3c8",
+   "bytes": 173166,
+   "sha256": "2389236f6ba6e461599ae17fce004275d8f5f155936b6466ec8454a43fee65ac",
    "reviewed": true,
    "images": "none"
   },
@@ -1135,8 +1135,8 @@
    "file": "packs/islamic-g10-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 220034,
-   "sha256": "7d7fbc409263ecd7b49c2f4baf881deb828c9b572506980f9cfafdcf119684fd",
+   "bytes": 232242,
+   "sha256": "d6bf6442509646524552f8d3cabda6f18bbbcd7975a563a8a40ea25f89903bd1",
    "reviewed": true,
    "images": "none"
   },
@@ -1303,8 +1303,8 @@
    "file": "packs/islamic-g9-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 160826,
-   "sha256": "d205a1fcd0a1c765b048f9820a695bd609102c16f55e66847e421244741d27d1",
+   "bytes": 183417,
+   "sha256": "c25cd894a9cb62ac5d81d955e084df5a952909b31a7a9e15f46a1a68c1d902ff",
    "reviewed": true,
    "images": "none"
   },
@@ -1959,8 +1959,8 @@
    "file": "packs/science-g7-s2.json",
    "count": 34,
    "v": 1,
-   "bytes": 307305,
-   "sha256": "94bbbf126450b11303e5f1485aa3a0f7670a1ceb46db7b46fe9ba0b3cbfffa2d",
+   "bytes": 409108,
+   "sha256": "9d4bbefdaef03bb951c8f57d42e7f091774bd65c849537b44bbf0dcd3a24a5b9",
    "reviewed": true,
    "images": "none"
   },
