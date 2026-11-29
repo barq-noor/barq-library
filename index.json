@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T15:00:14Z",
+ "updatedAt": "2026-11-29T15:39:57Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -84,8 +84,8 @@
    "file": "packs/arabic-g11-s1.json",
    "count": 32,
    "v": 1,
-   "bytes": 527341,
-   "sha256": "453a687681ab0e9aab47cef1207ce84a49310b1aad1bae8e65075a1363ad55f0",
+   "bytes": 528439,
+   "sha256": "58457ace15aa9911cb5f3316478138b17f4f0988a48964a0bace32526e78b044",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس"
@@ -136,8 +136,8 @@
    "file": "packs/arabic-g12-s1.json",
    "count": 36,
    "v": 1,
-   "bytes": 619851,
-   "sha256": "12cd0260c9e52320315fd00567d9bfcc942f8cfc4c38c21e648dcc4c11c44183",
+   "bytes": 629685,
+   "sha256": "103b63edd0bac1756f2e70e58e096072771a153e0840856a495e0e54cfcd924a",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس"
@@ -162,8 +162,8 @@
    "file": "packs/arabic-g12-s2.json",
    "count": 33,
    "v": 1,
-   "bytes": 493398,
-   "sha256": "8c8e1245dd58566ba11d2467d195621b2b54bbd3db0f17b6c29442f5322138ef",
+   "bytes": 504784,
+   "sha256": "60b3b1d68b2591b1194a510102aeb6bf3ca4144fe8876e979c698d0b3ddfa0f0",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس"
@@ -175,8 +175,8 @@
    "file": "packs/arabic-g5-s1.json",
    "count": 54,
    "v": 1,
-   "bytes": 563802,
-   "sha256": "04bfccd088453f69e580768cb99e297ee261a41c15f092f8ceabcd1238957931",
+   "bytes": 564928,
+   "sha256": "736b9000caf7e93c7f5a49957338efcf12d0216003b8aa2c7409d1e7b6f48c5c",
    "reviewed": true,
    "images": "none"
   },
@@ -199,8 +199,8 @@
    "file": "packs/arabic-g6-s1.json",
    "count": 51,
    "v": 1,
-   "bytes": 492507,
-   "sha256": "9a7b231c6e31fa435a6cf8288960a21260798e0381fa18af0f63245caa5c46cf",
+   "bytes": 493791,
+   "sha256": "ec3254bcc2a72d34e161a71420bb6cbf5403e1791c420c2d9801e5965e3cbd7e",
    "reviewed": true,
    "images": "none"
   },
@@ -211,8 +211,8 @@
    "file": "packs/arabic-g6-s2.json",
    "count": 51,
    "v": 1,
-   "bytes": 403831,
-   "sha256": "70c5ff94b1dfe9037d33937292535a9d2be8989b1d6edc30d85f126e3866d486",
+   "bytes": 412665,
+   "sha256": "b65c014f1bc750ded79c1a8d521c3cb1845b682f76768eb0e30ebc5a9dfceb1b",
    "reviewed": true,
    "images": "none"
   },
@@ -235,8 +235,8 @@
    "file": "packs/arabic-g7-s2.json",
    "count": 37,
    "v": 1,
-   "bytes": 456811,
-   "sha256": "fcf9de16c37c0bfb2613bebee86cfe10d82c691a55b8395f2cefd530a8f48a58",
+   "bytes": 463624,
+   "sha256": "18fa1e9f9a154ca484f43ae5e63d84057055c5ea2552f44706e80030ed3c950d",
    "reviewed": true,
    "images": "none"
   },
@@ -259,8 +259,8 @@
    "file": "packs/arabic-g8-s2.json",
    "count": 29,
    "v": 1,
-   "bytes": 386224,
-   "sha256": "f75194d4b0c4e7febe284e518ad8c626882b67b3a891661dcb8c42a6b4892a4e",
+   "bytes": 389279,
+   "sha256": "d6cb4fde088592dfdda7e43363615a73458c3fcbf643439a8461ffa19155d9b5",
    "reviewed": true,
    "images": "none"
   },
@@ -1803,8 +1803,8 @@
    "file": "packs/physics-g10-s1.json",
    "count": 29,
    "v": 1,
-   "bytes": 378505,
-   "sha256": "d4885c8325292adcb363f4afa952f1598e011b45b254d44bc5658001242a6974",
+   "bytes": 379599,
+   "sha256": "2603e21de3ad410eb8f7fa961b5a273ae4e5dc5b5c77fe813bc40fda8f60cd09",
    "reviewed": true,
    "images": "none"
   },
@@ -1815,8 +1815,8 @@
    "file": "packs/physics-g10-s2.json",
    "count": 17,
    "v": 1,
-   "bytes": 266686,
-   "sha256": "47b4e39b6ba81745f47707b548866f4a0274213683e40f66cb7a400c38bc5a28",
+   "bytes": 267681,
+   "sha256": "638f5d5a250edde9092c3bec3bc6c114bfb4876f951b4433a737b6f023b9027b",
    "reviewed": true,
    "images": "none"
   },
@@ -1827,8 +1827,8 @@
    "file": "packs/physics-g11-s1.json",
    "count": 37,
    "v": 1,
-   "bytes": 332632,
-   "sha256": "0d50507ff2da64f5e0c03071a35247ed48e4a0880cf0d62af49d89f454b0bad2",
+   "bytes": 333093,
+   "sha256": "a90433291c345b78b3045bbd88067791378a5e98d434007354caa0c6f20a71cd",
    "reviewed": true,
    "images": "none"
   },
@@ -1851,8 +1851,8 @@
    "file": "packs/physics-g12-s1.json",
    "count": 28,
    "v": 1,
-   "bytes": 253934,
-   "sha256": "cad4224078015e79c459b69cfff588e5d0dea1f591003f68575b179b0f7aaed3",
+   "bytes": 261485,
+   "sha256": "0bf11dd0b4f77c36360734cd9f4cba4e73cce16060141cfbdd90f440e5580b59",
    "reviewed": true,
    "images": "none"
   },
@@ -1863,8 +1863,8 @@
    "file": "packs/physics-g12-s2.json",
    "count": 24,
    "v": 1,
-   "bytes": 222698,
-   "sha256": "0a174abbd051efa09fc75d37eacc5ac8d6efb7aa0d5331b4bb6d20c6a325e452",
+   "bytes": 224571,
+   "sha256": "ef5ce5f3a5812f3424ccaa508acb23cb2ec4b26be4d2d0d2ca588afd44bdcefd",
    "reviewed": true,
    "images": "none"
   },
