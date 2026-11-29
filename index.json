@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T10:12:03Z",
+ "updatedAt": "2026-11-29T10:24:38Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -10,8 +10,8 @@
    "file": "packs/alaalm-g12-s1.json",
    "count": 9,
    "v": 1,
-   "bytes": 176597,
-   "sha256": "d07cec61588b4dc360cf4ca2afd8666f840d90bac1d9980292a26c25423c8c0b",
+   "bytes": 213632,
+   "sha256": "6d790acca50315a81c6692122e7d1944fd75746030e938a6f6a7d18bc645fbbe",
    "reviewed": true,
    "images": "none"
   },
@@ -22,8 +22,8 @@
    "file": "packs/alaalm-g12-s2.json",
    "count": 10,
    "v": 1,
-   "bytes": 142541,
-   "sha256": "48433127302cb5a184660740074f2e96849da8b60a9e667899d3a5842eacca70",
+   "bytes": 165545,
+   "sha256": "b72bee8d9aa01c9b6adf250a5d1326c304f128af2676c5e355d82704a81ff8bf",
    "reviewed": true,
    "images": "none"
   },
@@ -427,8 +427,8 @@
    "file": "packs/biology-g12-s2.json",
    "count": 18,
    "v": 1,
-   "bytes": 389609,
-   "sha256": "89bbb424820adabe9aa353dea939441d080cd18b0898dddc81afa8ee6b7b6383",
+   "bytes": 417682,
+   "sha256": "117f9b303dd701278cb781fb8b47cc5d35f8fe4aea13a372aa94c63c17925a9c",
    "reviewed": true,
    "images": "none"
   },
@@ -955,8 +955,8 @@
    "file": "packs/ict-g11-s1.json",
    "count": 20,
    "v": 1,
-   "bytes": 164259,
-   "sha256": "b7b4bb5b93fea0085f6de6bcd4de78876d95a07402df86d4869605ff665658ad",
+   "bytes": 220317,
+   "sha256": "7101d547202e9371dde65bc9c36605de30378475dfd04d5459b083b3416b5d88",
    "reviewed": true,
    "images": "none"
   },
@@ -979,8 +979,8 @@
    "file": "packs/ict-g12-s1.json",
    "count": 13,
    "v": 1,
-   "bytes": 112880,
-   "sha256": "1107dec60e8a85a64ad446a27b4b56ab101ffc9acc1bb1fb1258ba47e3918648",
+   "bytes": 148461,
+   "sha256": "354b324735d7f73ce538e848df123854627ad4ccdc0c908c3a8f60b74a420519",
    "reviewed": true,
    "images": "none"
   },
@@ -991,8 +991,8 @@
    "file": "packs/ict-g12-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 153881,
-   "sha256": "6d10fb8a338fb357f98b9e05b07779529b41bce29fe27dd1bfde5b3ec14f8684",
+   "bytes": 180980,
+   "sha256": "12d29ab3a91077ff1dce1e45cf5e1efb2f309be5b7f76cf568fe3f94bb062912",
    "reviewed": true,
    "images": "none"
   },
@@ -1051,8 +1051,8 @@
    "file": "packs/ict-g7-s1.json",
    "count": 12,
    "v": 1,
-   "bytes": 111974,
-   "sha256": "fc843234bc642abd444b5899f4061b3bf6a7eb027294dc932493a8006faee2da",
+   "bytes": 152157,
+   "sha256": "f3783cefaa086c400ad46a985b167e7a93b9eeb5ffcb488b0805e5dd329452a4",
    "reviewed": true,
    "images": "none"
   },
@@ -1123,8 +1123,8 @@
    "file": "packs/islamic-g10-s1.json",
    "count": 23,
    "v": 1,
-   "bytes": 282691,
-   "sha256": "22f231fba29096f8066d81f60fa7cf9e81cbd9ad877b75ac5cc7576297675811",
+   "bytes": 331266,
+   "sha256": "6c795170ef305a101155a34d04d910353f3537416776ab35504b841ee9eef2d3",
    "reviewed": true,
    "images": "none"
   },
@@ -1681,10 +1681,10 @@
    "grade": "الصف التاسع",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g9-s1.json",
-   "count": 53,
+   "count": 61,
    "v": 1,
-   "bytes": 462703,
-   "sha256": "164b2402bb75a35b6704ec7f4af745f7a51a10b6f55c72df4221a462fa947724",
+   "bytes": 551902,
+   "sha256": "39e3664b041128ba42ce8e40d25aed77222690a8f4c624d9162a796cdf29c642",
    "reviewed": true,
    "images": "none"
   },
@@ -1899,8 +1899,8 @@
    "file": "packs/science-g5-s1.json",
    "count": 21,
    "v": 1,
-   "bytes": 191768,
-   "sha256": "794840091b319f52ef9de24fe645fa04f3f4653eb6943b54cebe896f3f6c9205",
+   "bytes": 231947,
+   "sha256": "014b27360bf0ff1582b42fbb9eb7429f5da10f3d9d745f8055e61a3788e07fd2",
    "reviewed": true,
    "images": "none"
   },
@@ -1911,8 +1911,8 @@
    "file": "packs/science-g5-s2.json",
    "count": 19,
    "v": 1,
-   "bytes": 182439,
-   "sha256": "4267dfa97655549605c4a0ccd7ac1156863fa00f0eb6fa8684b6fb56937c860d",
+   "bytes": 213516,
+   "sha256": "1db20236c224550cedff38029423f7e55af0550c71346f373c8489432ce6496d",
    "reviewed": true,
    "images": "none"
   },
@@ -1923,8 +1923,8 @@
    "file": "packs/science-g6-s1.json",
    "count": 23,
    "v": 1,
-   "bytes": 220602,
-   "sha256": "d1b07476b5f482032050306a0a3f3a19822163681db7d3f1ef5cce5ff96d9ff2",
+   "bytes": 259214,
+   "sha256": "4659441e66cc7efd47261db0f5632a2cbb501f8f8ab5161366f762bfa7f9b87f",
    "reviewed": true,
    "images": "none"
   },
@@ -1935,8 +1935,8 @@
    "file": "packs/science-g6-s2.json",
    "count": 17,
    "v": 1,
-   "bytes": 180410,
-   "sha256": "8c4962af82a27462e47b25aa06ed33dc12af899745ea89aec613db9305ecdb41",
+   "bytes": 206988,
+   "sha256": "841bd5a9faa73237e86106c1929eba8c8d7e6337380e72b880d2e87a26caf5c5",
    "reviewed": true,
    "images": "none"
   },
@@ -2259,8 +2259,8 @@
    "file": "packs/watani-g12-s1.json",
    "count": 6,
    "v": 1,
-   "bytes": 87519,
-   "sha256": "a18e3693d560ed3bda393889d82bbe844b3fdb2e96cbb7d978993dfb5b8b9546",
+   "bytes": 103333,
+   "sha256": "eba049d7ddb6619d12f3119db13d6566c9152b27340ece7a47a7df59ceb988f1",
    "reviewed": true,
    "images": "none"
   },
@@ -2271,8 +2271,8 @@
    "file": "packs/watani-g12-s2.json",
    "count": 6,
    "v": 1,
-   "bytes": 73486,
-   "sha256": "04e961305770c4764c5102af38ac245eedf6d81c3f177365fef6294a7e79c4c1",
+   "bytes": 89341,
+   "sha256": "cd23afef3fb28f22030f02660848cef21ffb8ba490cebf170434d3bf08ad77ce",
    "reviewed": true,
    "images": "none"
   }
