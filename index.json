@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T02:15:41Z",
+ "updatedAt": "2026-11-29T02:19:17Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -2237,6 +2237,18 @@
    "v": 1,
    "bytes": 68618,
    "sha256": "fa901b13821635a784b68b206edb4597fdb9a8ab9a7158d146fcb335c8cb12a1",
+   "reviewed": true,
+   "images": "none"
+  },
+  {
+   "subject": "مسارك المهني",
+   "grade": "الصف الحادي عشر",
+   "semester": "العام الدراسي (كتاب واحد)",
+   "file": "packs/career-g11.json",
+   "count": 10,
+   "v": 1,
+   "bytes": 71990,
+   "sha256": "d7f0ab4f9c41c571246fdf50f3cdacd0d80e5599ca9199c5952d8144b250464e",
    "reviewed": true,
    "images": "none"
   }
