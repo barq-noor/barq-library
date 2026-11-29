@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T04:27:52Z",
+ "updatedAt": "2026-11-29T06:00:51Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -428,10 +428,10 @@
    "grade": "الصف العاشر",
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/arabic-g10-s2.json",
-   "count": 38,
+   "count": 39,
    "v": 1,
-   "bytes": 298193,
-   "sha256": "25631aa9e7e2c3f19bf3d83a1a4bf97f572ffc9834fe9fedae542c05ba8b8124",
+   "bytes": 304736,
+   "sha256": "249d6ccd90f4839670a4fd63426719671a6dd797197c145e57dfb9ad65d70086",
    "reviewed": true,
    "images": "none"
   },
