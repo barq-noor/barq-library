@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:29:27Z",
+ "updatedAt": "2026-11-29T06:33:01Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -272,10 +272,10 @@
    "grade": "الصف التاسع",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/physics-g9-s1.json",
-   "count": 45,
+   "count": 26,
    "v": 1,
-   "bytes": 291833,
-   "sha256": "e74168f9f893b456dd0ed9f6f8c0c3e325035e98dfba1cb1fa5aa6c5d5c8b0b3",
+   "bytes": 236196,
+   "sha256": "8ddffcabf16c18ac4eedf97db7e70a59f3308f00de7b2e5bf85d9e0b1691eed2",
    "reviewed": true,
    "images": "none"
   },
@@ -322,8 +322,8 @@
    "file": "packs/science-g6-s1.json",
    "count": 23,
    "v": 1,
-   "bytes": 155181,
-   "sha256": "f44207cfc7b9161390b2b0122c6656839f842d29f87f017e8eda1c737b30bfa2",
+   "bytes": 155169,
+   "sha256": "c57a8136f35d3741860b1a4133b62f39f89c81a1c43c482090232f046afa2445",
    "reviewed": true,
    "images": "none"
   },
@@ -358,8 +358,8 @@
    "file": "packs/science-g7-s2.json",
    "count": 34,
    "v": 1,
-   "bytes": 307334,
-   "sha256": "6f43883cb2141487527cdc8fe104e941ab372fc0dc309dd0587a273683d041c8",
+   "bytes": 307301,
+   "sha256": "cd91c88a5fd07f53281f9f9ff9aaeec102521cc6f5f88c4db38c809c60251ccd",
    "reviewed": true,
    "images": "none"
   },
@@ -691,8 +691,8 @@
    "file": "packs/islamic-g10-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 156110,
-   "sha256": "57f69c32fb57931154c5785c30d80ef516aa254282de0a04fc118dd6854d68f3",
+   "bytes": 156020,
+   "sha256": "58f5471b255ce6bb2c2cad156eb742dbf17d64e38c877b3557642dfca3b1491d",
    "reviewed": true,
    "images": "none"
   },
@@ -1203,8 +1203,8 @@
    "file": "packs/social-g7-s2.json",
    "count": 9,
    "v": 1,
-   "bytes": 68688,
-   "sha256": "a33e23a10fdd45b16767fee78fc69064876fc1969bb640c184b3f981e88b8d2d",
+   "bytes": 79811,
+   "sha256": "92fb6ff5cac45787212ed2aaff6b073e25161ae9ede91e6024ecb4b2a80a7a97",
    "reviewed": true,
    "images": "none"
   },
@@ -1371,8 +1371,8 @@
    "file": "packs/english-g7-s1.json",
    "count": 44,
    "v": 1,
-   "bytes": 184052,
-   "sha256": "d414c219939ac18cc93fd83e48ca6f974768a5583f389956a5d4e5c54b5cc342",
+   "bytes": 231386,
+   "sha256": "3b10408c96f3f3c4357d65f26f36d5fadaf86411558ac87b6bb04be4da47b62c",
    "reviewed": true,
    "images": "none"
   },
