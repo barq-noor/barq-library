@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:44:53Z",
+ "updatedAt": "2026-11-29T06:51:55Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1825,10 +1825,10 @@
    "grade": "الصف الحادي عشر",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/physics-g11-s1.json",
-   "count": 21,
+   "count": 37,
    "v": 1,
-   "bytes": 156630,
-   "sha256": "991bdffbc218a6552e07c9a1ffcded994f0258f5f0404ffd5f30bf99952ebce2",
+   "bytes": 277685,
+   "sha256": "708d0646e567fc12272ffaa712dce39e200b369cd7f9c86b16260afd8ab0881e",
    "reviewed": true,
    "images": "none"
   },
@@ -1899,8 +1899,8 @@
    "file": "packs/science-g5-s1.json",
    "count": 21,
    "v": 1,
-   "bytes": 146037,
-   "sha256": "e2fbe94352c29f78fd26ae82cfa46f932d7c13581b9cccc86ca93a4a85fd0174",
+   "bytes": 191768,
+   "sha256": "794840091b319f52ef9de24fe645fa04f3f4653eb6943b54cebe896f3f6c9205",
    "reviewed": true,
    "images": "none"
   },
