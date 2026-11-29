@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T16:20:15Z",
+ "updatedAt": "2026-11-29T17:54:21Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -58,8 +58,8 @@
    "file": "packs/arabic-g11-s1-mufeed.json",
    "count": 21,
    "v": 1,
-   "bytes": 397076,
-   "sha256": "ca9a46514f06ede07dc64c7adbc696749d26a9336fdec040d9f15b21385eaf8e",
+   "bytes": 404712,
+   "sha256": "7119dcbe76306d473cabf1b64f183f7fa9255d48c90c16025e869271e420bd05",
    "reviewed": true,
    "images": "none",
    "title": "المفيد"
@@ -71,8 +71,8 @@
    "file": "packs/arabic-g11-s1-munes-book.json",
    "count": 32,
    "v": 1,
-   "bytes": 297551,
-   "sha256": "4ac272c8d7e28cafb4281d157fc7ab2226a033e34f380da8eb17aa545c4ba336",
+   "bytes": 304946,
+   "sha256": "9c649eaf1fa905887436ed1af8b837c640cf349aad193443a4de5e66ab39591e",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس (نسخة مبنية من الكتاب)"
@@ -84,8 +84,8 @@
    "file": "packs/arabic-g11-s1.json",
    "count": 32,
    "v": 1,
-   "bytes": 528439,
-   "sha256": "58457ace15aa9911cb5f3316478138b17f4f0988a48964a0bace32526e78b044",
+   "bytes": 535834,
+   "sha256": "49efb38cae2d07c68a0034251cf2821af422b5ea48d8956eb2a8a89ac21c9a7f",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس"
@@ -97,8 +97,8 @@
    "file": "packs/arabic-g11-s2-mufeed.json",
    "count": 16,
    "v": 1,
-   "bytes": 165864,
-   "sha256": "63f9aa524a5b2a803509a8b70543804f5f141abaf6e556e22501835da74e84c2",
+   "bytes": 167796,
+   "sha256": "2719f3d42e3e45103b84fcd388992750ae631d7b18139a48b5c50c8188874c57",
    "reviewed": true,
    "images": "none",
    "title": "المفيد"
@@ -110,8 +110,8 @@
    "file": "packs/arabic-g11-s2.json",
    "count": 35,
    "v": 1,
-   "bytes": 545372,
-   "sha256": "a5cf366906e50b79a70c3c7ba77bc680e632da5740238c39db61f2277e06c970",
+   "bytes": 548421,
+   "sha256": "4423488b1087ca6659f181f9702e42b4684bd8fbe79a189750b55554a3d447b4",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس"
