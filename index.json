@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T08:07:31Z",
+ "updatedAt": "2026-11-29T08:11:02Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -247,8 +247,8 @@
    "file": "packs/arabic-g8-s1.json",
    "count": 28,
    "v": 1,
-   "bytes": 163680,
-   "sha256": "beefefc7275e3158d32c863d64fc798605058c05b88e352e101ee1e7ec539066",
+   "bytes": 211158,
+   "sha256": "7da83e64e80879fd917301bc0b40b7a1bd919cb914693c4d254f94570b0120c1",
    "reviewed": true,
    "images": "none"
   },
@@ -403,8 +403,8 @@
    "file": "packs/biology-g11-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 231443,
-   "sha256": "34c780794f63dc9da7c113a09c3632045e3c24441e6b935deafe58ff3c9a29e6",
+   "bytes": 242241,
+   "sha256": "f6b6fd3724df28869ff99c7ef862c3f45dc05497cf870e83963e47fd5ce298f8",
    "reviewed": true,
    "images": "none"
   },
@@ -1135,8 +1135,8 @@
    "file": "packs/islamic-g10-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 166411,
-   "sha256": "95a446cec574a22964be554a4f1897aecef72feb238558800b37e97cd26a9c82",
+   "bytes": 172003,
+   "sha256": "c9286f8a9f0f6b8bb2a91e1da46af52442a6e39190bdf0cd937300a354e2f8bd",
    "reviewed": true,
    "images": "none"
   },
@@ -1509,8 +1509,8 @@
    "file": "packs/math-g11-s2-advanced.json",
    "count": 29,
    "v": 1,
-   "bytes": 170276,
-   "sha256": "6778896f98f238f3b3a1a0d11c56dc07cc3691a98be2bafc2863c19b6a824be7",
+   "bytes": 170337,
+   "sha256": "d686eff81f873c39e743efa6cf1d4689dc266237e016d8a7d8e628298c216ce6",
    "reviewed": true,
    "images": "none",
    "title": "متقدّم"
