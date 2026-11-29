@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T09:23:52Z",
+ "updatedAt": "2026-11-29T09:38:36Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -235,8 +235,8 @@
    "file": "packs/arabic-g7-s2.json",
    "count": 37,
    "v": 1,
-   "bytes": 274917,
-   "sha256": "698d8c791bbf645b0279cbe8a89d3a9197afeb3e1f7d220639844da13bb557ba",
+   "bytes": 312208,
+   "sha256": "607161110d6fc562d08196ebc7994c60abda871cfb07edd1409f832ba09aef49",
    "reviewed": true,
    "images": "none"
   },
@@ -559,8 +559,8 @@
    "file": "packs/chemistry-g12-s2.json",
    "count": 16,
    "v": 1,
-   "bytes": 155160,
-   "sha256": "1f9e3cb35424af0e02040b8d47869983586fff3f7bbcecc442a73d3077e3e10b",
+   "bytes": 161812,
+   "sha256": "755c579df62f71d17a1d9325f59af5e0b1688bfe3ac5dc13780d36cd1239676d",
    "reviewed": true,
    "images": "none"
   },
@@ -1049,10 +1049,10 @@
    "grade": "الصف السابع",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/ict-g7-s1.json",
-   "count": 9,
+   "count": 12,
    "v": 1,
-   "bytes": 73660,
-   "sha256": "6f7c936cb4acb433ce27ec15ee9751a1a07535bc36c66e1ce57068b3d53f70d0",
+   "bytes": 111974,
+   "sha256": "fc843234bc642abd444b5899f4061b3bf6a7eb027294dc932493a8006faee2da",
    "reviewed": true,
    "images": "none"
   },
@@ -1075,8 +1075,8 @@
    "file": "packs/ict-g8-s1.json",
    "count": 13,
    "v": 1,
-   "bytes": 117590,
-   "sha256": "1a06a85e29298a57e050fcc68dcf58d1e7ecc4af0fc398416ec9e811fa11a2f1",
+   "bytes": 140389,
+   "sha256": "fa1ec24887f6797647894b70f2688c421804992a8516a80dbb9a566f609ed629",
    "reviewed": true,
    "images": "none"
   },
@@ -1123,8 +1123,8 @@
    "file": "packs/islamic-g10-s1.json",
    "count": 23,
    "v": 1,
-   "bytes": 185596,
-   "sha256": "565f23ad0cdbf801cb4ad27c70b51ab4069e766f30f9e294f574807b86674935",
+   "bytes": 194137,
+   "sha256": "916f034336b78f522167ab5648d25aab20adb73e8b78f90b7f9938a7eae413db",
    "reviewed": true,
    "images": "none"
   },
@@ -1303,8 +1303,8 @@
    "file": "packs/islamic-g9-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 277273,
-   "sha256": "fdb84d9264ca89f495885abdc34e6aeb6ae3d5de5155c85c5286136ee9b0633d",
+   "bytes": 291575,
+   "sha256": "c64fc762cf89312f3bf0bc5a8852168b3b67be7fba6925f910a9695fc8bf3343",
    "reviewed": true,
    "images": "none"
   },
