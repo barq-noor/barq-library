@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:26:07Z",
+ "updatedAt": "2026-11-29T06:28:23Z",
  "packs": [
   {
    "subject": "الأحياء",
@@ -571,8 +571,8 @@
    "file": "packs/arabic-g5-s2.json",
    "count": 51,
    "v": 1,
-   "bytes": 311171,
-   "sha256": "3ded48f06bb2b4f59862a3be654016065a68440a44ff82d3b5fe075fe313e269",
+   "bytes": 315085,
+   "sha256": "3cd22cca3a76a91a23baebcac1e10752875b13cb481e8c10d671d9f4a0324387",
    "reviewed": true,
    "images": "none"
   },
