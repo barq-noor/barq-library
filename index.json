@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-29T06:56:26Z",
+ "updatedAt": "2026-11-29T07:08:51Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -187,8 +187,8 @@
    "file": "packs/arabic-g5-s2.json",
    "count": 51,
    "v": 1,
-   "bytes": 317769,
-   "sha256": "6c6bc3eecf8ad8dc0103b51c40400984b19ba2c3ab6a2ea101d09361dde5fed3",
+   "bytes": 339426,
+   "sha256": "8c50948a556684893c8e0696d0c26be21374dc93b2d2008da3364038de1de846",
    "reviewed": true,
    "images": "none"
   },
@@ -499,8 +499,8 @@
    "file": "packs/chemistry-g10-s1.json",
    "count": 16,
    "v": 1,
-   "bytes": 130319,
-   "sha256": "5601325cbda0b61359cb4d6a73ece55c2e6b98367e1eb19144a1aee9cebd003e",
+   "bytes": 150883,
+   "sha256": "eea66b9ddb4327b90f9172be232bb2bb7a0eb3cbf08c78141397c4258f52ead5",
    "reviewed": true,
    "images": "none"
   },
@@ -643,8 +643,8 @@
    "file": "packs/english-g11-reader.json",
    "count": 18,
    "v": 1,
-   "bytes": 80026,
-   "sha256": "d89a226cbac80e01f0ec0a9c295cb97d2ba765f0aaa1928f5f44188058fc37f4",
+   "bytes": 89321,
+   "sha256": "922951a2e41468879477c80ec257615ac1866ed1487c3575cdbd1c5c7ab22dea",
    "reviewed": true,
    "images": "none"
   },
@@ -655,8 +655,8 @@
    "file": "packs/english-g11-s1.json",
    "count": 28,
    "v": 1,
-   "bytes": 148023,
-   "sha256": "3d10cce936ee858291f8b4e51b502128777fb06c5726ae408c78c37643a01832",
+   "bytes": 188096,
+   "sha256": "991dff3fbb9eb872f5619ba5939ea3bc12ab6d14269adeb3777ee3fed92457c3",
    "reviewed": true,
    "images": "none"
   },
@@ -821,10 +821,10 @@
    "grade": "الصف التاسع",
    "semester": "الفصل الدراسي الأول",
    "file": "packs/english-g9-s1.json",
-   "count": 49,
+   "count": 50,
    "v": 1,
-   "bytes": 212383,
-   "sha256": "1d74588225b2ece9c84a47dfe1c8b46abaf1b80f316aa3da81628be40db42d2f",
+   "bytes": 266087,
+   "sha256": "3915075d7be5f3f7f5035845f77409ddb4b3c893dbf1d7fac03ee403be3e71f5",
    "reviewed": true,
    "images": "none"
   },
@@ -1147,8 +1147,8 @@
    "file": "packs/islamic-g11-s1.json",
    "count": 29,
    "v": 1,
-   "bytes": 205089,
-   "sha256": "23700de2638d90bff04c570962706e8bfb067155acc686bea24414957f4a55da",
+   "bytes": 213427,
+   "sha256": "195ad9c891cacf8f3b3be97a3c9b7d497a649a53fbccaaa0359d3a4e5513592e",
    "reviewed": true,
    "images": "none"
   },
@@ -1612,7 +1612,7 @@
    "count": 35,
    "v": 1,
    "bytes": 264507,
-   "sha256": "b9a8644c45afce8c046a7639a980a0008832ccea8a11087c0bb0f0daafe05c87",
+   "sha256": "8fc2e7c5f381579afa4cde743dde08f1f0cbd14a07af8c43fd6d530f48fe097d",
    "reviewed": true,
    "images": "none"
   },
@@ -1695,8 +1695,8 @@
    "file": "packs/math-g9-s2.json",
    "count": 29,
    "v": 1,
-   "bytes": 279217,
-   "sha256": "a25764415ff14e90e401cdcc3d1ac0f34aaf6b762427d3608fb8c8e202a23beb",
+   "bytes": 279244,
+   "sha256": "5d89497ce5fc385f0d5dc944201ebb6e1d764144d978ccbeea6793ed456fd801",
    "reviewed": true,
    "images": "none"
   },
@@ -1911,8 +1911,8 @@
    "file": "packs/science-g5-s2.json",
    "count": 19,
    "v": 1,
-   "bytes": 135916,
-   "sha256": "cfbd533cac381ebf014fa87dcc9ea4dbcd4fb4b58a6e5ac5151fbc1d6ec19c30",
+   "bytes": 182439,
+   "sha256": "4267dfa97655549605c4a0ccd7ac1156863fa00f0eb6fa8684b6fb56937c860d",
    "reviewed": true,
    "images": "none"
   },
