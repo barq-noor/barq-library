@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-30T15:11:19Z",
+ "updatedAt": "2026-11-30T15:21:59Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -71,8 +71,8 @@
    "file": "packs/arabic-g11-s1-munes-book.json",
    "count": 32,
    "v": 1,
-   "bytes": 309408,
-   "sha256": "50abf13395808e9dc154bb9bb4a62f5794ffeda684f91f363e59ad885d54d215",
+   "bytes": 321995,
+   "sha256": "6ec06bdf7da167ee69d3a03a98714af936f39cc833b98c8bf3d50c4e160310ad",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس (نسخة مبنية من الكتاب)"
