@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-30T07:22:49Z",
+ "updatedAt": "2026-11-30T07:46:00Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1123,8 +1123,8 @@
    "file": "packs/islamic-g10-s1.json",
    "count": 23,
    "v": 1,
-   "bytes": 403129,
-   "sha256": "7d8a7065c61e391ee3b93aea36c8938b2605b274bdfd2164f88e43ec61f4a82d",
+   "bytes": 403917,
+   "sha256": "f5cc8cc5387f5ff0e0e61febca1d0ff58961b3c37a42dc6c0b44d5e77c327e95",
    "reviewed": true,
    "images": "none"
   },
@@ -1147,8 +1147,8 @@
    "file": "packs/islamic-g11-s1.json",
    "count": 29,
    "v": 1,
-   "bytes": 287691,
-   "sha256": "a802aa91be9f912941d3ca02068c59fc75f082446012391d2136358950edac64",
+   "bytes": 288268,
+   "sha256": "ff84b142f6ad0158232a656c29d3a6efeaf9bac32c6b79f0875bccbf02bee470",
    "reviewed": true,
    "images": "none"
   },
@@ -1159,8 +1159,8 @@
    "file": "packs/islamic-g11-s2.json",
    "count": 26,
    "v": 1,
-   "bytes": 337566,
-   "sha256": "3f5d205336b0bb901f4c7842b34e8ba7bd8a1841a2d7eea2264543e25d44d94b",
+   "bytes": 337677,
+   "sha256": "eab7de2abfe3ea011b82073b5f0caefcf22ae6c98327ea1f055818823d794a4d",
    "reviewed": true,
    "images": "none"
   },
@@ -1171,8 +1171,8 @@
    "file": "packs/islamic-g12-s1.json",
    "count": 27,
    "v": 1,
-   "bytes": 556514,
-   "sha256": "4a14beb4859e1fb28a8619504a740badd128f67b986eb853b41e1b98eafde9d3",
+   "bytes": 556747,
+   "sha256": "6a67d08e5d1932855d082a91eb6746ece51847c35d8edad9cb5cb6118776d639",
    "reviewed": true,
    "images": "none"
   },
@@ -1183,8 +1183,8 @@
    "file": "packs/islamic-g12-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 565818,
-   "sha256": "4cfa6a9af9d5f485d0e39532186b6541f5389750a96f6344d0a4c5f7fefba26a",
+   "bytes": 567083,
+   "sha256": "02340c189f4207bbfe825e5e1a57b721d4791aa5593ce15e798656a14f641fde",
    "reviewed": true,
    "images": "none"
   },
@@ -1195,8 +1195,8 @@
    "file": "packs/islamic-g5-s1.json",
    "count": 27,
    "v": 1,
-   "bytes": 357619,
-   "sha256": "836178b20264d900ae21678a2a7b110b71c6a09ccd107ed0169b429ecfe572e4",
+   "bytes": 363424,
+   "sha256": "41cabb6adcecfb4c5f364ce3be80b20b7ec107eb5f39b583d54ad45eebc33b74",
    "reviewed": true,
    "images": "none"
   },
@@ -1207,8 +1207,8 @@
    "file": "packs/islamic-g5-s2.json",
    "count": 27,
    "v": 1,
-   "bytes": 365239,
-   "sha256": "c905718aaa7caddb083157713996d2c75f4cf4669a75045601e4bcc606680240",
+   "bytes": 369412,
+   "sha256": "365fa3e83853923b539112a6075b7b5223d272108f3eb1cf3d975688b1b36e61",
    "reviewed": true,
    "images": "none"
   },
@@ -1219,8 +1219,8 @@
    "file": "packs/islamic-g6-s1.json",
    "count": 27,
    "v": 1,
-   "bytes": 376105,
-   "sha256": "e92487501b3e849cae1b1d0bb5dab9a4f18e705af02f939f36fda62b366a7e82",
+   "bytes": 381521,
+   "sha256": "f1215c79da6fbd458ae266e5c62438e0ad877dbb292aca6dc2103c8d8f2b66d4",
    "reviewed": true,
    "images": "none"
   },
@@ -1231,8 +1231,8 @@
    "file": "packs/islamic-g6-s2.json",
    "count": 27,
    "v": 1,
-   "bytes": 323471,
-   "sha256": "3b948c6d2939e941141559b536fac9538fe18645a9800375e711e599af72d152",
+   "bytes": 324858,
+   "sha256": "4dee0196e819bd349c1d5da06d831c2a5b8a340f8eb3789012728cb95dfaf9cd",
    "reviewed": true,
    "images": "none"
   },
@@ -1243,8 +1243,8 @@
    "file": "packs/islamic-g7-s1.json",
    "count": 28,
    "v": 1,
-   "bytes": 288673,
-   "sha256": "93124f2a9f1a390aa1191582e431f68d7ef74def5fc899c16dbb9b3a9bf8cb4a",
+   "bytes": 292802,
+   "sha256": "3d8e5da20c2ef4d3e49a90c8bd36b5339e19ef3c2804b2d26b0f135e85ff2d31",
    "reviewed": true,
    "images": "none"
   },
@@ -1255,8 +1255,8 @@
    "file": "packs/islamic-g7-s2.json",
    "count": 26,
    "v": 1,
-   "bytes": 464170,
-   "sha256": "c575080902593e32e96f3f798273f6c3fd1e6f788e3f6f2a6e42d4f1b25ae797",
+   "bytes": 467067,
+   "sha256": "c2e6a01215628757ebe35057825195a1a63c4793969adcf1639bc7d77dd21889",
    "reviewed": true,
    "images": "none"
   },
@@ -1267,8 +1267,8 @@
    "file": "packs/islamic-g8-s1.json",
    "count": 29,
    "v": 1,
-   "bytes": 335976,
-   "sha256": "0a22ec93814f8d0a30482085b81acf8eb21992df1c07a81d78cbb36059b00092",
+   "bytes": 340194,
+   "sha256": "806a3ec06a59d4bf0a12ad23927d61274ce30a52ae572939fe0e62b48b917d2b",
    "reviewed": true,
    "images": "none"
   },
@@ -1279,8 +1279,8 @@
    "file": "packs/islamic-g8-s2.json",
    "count": 29,
    "v": 1,
-   "bytes": 364805,
-   "sha256": "2cb4066a3520fa26e6b4af1ddf00a468fc87abc2351d987e8a20228c48e28077",
+   "bytes": 367491,
+   "sha256": "6d28f69bb59336447429504b2606576f568b4ef62172f61f87c2c17cdb52493e",
    "reviewed": true,
    "images": "none"
   },
@@ -1291,8 +1291,8 @@
    "file": "packs/islamic-g9-s1.json",
    "count": 24,
    "v": 1,
-   "bytes": 461958,
-   "sha256": "afdc56a4d82e8ba49f0ad6fde54c3f5cd677c6390e190f10b8acc210474231a9",
+   "bytes": 467896,
+   "sha256": "0ec75fd2171eec0eccaae784031db7cb3a4ccc4ca2130538c17e47f2fd1625b7",
    "reviewed": true,
    "images": "none"
   },
@@ -1303,8 +1303,8 @@
    "file": "packs/islamic-g9-s2.json",
    "count": 23,
    "v": 1,
-   "bytes": 333684,
-   "sha256": "e59404acf106a89c3984b315c0378a2f7310790540aa6d61626d7d4129073d63",
+   "bytes": 339467,
+   "sha256": "72d44b722765bec8a554db01ecc263392ee20e54fb1f911e1a7dcf71917dad4c",
    "reviewed": true,
    "images": "none"
   },
