@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-30T15:11:00Z",
+ "updatedAt": "2026-11-30T15:11:06Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -979,8 +979,8 @@
    "file": "packs/ict-g12-s1.json",
    "count": 13,
    "v": 1,
-   "bytes": 156930,
-   "sha256": "70f0e348e9919be23028a42052dee018c9ecb86857ad7fc91bc82ccb74e52fd3",
+   "bytes": 160977,
+   "sha256": "9d53b5ce5f81314596cac35bbd9424709317a28e6751cc5d9a6405bf0e2270ed",
    "reviewed": true,
    "images": "none"
   },
