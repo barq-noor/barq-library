@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-11-30T15:21:59Z",
+ "updatedAt": "2026-11-30T16:20:07Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -48,6 +48,18 @@
    "v": 1,
    "bytes": 385919,
    "sha256": "8dd6f72998a2619b12474d215edcd52fc02ed44612e67143df387318c1254d5e",
+   "reviewed": true,
+   "images": "none"
+  },
+  {
+   "subject": "اللغة العربية",
+   "grade": "الصف الحادي عشر",
+   "semester": "العام الدراسي (كتاب واحد)",
+   "file": "packs/arabic-g11-homework.json",
+   "count": 2,
+   "v": 1,
+   "bytes": 14642,
+   "sha256": "87f61668dcabf74f59197785b04e9b0300a876abdd1c3515f5e170041aedf799",
    "reviewed": true,
    "images": "none"
   },
@@ -237,6 +249,18 @@
    "v": 1,
    "bytes": 491375,
    "sha256": "b770ccc42a5c66eb880b658c2d92c4356126103d4ac3cf67c221e40f37ea627e",
+   "reviewed": true,
+   "images": "none"
+  },
+  {
+   "subject": "اللغة العربية",
+   "grade": "الصف الثامن",
+   "semester": "العام الدراسي (كتاب واحد)",
+   "file": "packs/arabic-g8-homework.json",
+   "count": 1,
+   "v": 1,
+   "bytes": 6685,
+   "sha256": "f97e33bebfb5af14a6ab2d03ade768e7986b13b83fddb76a01584fad2c77c884",
    "reviewed": true,
    "images": "none"
   },
