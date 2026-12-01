@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T20:05:17Z",
+ "updatedAt": "2026-12-01T20:06:53Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1887,8 +1887,8 @@
    "file": "packs/physics-g12-s2.json",
    "count": 24,
    "v": 1,
-   "bytes": 238483,
-   "sha256": "69a63d159e692cfaf9b08f19ccae4456d38b274604c3e1cb408905206bb7416d",
+   "bytes": 239557,
+   "sha256": "141ee07fde026e966fb80411f20c109e30cb542ff2600dc6d2218d56c95a4f5e",
    "reviewed": true,
    "images": "none"
   },
