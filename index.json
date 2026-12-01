@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T15:18:19Z",
+ "updatedAt": "2026-12-01T15:19:59Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -174,8 +174,8 @@
    "file": "packs/arabic-g12-s2.json",
    "count": 33,
    "v": 1,
-   "bytes": 524185,
-   "sha256": "80fc6f20666b07a5d7d66ccacf64ec3f28582d728a118e0eed26c2e3b53b0782",
+   "bytes": 525351,
+   "sha256": "f8c2f3099017fb7c21296335e9f5c68d5e4f035b997f53c27703d9f2269a3145",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس"
