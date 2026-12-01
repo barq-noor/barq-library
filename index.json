@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T20:33:26Z",
+ "updatedAt": "2026-12-01T20:34:22Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -427,8 +427,8 @@
    "file": "packs/biology-g11-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 265090,
-   "sha256": "71ace61dec7a9fb2ab6e651dfd75ac677d91fb023ed478b0729aa2cbf56729ce",
+   "bytes": 265682,
+   "sha256": "96600146f89bca4f209324c4aefb3a30170af956a64644504c78eb65c3c59ade",
    "reviewed": true,
    "images": "none"
   },
