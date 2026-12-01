@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T15:03:45Z",
+ "updatedAt": "2026-12-01T15:06:49Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -135,8 +135,8 @@
    "file": "packs/arabic-g12-s1-mufeed.json",
    "count": 16,
    "v": 1,
-   "bytes": 250784,
-   "sha256": "dc35029aabd187f1fab4279df7c04a37dcf0495ce51903a6ad3e632da181b730",
+   "bytes": 251882,
+   "sha256": "6323c7601bf55d86565af61bf93e62a40a4565945b015e576a9d86743910cb50",
    "reviewed": true,
    "images": "none",
    "title": "المفيد"
