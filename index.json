@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T23:28:33Z",
+ "updatedAt": "2026-12-01T23:29:32Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1533,8 +1533,8 @@
    "file": "packs/math-g11-s2-advanced.json",
    "count": 29,
    "v": 1,
-   "bytes": 229784,
-   "sha256": "c11dbae855384e3f576c4b2f8cabcdc4d4dfab6c5ed666608240104086de58fe",
+   "bytes": 230738,
+   "sha256": "cf02a97f1b9a498228f91d0cc56185825e243c99eb8b07001e3b598f6993d316",
    "reviewed": true,
    "images": "none",
    "title": "متقدّم"
