@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T23:50:58Z",
+ "updatedAt": "2026-12-01T23:51:30Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1585,8 +1585,8 @@
    "file": "packs/math-g12-s2-applied.json",
    "count": 13,
    "v": 1,
-   "bytes": 106236,
-   "sha256": "12791041edf1e683764eafa6b4ded64f998dfeb828a8872b6306dc2122f0da79",
+   "bytes": 107403,
+   "sha256": "ff27b795124c5b3d420c28b0e4458f0740c8e18009ed3cdd3abadad8ef6f205b",
    "reviewed": true,
    "images": "none",
    "title": "تطبيقية"
