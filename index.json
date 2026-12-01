@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T18:53:29Z",
+ "updatedAt": "2026-12-01T18:54:24Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1147,8 +1147,8 @@
    "file": "packs/islamic-g10-s1.json",
    "count": 23,
    "v": 1,
-   "bytes": 406222,
-   "sha256": "716e01761a63c5048c117b2535ace3ed10e941d401aaa95f065280b4dfd18529",
+   "bytes": 407244,
+   "sha256": "ddb4a6ab4e9476f0dccc0802f82dba3a9db38e4beca1d9fae4b5f3af46525245",
    "reviewed": true,
    "images": "none"
   },
