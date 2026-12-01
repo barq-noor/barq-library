@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T16:57:21Z",
+ "updatedAt": "2026-12-01T16:59:17Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -199,8 +199,8 @@
    "file": "packs/arabic-g5-s2.json",
    "count": 51,
    "v": 1,
-   "bytes": 526696,
-   "sha256": "b4523f8b53d0152353dbe1bdced7ec5a91f50c474f7696da9057a744f2fbcf70",
+   "bytes": 527909,
+   "sha256": "d5300e1da3ce7ce6cc733e0b2b6e9cea28216b8cfbeb5d6b9fe05fdd47e3331e",
    "reviewed": true,
    "images": "none"
   },
