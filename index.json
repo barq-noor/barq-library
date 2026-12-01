@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T23:19:00Z",
+ "updatedAt": "2026-12-01T23:19:54Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1520,8 +1520,8 @@
    "file": "packs/math-g11-s1-basic.json",
    "count": 24,
    "v": 1,
-   "bytes": 229573,
-   "sha256": "671106ee22a2c88c4846cd0e42f32257b81b0baa959cf778b7fc9e49f447fa55",
+   "bytes": 230698,
+   "sha256": "920ec9825e2d4c06d36c53b09e6bc30967baf43681e39ca3a66c4aac2b7d4d56",
    "reviewed": true,
    "images": "none",
    "title": "أساسي"
