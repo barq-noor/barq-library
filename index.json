@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T21:42:28Z",
+ "updatedAt": "2026-12-01T21:43:32Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1671,8 +1671,8 @@
    "file": "packs/math-g7-s2.json",
    "count": 38,
    "v": 1,
-   "bytes": 326348,
-   "sha256": "88b7740e23446428c49a5366ff95b4ccc84e00c46a530a0693e735befd470aed",
+   "bytes": 327384,
+   "sha256": "fb0faae45d3fefa046f9ecf95fdbd263ae30715771c02764d5fb44b5da4ecf19",
    "reviewed": true,
    "images": "none"
   },
