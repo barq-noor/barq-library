@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T15:48:57Z",
+ "updatedAt": "2026-12-01T15:49:21Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -58,8 +58,8 @@
    "file": "packs/arabic-g11-homework.json",
    "count": 2,
    "v": 1,
-   "bytes": 14642,
-   "sha256": "87f61668dcabf74f59197785b04e9b0300a876abdd1c3515f5e170041aedf799",
+   "bytes": 15020,
+   "sha256": "3c5b712c386e028797c709a7322d955945a6b751400a52b1da270aa0f66d2a36",
    "reviewed": true,
    "images": "none"
   },
