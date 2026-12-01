@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T23:38:21Z",
+ "updatedAt": "2026-12-01T23:39:27Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1572,8 +1572,8 @@
    "file": "packs/math-g12-s1-pure.json",
    "count": 28,
    "v": 1,
-   "bytes": 282999,
-   "sha256": "7e2b99d382b4c7658e80a0ce4d279f42d2200557b5716ba4fc7754f948cd2719",
+   "bytes": 284093,
+   "sha256": "8825c7ab57d426ca51fbb918339fefcfba48d2c457badfb954cb5478acd54e20",
    "reviewed": true,
    "images": "none",
    "title": "بحتة"
