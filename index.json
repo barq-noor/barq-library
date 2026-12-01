@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T21:07:50Z",
+ "updatedAt": "2026-12-01T21:09:34Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1635,8 +1635,8 @@
    "file": "packs/math-g6-s1.json",
    "count": 35,
    "v": 1,
-   "bytes": 333898,
-   "sha256": "4720b1e25de4b1bc10fd80e4f018ab22045324976c1d122fcbe99bceefbf69fb",
+   "bytes": 334920,
+   "sha256": "a4ac63ccb866d2ddc17878865c581a32454ceb68a86e40ec9b6aca98f4f9cd21",
    "reviewed": true,
    "images": "none"
   },
