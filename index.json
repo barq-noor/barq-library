@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T21:52:16Z",
+ "updatedAt": "2026-12-01T21:53:16Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1683,8 +1683,8 @@
    "file": "packs/math-g8-s1.json",
    "count": 35,
    "v": 1,
-   "bytes": 289936,
-   "sha256": "aa804a4890a93a48e4122b8bea7e02bef12eecf6d85125f3517d5beb6885ef91",
+   "bytes": 290924,
+   "sha256": "2b3d92d2c0157aaeb56d80e95423af0e71c84c4cbd67cb5b305e7ea76e8f6b3f",
    "reviewed": true,
    "images": "none"
   },
