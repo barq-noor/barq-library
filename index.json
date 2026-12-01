@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-01T20:11:03Z",
+ "updatedAt": "2026-12-01T20:11:50Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -463,8 +463,8 @@
    "file": "packs/biology-g9-s1.json",
    "count": 19,
    "v": 1,
-   "bytes": 243418,
-   "sha256": "5ad53c0a5f796cc94621ba77665328719317e7f8ad9e057186ef0bb3672185a6",
+   "bytes": 244449,
+   "sha256": "b349f23b53a2b2079fbce66ea1ff77df3273051763e563203374c35fcd231ffc",
    "reviewed": true,
    "images": "none"
   },
