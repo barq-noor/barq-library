@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-02T03:31:36Z",
+ "updatedAt": "2026-12-02T03:33:04Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -667,8 +667,8 @@
    "file": "packs/english-g11-reader.json",
    "count": 18,
    "v": 1,
-   "bytes": 95440,
-   "sha256": "3ce5a4d259c6440dfa8ca51e73e0b99cd4bc34a9c525c35cd93a78cfc50a28eb",
+   "bytes": 96541,
+   "sha256": "b03d8e101dfff560e8d69e48d412e20134eaf3891c9679ab3c550a60835e099d",
    "reviewed": true,
    "images": "none"
   },
