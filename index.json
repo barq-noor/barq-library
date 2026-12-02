@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-02T03:55:16Z",
+ "updatedAt": "2026-12-02T03:56:00Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -703,8 +703,8 @@
    "file": "packs/english-g12-insights3-wb.json",
    "count": 57,
    "v": 1,
-   "bytes": 351682,
-   "sha256": "ef8ffcbd934926fb33f1db90f98f27b1d99d977b456b5b9dcf754a66f94d385f",
+   "bytes": 352918,
+   "sha256": "08814b9eaf6e1660ccd3ca77dfe4e7f9ed61e036273ca6148541778038a59c52",
    "reviewed": true,
    "images": "none"
   },
