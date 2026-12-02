@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-02T02:18:30Z",
+ "updatedAt": "2026-12-02T02:19:10Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -835,8 +835,8 @@
    "file": "packs/english-g8-s2.json",
    "count": 45,
    "v": 1,
-   "bytes": 291288,
-   "sha256": "32c4ab75d16464ce2fe6b7a9f292d4c0c707a80f3d9820ee5dcf92e1a4dbebec",
+   "bytes": 292390,
+   "sha256": "e4cc5feddc327c4997245e5f1d03da4efa38c2eb57503e38661cfc40f04bc945",
    "reviewed": true,
    "images": "none"
   },
