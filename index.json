@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-02T00:51:02Z",
+ "updatedAt": "2026-12-02T00:52:01Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1971,8 +1971,8 @@
    "file": "packs/science-g7-s1.json",
    "count": 55,
    "v": 1,
-   "bytes": 751777,
-   "sha256": "4f41171dc84639a5ac5ce00dd8ec94c30172d2033860039d3a956253b7d7aa03",
+   "bytes": 752705,
+   "sha256": "15eee90625eb1ed14cd33e2634fff6e453b3a1c931168f4e426c29887cf21bc3",
    "reviewed": true,
    "images": "none"
   },
