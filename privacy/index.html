@@ -3,85 +3,109 @@
 <title>سياسة الخصوصية — برق | Privacy Policy</title>
 <style>body{font-family:'Noto Sans Arabic',Tahoma,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;line-height:1.8;color:#1a2233}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cdd5e4;padding:6px 10px;text-align:right}h1,h2,h3{color:#14307a}.en{direction:ltr;text-align:left}.en td,.en th{text-align:left}</style></head><body>
 <h1>سياسة الخصوصية: «برق»</h1>
-<p>آخر تحديث: 2026-11-28 (الإصدار 4.2.3). «برق» أداة مستقلة لمساعدة المعلمين، وليست تابعة لوزارة التربية والتعليم.</p>
+<p>آخر تحديث: 2026-12-02 (الإصدار 4.2.12.5). «برق» أداة مستقلة لمساعدة المعلمين، وليست تابعة لوزارة التربية والتعليم.</p>
 <h2>العربية</h2>
-<p><strong>الملخص:</strong> يعالج خادم التراخيص الذي يشغّله المطوّر عملية التفعيل (رمز التفعيل ومعرّف تثبيت عشوائي ورقم الإصدار وبصمة تحقق) ووظائف الخادم (نص الدرس أو السؤال، والأسئلة التي تلصقها، والأشكال المطلوبة بمعرّفاتها). أسماء الطلاب ودرجاتهم تبقى على جهازك. لا نجمع مفاتيحك، ولا إعلانات، ولا تتبّع. لا نبيع بياناتك.</p>
-<p><strong>ماذا يرسل الإصدار 4.2.3 إلى الخادم</strong></p>
-<p>الخادم: <a href="https://barq-license.barq-noor.workers.dev">https://barq-license.barq-noor.workers.dev</a></p>
-<ol>
-<li>التفعيل: رمز التفعيل الذي تكتبه، ومعرّف التثبيت، ورقم الإصدار، وبصمة التحقق.</li>
-<li>معرّف التثبيت: معرّف عشوائي تنشئه الأداة على جهازك، لا يرتبط باسمك ولا برقمك. نخزّن بصمة أحادية الاتجاه (hash) له فقط، مع تاريخ أول وآخر ظهور، وعدد الأجهزة المسموح بها (الافتراضي 2). لا نخزّن طراز الجهاز ولا اسمه ولا موقعه.</li>
-<li>التحديث: رمز جلسة يصدره الخادم (صلاحيته 3 أيام) ومعرّف التثبيت ورقم الإصدار.</li>
+<p><strong>ملخص: لا يجمع المطوّر بياناتك الشخصية ولا يبيعها ولا يتتبّعك ولا يعرض إعلانات. الخادم الوحيد التابع للمطوّر هو خادم الترخيص والمكتبة (الموضّح أدناه)، وما عدا ذلك يبقى كل شيء على جهازك أو يذهب إلى مزوّدين تختارهم أنت بنفسك.</strong></p>
+<h3>خادم الترخيص والمكتبة (barq-license.barq-noor.workers.dev)</h3>
+<p>تتصل الإضافة بخادم يشغّله المطوّر على Cloudflare Workers لأغراض الترخيص والمكتبة فقط:</p>
+<ul>
+<li><strong>تفعيل الترخيص</strong>: يُرسل رمز الترخيص الذي أدخلته، ومُعرّف تثبيت عشوائي تولّده الإضافة على جهازك (ليس معرّف جهاز حقيقي)، ورقم إصدار الإضافة، وهاش سلامة (SHA-256) يتحقق من عدم تعديل ملفات الإضافة المحمية.</li>
+<li><strong>تجديد الجلسة</strong> (تلقائيًا كل بضعة أيام): يُرسل مُعرّف التثبيت ورقم الإصدار وهاش السلامة نفسها.</li>
+<li><strong>المكتبة</strong>: يُرسل مُعرّف التثبيت فقط لجلب قائمة حزم الدروس وتنزيلها وصورها.</li>
+<li>لا يُرسل إلى هذا الخادم: بريدك الإلكتروني، ولا اسمك، ولا محتوى تحاضيرك، ولا بيانات طلاب، ولا مفاتيح API.</li>
+</ul>
+<h3>البيانات التي تعالجها الإضافة ومكانها</h3>
+<table>
+<tr><th>البيانات</th><th>أين تُحفظ</th><th>هل تغادر جهازك؟</th></tr>
+<tr><td>مفاتيح API التي تدخلها</td><td>chrome.storage.local على جهازك فقط</td><td>تُرسل فقط إلى خادم المزوّد نفسه (Google/OpenAI/…) عبر HTTPS للمصادقة</td></tr>
+<tr><td>التحاضير والدروس المستوردة والصور</td><td>chrome.storage.local و IndexedDB على جهازك</td><td>تُرسل أجزاء منها إلى مزوّد الذكاء الاصطناعي الذي اخترته أنت عند طلب التوليد أو الإكمال فقط</td></tr>
+<tr><td>بريدك الإلكتروني (التسجيل)</td><td>chrome.storage.local على جهازك</td><td>لا يُرسل إلى أي جهة؛ «التسجيل الموثّق» يقرأ بريد حسابك في المتصفح محليًا عبر واجهة chrome.identity</td></tr>
+<tr><td>محتوى الدروس وأسئلتها</td><td>كما أعلاه</td><td>يُرسل إلى مزوّد الذكاء الاصطناعي الذي تختاره (مع مفاتيحك أنت) عند استخدام ميزات التوليد أو البحث</td></tr>
+</table>
+<h3>مزوّدو الذكاء الاصطناعي (أطراف ثالثة تختارها أنت)</h3>
+<p>عند استخدام التوليد أو البحث، يُرسل عنوان الدرس وسياقه (المادة/الصف/الوحدة) ومحتوى التحضير ذي الصلة إلى المزوّد الذي فعّلته في الإعدادات (Google Gemini أو OpenAI أو Anthropic أو OpenRouter أو Groq أو Cerebras أو Mistral أو خدمة مخصصة تدخل عنوانها بنفسك). وفي «استوديو الكتب» تُرسل أيضًا صفحات الكتاب أو دليل المعلم التي تختارها (صور أو PDF) إلى المزوّد نفسه. لا تُقرأ صفحة نور ولا تُرسل إلى أي مزوّد؛ يُقرأ محليًا اسم الصف والمادة فقط. وتُرفع صور التحضير إلى خادم نور نفسه بجلسة دخولك. تخضع هذه البيانات لسياسة خصوصية ذلك المزوّد. الإضافة لا ترسل شيئًا إلى أي مزوّد لم تفعّله. وعند ضغط زر «توليد بالذكاء الاصطناعي» للأسئلة فقط، يُرسل عنوان الدرس والمادة والصف وعدد الأسئلة إلى المزوّد الذي اخترته بمفتاحك الخاص، ولا تُرسل أسماء طلاب ولا درجات.</p>
+<h3>بيانات الطلاب والدرجات (ميزة «رصد الدرجات»)</h3>
+<ul>
+<li>عند فتح صفحة إدخال الدرجات واستخدام زر «رصد الدرجات»، تقرأ الإضافة من الصفحة أسماء الطلاب وحقول الدرجات، وتقرأ ما يلصقه المعلم من Excel، <strong>داخل المتصفح فقط</strong>، لتعبئة خانات الدرجات في الصفحة ولإنشاء ملف Excel على جهازك.</li>
+<li><strong>لا تُرسل</strong> أسماء الطلاب ولا درجاتهم إلى المطوّر ولا إلى أي جهة، <strong>ولا تُحفظ</strong> في تخزين الإضافة؛ تبقى في ذاكرة الصفحة المؤقتة وتُمسح عند إغلاق نافذة الرصد أو الصفحة.</li>
+<li>لا تُقرأ الحافظة إلا عند ضغط المعلم زر «لصق من الحافظة»، ولا يُحتفظ بمحتواها.</li>
+<li>ملف Excel يُنشأ على جهازك ويُنزَّل بيد المعلم، وهو مسؤول عن حفظه وحمايته. الإضافة لا تضيف شعارات الوزارة.</li>
+<li>لا تضغط الإضافة زر «حفظ» في نور نيابة عن المعلم؛ المعلم يراجع الأرقام ثم يحفظ بنفسه.</li>
+<li><strong>ميزات الذكاء الاصطناعي لا تُرسل أي أسماء أو درجات طلاب</strong>؛ يُرسل فقط ما يخص الدرس (عنوان ومحتوى) عند طلب التوليد.</li>
+<li>تقرير «فحص الصفحة» التشخيصي يُخفي أسماء الطلاب وأرقامهم ويُقنّع المعرفات في الروابط قبل نسخه.</li>
+</ul>
+<h3>صور مصغّرات يوتيوب (i.ytimg.com)</h3>
+<p>عند عرض فيديوهات مقترحة للدرس (في بطاقة المرفقات وصفحات الإعدادات)، تُحمَّل الصور المصغّرة من خوادم Google على النطاق i.ytimg.com بسياسة referrerPolicy="no-referrer"، فيصل إلى Google عنوان IP الخاص بجهازك كما في أي تحميل صورة على الويب، دون إرسال أي بيانات أخرى.</p>
+<h3>التواريخ المخططة ومجموعات الأسئلة المحفوظة</h3>
+<p>التاريخ المخطط لكل درس ومجموعات الأسئلة التي تحفظها تُخزَّن في chrome.storage.local على جهازك فقط. تنبّه الإضافة قبل الحفظ إذا بدا في الأسئلة بريد إلكتروني أو رقم طويل. لا تضع بيانات شخصية للطلاب في الأسئلة.</p>
+<h3>إشعارات ntfy.sh (اختيارية)</h3>
+<p>في «استوديو الكتب» فقط، إن أدخلت اسم موضوع ntfy بنفسك، يُرسل نص الإشعار (مثل «اكتمل درس كذا») إلى خدمة ntfy.sh العامة تحت ذلك الموضوع. اترك الحقل فارغًا لتعطيلها.</p>
+<h3>حذف البيانات</h3>
+<p>إزالة الإضافة من المتصفح تحذف كل بياناتها المحلية. ويمكنك حذف المكتبة من تبويب المكتبة في أي وقت.</p>
+<h3>تفاصيل تشغيلية إضافية عن الخادم (الإصدار 4.2.12.5)</h3>
+<ul>
 <li>وظائف الخادم: عند استخدام أدوات المعالجة يُرسل نوع الأداة ومدخلاتها، ومنها نص الدرس أو السؤال والأسئلة التي تلصقها (حتى 200,000 حرف). يعالجها الخادم في الذاكرة ويرجع النتيجة، ولا يسجّلها ولا يخزّنها. وتُجلب من الخادم أيضًا تعليمات (prompts) هذه الأدوات.</li>
-<li>الدروس والأشكال: بعد التفعيل تأتي دروس المكتبة وأشكالها من خادمنا: يطلب جهازك ملف الحزمة (باسمها) والأشكال (بمعرّفاتها) مع رمز الجلسة، ويتحقق الخادم من اشتراكك. الخادم نفسه يقدّم الأشكال.</li>
-</ol>
-<p>لا يقرأ الخادم وكيل المتصفح ولا ملفات تعريف الارتباط ولا المرجع (referer).</p>
-<p><strong>مصدر الملفات:</strong> يقرأ الخادم الحزم والأشكال وقائمة الحزم من مستودع خاص على GitHub (raw.githubusercontent.com وapi.github.com). لا يستخدم الخادم أي مزوّد ذكاء اصطناعي، والتوليد عبر الخادم غير مفعّل.</p>
-<p><strong>الاستخدام دون اتصال:</strong> يمكن العمل دون اتصال حتى 48 ساعة بعد آخر تحقق ناجح من الترخيص. تبقى ملفات الحزم في ذاكرة الصفحة فقط ولا تُخزَّن مؤقتًا. أما الدروس التي تستوردها إلى مكتبتك («أضف إلى محفوظاتي») وأشكالها فتُحفظ على جهازك في تخزين الإضافة المحلي.</p>
-<p><strong>ما يحفظه الخادم</strong></p>
-<ul>
-<li>لكل مشترك: الاسم أو التسمية التي يحددها المسؤول، ورقم واتساب اختياريًا (لإرسال الرمز فقط)، ورمز التفعيل (بصمة للبحث ونسخة مقروءة للمسؤول)، وحالة الحساب وتاريخ إنشائه ومدة الاشتراك.</li>
-<li>لكل اشتراك: رقم الحزمة والمادة والفصل وتاريخ الانتهاء وحالة الإلغاء.</li>
-<li>الأجهزة: بصمة معرّف التثبيت وتاريخ أول وآخر ظهور.</li>
-<li>عدّاد يومي للتنزيلات لكل حساب (الحد 20 يوميًا)، وعدّاد بعدد استدعاءات أدوات الخادم والأشكال كل ساعة، دون تسجيل أسماء الحزم أو محتواها.</li>
-<li>بيانات وصفية عن الحزم (مثل الإصدار).</li>
+<li>الدروس والأشكال: بعد التفعيل تأتي دروس المكتبة وأشكالها من خادمنا: يطلب جهازك ملف الحزمة (باسمها) والأشكال (بمعرّفاتها) مع رمز الجلسة، ويتحقق الخادم من اشتراكك.</li>
+<li>معرّف التثبيت: نخزّن بصمة أحادية الاتجاه (hash) له فقط، مع تاريخ أول وآخر ظهور، وعدد الأجهزة المسموح بها (الافتراضي 2). لا نخزّن طراز الجهاز ولا اسمه ولا موقعه.</li>
+<li>مصدر الملفات: يقرأ الخادم الحزم والأشكال وقائمة الحزم من مستودع خاص على GitHub. لا يستخدم الخادم أي مزوّد ذكاء اصطناعي.</li>
+<li>الاستخدام دون اتصال: حتى 48 ساعة بعد آخر تحقق ناجح من الترخيص. تبقى ملفات الحزم في ذاكرة الصفحة فقط. أما الدروس التي تستوردها إلى محفوظاتك وأشكالها فتُحفظ على جهازك في تخزين الإضافة المحلي.</li>
+<li>ما يحفظه الخادم: لكل مشترك (تسمية يحددها المسؤول، رقم واتساب اختياريًا لإرسال الرمز، بصمة رمز التفعيل، حالة الحساب ومدة الاشتراك)؛ ولكل اشتراك (رقم الحزمة والمادة والفصل وتاريخ الانتهاء وحالة الإلغاء)؛ وبصمة معرّف الجهاز وتاريخا أول وآخر ظهور؛ وعدّادًا يوميًا للتنزيلات (الحد 20) وعدّادًا لاستدعاءات أدوات الخادم كل ساعة دون محتوى؛ وبيانات وصفية عن الحزم.</li>
+<li>السجلات والاحتفاظ: لا يخزّن خادمنا عناوين IP ولا يحتفظ بسجلات الطلبات، وسجلات التطبيق والمراقبة معطّلة. يعمل الخادم على Cloudflare التي تعالج بيانات الشبكة بصفتها مزوّد الاستضافة وفق سياستها. لا حذف تلقائي لبيانات الاشتراك؛ عند حذف حساب تُحذف صفوف الحساب والاشتراكات والأجهزة والعدّادات.</li>
+<li>ما لا نجمعه: بيانات بطاقات أو دفع (الدفع خارج الإضافة)، وبيانات دخولك إلى نور، ومحتوى صفحات نور، وأسماء الطلاب أو درجاتهم، ومفاتيح الذكاء الاصطناعي.</li>
+<li>إذن التنزيلات (downloads): يُستخدم فقط لتنزيل ملف الدرس الذي تختار إدراجه من مكتبة برق، لترفعه بنفسك إلى مرفقات نور. كل تنزيل يبدأ بفعل منك.</li>
+<li>روابط: في صفحة الإعدادات روابط إلى GitHub وتيليجرام لا تُفتح إلا إذا نقرت عليها.</li>
 </ul>
-<p>رقم الإصدار وبصمة التحقق وبصمة الجهاز ورقم الحزمة تُفحص عند الطلب ولا تُخزَّن (عدا بصمة الجهاز كما ذُكر).</p>
-<p><strong>السجلات والاحتفاظ</strong></p>
-<ul>
-<li>لا يخزّن خادمنا عناوين IP ولا يحتفظ بسجلات الطلبات. سجلات التطبيق وأدوات المراقبة في الخادم معطّلة.</li>
-<li>يعمل الخادم على Cloudflare، وتعالج Cloudflare بيانات الشبكة بصفتها مزوّد الاستضافة وفق سياستها هي.</li>
-<li>لا حذف تلقائي لبيانات الاشتراك. عند حذف حساب تُحذف صفوف الحساب والاشتراكات والأجهزة والعدّادات.</li>
-</ul>
-<p><strong>ما لا نجمعه:</strong> بيانات بطاقات أو دفع (الدفع خارج الإضافة)، وبيانات دخولك إلى نور، ومحتوى صفحات نور، وأسماء الطلاب أو درجاتهم، ومفاتيح الذكاء الاصطناعي.</p>
-<p><strong>بريد التسجيل:</strong> يُقرأ بريدك الإلكتروني من المتصفح محليًا ولا يُرسل في التفعيل.</p>
-<p><strong>الدرجات تبقى محلية:</strong> تقرأ ميزة «رصد الدرجات» الأسماء والدرجات داخل المتصفح فقط. لا تُرسل إلى خادمنا ولا إلى أي جهة، ولا تُحفظ، وتُمسح عند إغلاق النافذة.</p>
-<p><strong>الحفظ يدوي:</strong> لا تضغط الإضافة «حفظ» في نور نيابة عنك. المعلم يراجع ويحفظ بنفسه.</p>
-<p><strong>مزوّدو الذكاء الاصطناعي (بمفتاحك أنت):</strong> يُخزَّن مفتاحك محليًا على جهازك، وتستدعي الإضافة (من خلفيتها) المزوّد الذي تختاره مباشرة: Google Gemini أو OpenAI أو Anthropic أو OpenRouter أو عنوانًا مخصصًا تدخله. يحدث ذلك في: الاحتياط الذكي في لوحة نور وتوليد تحضير من عنوان درس، وتوليد الأسئلة في وحدة المهام، وخيارات مراجعة النماذج. تُجلب تعليمات هذه الأدوات من خادمنا، لكن استدعاء المزوّد والمفتاح يبقيان على جهازك ولا يمران بخادمنا. يُرسل إلى المزوّد عنوان الدرس وسياقه ومحتوى التحضير ذو الصلة، وتخضع البيانات لسياسته. لا تُرسل صفحات نور ولا أسماء الطلاب ولا درجاتهم لأي مزوّد.</p>
-<p><strong>إشعارات ntfy.sh (اختيارية، في «استوديو الكتب» فقط):</strong> إن أدخلت اسم موضوع يُرسل نص إشعار الإكمال إلى ntfy.sh. اترك الحقل فارغًا لتعطيلها.</p>
-<p><strong>على جهازك:</strong> رمز التفعيل ورمز الجلسة وقائمة الحزم المسموحة ومفاتيحك وبريد التسجيل والدروس وأشكالها التي استوردتها إلى محفوظاتك، في تخزين الإضافة المحلي. إزالة الإضافة تحذفها كلها.</p>
-<p><strong>روابط:</strong> في صفحة الإعدادات روابط إلى GitHub وتيليجرام، ولا تُفتح إلا إذا نقرت عليها. لا تتصل الإضافة بأي موقع آخر للمكتبة.</p>
-<p><strong>الحذف والتواصل:</strong> لحذف بيانات اشتراكك لدى الخادم تواصل معنا: <a href="https://t.me/barq_noor">https://t.me/barq_noor</a></p>
+<h3>تواصل</h3>
+<p>لأي سؤال عن الخصوصية، ولحذف بيانات اشتراكك لدى الخادم: <a href="https://t.me/barq_noor">https://t.me/barq_noor</a></p>
 <hr>
 <div class="en">
 <h2>English</h2>
-<p>Last updated: 2026-11-28 (version 4.2.3). Barq is an independent tool for teachers and is not affiliated with the Ministry of Education.</p>
-<p><strong>Summary:</strong> the license server run by the developer processes activation (activation code, a random install id, version, an integrity hash) and server functions (lesson or question text, questions you paste, and figures requested by id). Student names and grades stay on your device. We do not collect your keys, show ads or track you. We do not sell data.</p>
-<p><strong>What version 4.2.3 sends to the server</strong></p>
-<p>Server: <a href="https://barq-license.barq-noor.workers.dev">https://barq-license.barq-noor.workers.dev</a></p>
-<ol>
-<li>Activation: the activation code you type, the install id, the version, and the integrity hash.</li>
-<li>Install id: a random identifier the tool creates on your device, not linked to your name or phone. We store only a one-way hash of it, with the dates first and last seen and the number of devices allowed (default 2). We do not store device model, name or location.</li>
-<li>Refresh: a session token issued by the server (valid 3 days), the install id and the version.</li>
-<li>Server functions: when you use server-side tools, the tool name and its inputs are sent, including lesson or question text and questions you paste (up to 200,000 characters). The server processes them in memory and returns the result. It does not log or store them. The prompts for these tools are also fetched from the server.</li>
-<li>Lessons and figures: after activation, library lessons and figures come from our server. Your device requests a pack file (by pack id) and figures (by id) with the session token, and the server checks your subscription. The server itself serves the figures.</li>
-</ol>
-<p>The server does not read your user agent, cookies or referer.</p>
-<p><strong>Where files come from:</strong> the server reads packs, figures and the pack list from a private GitHub repository (raw.githubusercontent.com and api.github.com). The server uses no AI provider, and server-side generation is turned off.</p>
-<p><strong>Offline use:</strong> you can work offline for up to 48 hours after the last successful license check. Pack files are held in page memory only and are not cached. Lessons you import ("add to my saves") and their figures are saved on your device in extension local storage.</p>
-<p><strong>What the server stores</strong></p>
+<p>Last updated: 2026-12-02 (version 4.2.12.5). Barq is an independent tool for teachers and is not affiliated with the Ministry of Education.</p>
+<p><strong>Summary: the developer does not collect, sell, or track your personal data, and shows no ads. The only developer-operated server is the license/library server described below; everything else stays on your device or goes to providers you choose yourself.</strong></p>
+<h3>License/library server (barq-license.barq-noor.workers.dev)</h3>
 <ul>
-<li>Per subscriber: the name or label set by the administrator, an optional WhatsApp number (used only to send you the code), the activation code (a hash for lookup and a readable copy for the administrator), account status, creation date and period.</li>
-<li>Per subscription: pack id, subject, semester, expiry and a revoked flag.</li>
-<li>Devices: the install id hash and the dates first and last seen.</li>
-<li>A daily download counter per account (limit 20 per day), and a count of server-side tool and figure calls per hour, without pack names or content.</li>
-<li>Pack metadata (such as version).</li>
+<li><strong>Activation:</strong> the license code you entered, a random install ID generated on your device (not a real device ID), the extension version, and a SHA-256 integrity hash of the extension's protected files.</li>
+<li><strong>Session renewal</strong> (every few days): the install ID, version, and integrity hash.</li>
+<li><strong>Library:</strong> the install ID only, to list and download lesson packs and their images.</li>
+<li>Never sent to this server: your email, name, lesson content, student data, or API keys.</li>
 </ul>
-<p>The version, integrity hash and pack id are checked on each request and are not stored. Only the install id hash is stored, as described above.</p>
-<p><strong>Logging and retention</strong></p>
+<h3>Data the extension processes and where it lives</h3>
 <ul>
-<li>Our server does not store IP addresses or keep request logs. Application logging and observability on the server are off.</li>
-<li>The server runs on Cloudflare, which processes network data as the hosting provider under its own policy.</li>
-<li>No automatic deletion of subscription data. Deleting an account removes its account row, subscriptions, devices and counters.</li>
+<li>API keys you enter: stored only in chrome.storage.local on your device; sent only to the provider's own servers over HTTPS for authentication.</li>
+<li>Imported preps, lessons and images: chrome.storage.local and IndexedDB on your device; parts go to the AI provider you chose only when you request generation or completion.</li>
+<li>Your registration email: stays on your device; "verified registration" reads your browser profile email locally via chrome.identity and never transmits it.</li>
+<li>Lesson content and questions: sent to your chosen AI provider (with your own keys) only when you use generation or search.</li>
 </ul>
-<p><strong>What we do not collect:</strong> card or payment data (payment happens outside the extension), your Noor login details, Noor page content, student names or grades, and your AI keys.</p>
-<p><strong>Registration email:</strong> your email is read locally in the browser and is not sent in activation.</p>
-<p><strong>Grades stay local:</strong> Grade entry reads names and grades inside your browser only. They are not sent to our server or anyone else, are not saved, and are cleared when you close the window.</p>
-<p><strong>Saving is manual:</strong> the extension never presses Save in Noor for you. The teacher reviews and saves.</p>
-<p><strong>AI providers (with your own key):</strong> your key is stored locally on your device. The extension's background worker calls the provider you choose directly: Google Gemini, OpenAI, Anthropic, OpenRouter, or a custom endpoint you enter. This happens for: the AI fallback in the Noor panel and generating a prep from a lesson title, question generation in the tasks module, and model review options. The prompts for these tools are fetched from our server, but the provider call and your key stay on your device and do not pass through our server. The lesson title, context and relevant prep content go to the provider, under its policy. Noor pages, student names and grades are never sent to any provider.</p>
-<p><strong>ntfy.sh notifications (optional, Books studio only):</strong> if you enter a topic name, the completion notice text is sent to ntfy.sh. Leave the field empty to turn it off.</p>
-<p><strong>On your device:</strong> activation code, session token, the allowed pack list, your keys, your registration email, and the lessons and figures you imported to your saves, in extension local storage. Removing the extension deletes all of it.</p>
-<p><strong>Links:</strong> the settings page has links to GitHub and Telegram. They open only if you click them. The extension contacts no other site for the library.</p>
-<p><strong>Deletion and contact:</strong> to delete your subscription data on the server, contact us: <a href="https://t.me/barq_noor">https://t.me/barq_noor</a></p>
+<h3>AI providers (third parties you choose)</h3>
+<p>Lesson title, context (subject/grade/unit) and relevant prep content are sent to the provider you enable in settings (Google Gemini, OpenAI, Anthropic, OpenRouter, Groq, Cerebras, Mistral, or a custom endpoint you enter). In Books Studio, the textbook/guide pages you select (images or PDF) go to that provider too. Noor pages are never sent; only grade and subject names are matched locally. Prep images are uploaded to Noor's own server using your Noor session. When you click "generate questions with AI", only the lesson title, subject, grade and question count go to your chosen provider; no student names or grades are ever sent.</p>
+<h3>Student names and grades ("grade entry" feature)</h3>
+<ul>
+<li>Names and grades are read from the page and from the grades you paste, inside your browser only, to fill the grade boxes and build an Excel file on your device.</li>
+<li>They are never sent to the developer or anyone, never saved in extension storage, and are cleared when you close the dialog or page.</li>
+<li>The clipboard is read only when you click "paste from clipboard". The extension never presses Save in Noor for you. The diagnostic "page scan" report masks student names and numbers.</li>
+</ul>
+<h3>YouTube thumbnails (i.ytimg.com)</h3>
+<p>Suggested-video thumbnails load from Google's i.ytimg.com with referrerPolicy="no-referrer"; Google sees your device IP as with any web image load, and nothing else is sent.</p>
+<h3>Planned dates and saved question sets</h3>
+<p>Stored in chrome.storage.local on your device only. A warning appears before saving questions that seem to contain an email address or a long number.</p>
+<h3>ntfy.sh notifications (optional)</h3>
+<p>Only in Books Studio, and only if you enter a topic name yourself, is the notification text posted to the public ntfy.sh service under that topic. Leave the field empty to keep this off.</p>
+<h3>Deleting data</h3>
+<p>Removing the extension deletes all its local data. You can delete the library from the library tab at any time.</p>
+<h3>Additional operational details about the server (version 4.2.12.5)</h3>
+<ul>
+<li>Server functions: when you use server-side tools, the tool name and its inputs (lesson or question text you paste, up to 200,000 characters) are processed in memory and never logged or stored. The tools' prompts are also fetched from the server.</li>
+<li>Lessons and figures: after activation, your device requests pack files (by name) and figures (by id) with the session token, and the server checks your subscription.</li>
+<li>Install ID: we store only a one-way hash of it, with first/last seen dates and the allowed device count (default 2). No device model, name or location is stored.</li>
+<li>File source: the server reads packs, figures and the pack list from a private GitHub repository. The server uses no AI provider.</li>
+<li>Offline use: up to 48 hours after the last successful license check. Pack files live in page memory only; lessons you import to your saves are kept in extension local storage.</li>
+<li>What the server stores: per subscriber (a label set by the administrator, an optional WhatsApp number used only to send your code, a hash of the activation code, account status and period); per subscription (pack id, subject, semester, expiry, revoked flag); device install-ID hash with first/last seen; a daily download counter (limit 20) and an hourly server-tool call counter with no content; pack metadata.</li>
+<li>Logging and retention: our server stores no IP addresses and keeps no request logs; application logging and observability are off. The server runs on Cloudflare, which processes network data as the hosting provider under its own policy. No automatic deletion of subscription data; deleting an account removes its account, subscription, device and counter rows.</li>
+<li>Not collected: card or payment data (payment happens outside the extension), your Noor login, Noor page content, student names or grades, and your AI keys.</li>
+<li>Downloads permission: used only to download the lesson file you choose to insert from the Barq library so you can upload it yourself to Noor. Every download starts from your action.</li>
+<li>Links: the settings page links to GitHub and Telegram open only if you click them.</li>
+</ul>
+<h3>Contact</h3>
+<p>For any privacy question, and to delete your subscription data on the server: <a href="https://t.me/barq_noor">https://t.me/barq_noor</a></p>
 </div>
 </body></html>
