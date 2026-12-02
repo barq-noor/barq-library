@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-02T08:50:02Z",
+ "updatedAt": "2026-12-02T11:35:12Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -943,8 +943,8 @@
    "file": "packs/hadhara-g11-year.json",
    "count": 15,
    "v": 1,
-   "bytes": 263976,
-   "sha256": "81f3862e9703386aefb87038fafcaf29e443e3e6627c22559a37c54b63848aa5",
+   "bytes": 267986,
+   "sha256": "c8d6b3a32056f02a5204873291e00e8ba9113497c4926150a8f12bebb99bd3d8",
    "reviewed": true,
    "images": "none"
   },
