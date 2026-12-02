@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-02T04:06:34Z",
+ "updatedAt": "2026-12-02T04:08:04Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -895,8 +895,8 @@
    "file": "packs/envsci-g12-s1.json",
    "count": 64,
    "v": 1,
-   "bytes": 601194,
-   "sha256": "a194c2466553893233ef84a748d67190fa2e36e5b28e3eae8d4ca0e98ed83d8d",
+   "bytes": 602420,
+   "sha256": "237d52f842225000d1f9e63fa1a1bf5c4194eb3e6c50f34ef40d2f1301192c3d",
    "reviewed": true,
    "images": "none"
   },
