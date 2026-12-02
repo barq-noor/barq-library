@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-02T00:02:45Z",
+ "updatedAt": "2026-12-02T00:04:13Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -535,8 +535,8 @@
    "file": "packs/chemistry-g10-s2.json",
    "count": 10,
    "v": 1,
-   "bytes": 153828,
-   "sha256": "9898e2839aeff1a99b2409ce361194a5b4f949fd549c4fbeab430490f39a7aa3",
+   "bytes": 154966,
+   "sha256": "13ea369abc7e6c87567f126d3d13284d035a03b612de1933919ae538be88cec6",
    "reviewed": true,
    "images": "none"
   },
