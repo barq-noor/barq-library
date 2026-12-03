@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-03T10:33:11Z",
+ "updatedAt": "2026-12-03T12:47:26Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -235,8 +235,8 @@
    "file": "packs/arabic-g7-s1.json",
    "count": 38,
    "v": 1,
-   "bytes": 533741,
-   "sha256": "9d246f84de5fb995508b6231e5f2a437fe6665a71bd166eedf9766af028ca87c",
+   "bytes": 536747,
+   "sha256": "7d6549b7351d7c8aaaf43cde5ef3c2461d761038446f30148603b6bbbb77ac76",
    "reviewed": true,
    "images": "none"
   },
@@ -247,8 +247,8 @@
    "file": "packs/arabic-g7-s2.json",
    "count": 37,
    "v": 1,
-   "bytes": 498897,
-   "sha256": "d23c261eb9f4e369f8399020724bbe58444753ca541e05eafb15b2013a784e39",
+   "bytes": 501749,
+   "sha256": "d11b9f827c3ce78310f8a9eb39f689db637aa546a0acf13c8054a2dfbd1d3632",
    "reviewed": true,
    "images": "none"
   },
@@ -271,8 +271,8 @@
    "file": "packs/arabic-g8-s1.json",
    "count": 28,
    "v": 1,
-   "bytes": 412409,
-   "sha256": "b98e990dc0562d76688c87aff9d16188aa177737245f6c8df268ce0f076c4787",
+   "bytes": 415584,
+   "sha256": "280c93422183babaaab7051318c607696e5c0df9333f30668df537797d91b329",
    "reviewed": true,
    "images": "none"
   },
@@ -283,8 +283,8 @@
    "file": "packs/arabic-g8-s2.json",
    "count": 29,
    "v": 1,
-   "bytes": 429839,
-   "sha256": "d60ca5b6a3535d091b9bd93fbe1f90941d616536c9912cfbe3e5b9b41b76ad0e",
+   "bytes": 439122,
+   "sha256": "15ae817f96f78d3e472aa818cd0594e791b64eb4ff4fc4727db7a350a563c4b3",
    "reviewed": true,
    "images": "none"
   },
