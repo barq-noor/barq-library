@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-03T16:27:00Z",
+ "updatedAt": "2026-12-03T16:27:15Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1779,8 +1779,8 @@
    "file": "packs/music-g12-s1.json",
    "count": 12,
    "v": 1,
-   "bytes": 111593,
-   "sha256": "56379b196d4daa7cb56d65a8b1f7d56f024f6d65ebc1e28cd56005cbfb400d85",
+   "bytes": 113160,
+   "sha256": "5dfc2880b88f13a38cca35b55ea2faf8f17b2a648cc4ae04ef6d85ce28c83390",
    "reviewed": true,
    "images": "none"
   },
@@ -1791,8 +1791,8 @@
    "file": "packs/music-g12-s2.json",
    "count": 12,
    "v": 1,
-   "bytes": 105561,
-   "sha256": "53ee2810ba868697d86b95ac45a0f812f262e500decce8a08d0aeb8fdc6cfa29",
+   "bytes": 108872,
+   "sha256": "9e7631f98b20d9f97cc96aee28a7f8dd9ef44a8e5f72f34dd25bb7cf1089ab22",
    "reviewed": true,
    "images": "none"
   },
@@ -2211,8 +2211,8 @@
    "file": "packs/sports-g12-s1.json",
    "count": 12,
    "v": 1,
-   "bytes": 137201,
-   "sha256": "5553eca0cb02f4fdc561f33e25aadc3c1268fe97036f68083593b01d1d7d2093",
+   "bytes": 137524,
+   "sha256": "2b70bafb45d34ecc2cbdbcc8a57a4ca89451481d6558c7efac6806746450395d",
    "reviewed": true,
    "images": "none"
   },
@@ -2223,8 +2223,8 @@
    "file": "packs/sports-g12-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 143114,
-   "sha256": "2f2346aab1f957e341194e882b0b78790fd46ae5ea6b5f66a2f65009a0777faa",
+   "bytes": 144205,
+   "sha256": "dd27315119f9e77baf159c51017c40688940bbf464ad6853010ed30570b5f18b",
    "reviewed": true,
    "images": "none"
   },
