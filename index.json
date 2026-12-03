@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-03T16:23:26Z",
+ "updatedAt": "2026-12-03T16:25:27Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -619,8 +619,8 @@
    "file": "packs/english-g10-s1.json",
    "count": 24,
    "v": 1,
-   "bytes": 184384,
-   "sha256": "df2072f97024b8e2ece1213fdd25987b40ff61324519cf07f294667fd3723981",
+   "bytes": 194164,
+   "sha256": "6055ada97eefdba26d5b5383c6cfb53f76dde8334cdfe44c781c75d4e2354192",
    "reviewed": true,
    "images": "none"
   },
@@ -631,8 +631,8 @@
    "file": "packs/english-g10-s2.json",
    "count": 24,
    "v": 1,
-   "bytes": 180899,
-   "sha256": "73f6251f9a53a0d536ba3f54e7a44aad9c6e187378c08e4e42f111d8cae0df2b",
+   "bytes": 191177,
+   "sha256": "04e4b57e86372305a2b636b6a16db3229a891eaedbc92f691dafdcd3b0173792",
    "reviewed": true,
    "images": "none"
   },
@@ -799,8 +799,8 @@
    "file": "packs/english-g7-s1.json",
    "count": 44,
    "v": 1,
-   "bytes": 258716,
-   "sha256": "9aa1b1743a7a58165aabb5d37ce1e7750486aa9307a1852ff1e9ef145679a761",
+   "bytes": 267750,
+   "sha256": "4d2d8984e63d697ff64a50e377a382c3ba5a3e77dcf4a76c3ef0a10c9655381b",
    "reviewed": true,
    "images": "none"
   },
@@ -811,8 +811,8 @@
    "file": "packs/english-g7-s2.json",
    "count": 45,
    "v": 1,
-   "bytes": 285684,
-   "sha256": "3ed8bbc12ead837bae1968fc9f1375cd7af70c4c462404f7d96a57c425a4fd13",
+   "bytes": 294603,
+   "sha256": "bccf63f3516bdc0efff188c6db15db587f1c933ad80186bcf1dd268b15284b8f",
    "reviewed": true,
    "images": "none"
   },
@@ -823,8 +823,8 @@
    "file": "packs/english-g8-s1.json",
    "count": 44,
    "v": 1,
-   "bytes": 287229,
-   "sha256": "5aa872e6d3161c970244b06905796dcdfc545e92896e14c659c00e83209e26cd",
+   "bytes": 296778,
+   "sha256": "15eeccadb9df801bb9fdeba2f095a3940ebce3ada59d66b7f06d70f51de5ae9f",
    "reviewed": true,
    "images": "none"
   },
@@ -835,8 +835,8 @@
    "file": "packs/english-g8-s2.json",
    "count": 45,
    "v": 1,
-   "bytes": 296831,
-   "sha256": "286dbd5ca45c8a9ab7b9d6244e76bbf71bc46adb22dd3ff2b6cf829da6cb0768",
+   "bytes": 305550,
+   "sha256": "fe2ab5f806d54e77ade2294d288f5586249c56ef7e31f8418231d07dd7beff32",
    "reviewed": true,
    "images": "none"
   },
@@ -847,8 +847,8 @@
    "file": "packs/english-g9-s1.json",
    "count": 50,
    "v": 1,
-   "bytes": 291312,
-   "sha256": "495ec275a3d62247bea1940534ffa9db235d64cd899894bc3b60d3bab976c95d",
+   "bytes": 295120,
+   "sha256": "0c3279cd5987edb67a3f75427e36efd47556c4ab01ffb1949b4ce790c696d5bb",
    "reviewed": true,
    "images": "none"
   },
@@ -859,8 +859,8 @@
    "file": "packs/english-g9-s2.json",
    "count": 49,
    "v": 1,
-   "bytes": 303690,
-   "sha256": "b5cc859f464e385a1f1b06f05011c3ce45027ca749de3a8c86da39b0c1c8daa0",
+   "bytes": 312168,
+   "sha256": "a7d9d734763c8d947c0a798a14201f47511f3cda4340aefb38a1e941c85144b1",
    "reviewed": true,
    "images": "none"
   },
