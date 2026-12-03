@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-03T12:47:26Z",
+ "updatedAt": "2026-12-03T12:56:23Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -96,8 +96,8 @@
    "file": "packs/arabic-g11-s1.json",
    "count": 32,
    "v": 1,
-   "bytes": 579309,
-   "sha256": "cc9be6f65568dc496fbede8431d007da9275c2e4c66051f55da21a1013403756",
+   "bytes": 579506,
+   "sha256": "a468c098bcdf24f32e5c7a8335f8df5bdc4a3be6ff226635791b95580011712b",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس"
@@ -122,8 +122,8 @@
    "file": "packs/arabic-g11-s2.json",
    "count": 35,
    "v": 1,
-   "bytes": 591815,
-   "sha256": "30c7a457bc0579ac1652970c312fadb4797e5cb57c724c23cf66b19bb30022e6",
+   "bytes": 592959,
+   "sha256": "66a4389d5ead88c85e8cbedc2717f0df340545b9e8630aa5601d331a93bfef2a",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس"
@@ -174,8 +174,8 @@
    "file": "packs/arabic-g12-s2.json",
    "count": 33,
    "v": 1,
-   "bytes": 527053,
-   "sha256": "4681789b525552c57221f8e91aa594a4398f80709ec23255e16bc58875108118",
+   "bytes": 528318,
+   "sha256": "da323abdcdce3cccf845af531631368959b8bc2bdc2937ff838a7e4bb8b8d955",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس"
