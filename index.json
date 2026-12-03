@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-03T16:04:12Z",
+ "updatedAt": "2026-12-03T16:05:36Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1483,8 +1483,8 @@
    "file": "packs/math-g10-s1.json",
    "count": 50,
    "v": 1,
-   "bytes": 460110,
-   "sha256": "e0bca507dee31925f40fb9f98a3e58f4bd4d915241b6bd654d30b927666e9c2d",
+   "bytes": 460588,
+   "sha256": "06a948ab19a6f2217d7700cc441bf8afb9df511e5fd707457baf95457b509ed9",
    "reviewed": true,
    "images": "none"
   },
@@ -1495,8 +1495,8 @@
    "file": "packs/math-g10-s2.json",
    "count": 36,
    "v": 1,
-   "bytes": 331914,
-   "sha256": "bba3c9cba070748dac2e114bd9120aa35ae40ab8483ada84a16bb5ba23895a29",
+   "bytes": 332157,
+   "sha256": "c747aa01b16adc7fedb60edcdd581224bb29541d06ba82ad09c3fda76b4aaa35",
    "reviewed": true,
    "images": "none"
   },
@@ -1546,8 +1546,8 @@
    "file": "packs/math-g11-s2-basic.json",
    "count": 19,
    "v": 1,
-   "bytes": 152645,
-   "sha256": "0e1e33b035d608d52a7f5d5eedd35647a75699f19c41bd7eec0d492c479266c5",
+   "bytes": 153144,
+   "sha256": "ade323ce11662cb85ab1c7d091bbd473c4e77405f30d18e663678d83095307e0",
    "reviewed": true,
    "images": "none",
    "title": "أساسي"
@@ -1647,8 +1647,8 @@
    "file": "packs/math-g6-s2.json",
    "count": 33,
    "v": 1,
-   "bytes": 305776,
-   "sha256": "afda0a71ddda10d145bff24b24ca6a4bd25b25f2fb02fd97de49bac136260fd9",
+   "bytes": 305955,
+   "sha256": "25034b76f21ba31cb82ff68fe336bca8080998777ec0118085a39ca65347080a",
    "reviewed": true,
    "images": "none"
   },
