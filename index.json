@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-03T15:53:42Z",
+ "updatedAt": "2026-12-03T16:03:33Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -2031,8 +2031,8 @@
    "file": "packs/social-g10-s2.json",
    "count": 11,
    "v": 1,
-   "bytes": 221886,
-   "sha256": "8359143dcfeccb06a750e2e63683f1ac547dc56eee65c19b5f2206c8fddc974e",
+   "bytes": 222148,
+   "sha256": "017e3b1e5c8bfaf478cb9ecc4e199e5d7b698909de51ab04c89401508626f7b7",
    "reviewed": true,
    "images": "none"
   },
@@ -2055,8 +2055,8 @@
    "file": "packs/social-g5-s2.json",
    "count": 8,
    "v": 1,
-   "bytes": 126034,
-   "sha256": "d4955549e50898151f542c87336fa3e59f528f45cd8854a0025ad7ff54ffc598",
+   "bytes": 127273,
+   "sha256": "18bab411e39586c098fc481b437f3b08ee2ee9ecab066228541907bbb612d647",
    "reviewed": true,
    "images": "none"
   },
@@ -2103,8 +2103,8 @@
    "file": "packs/social-g7-s2.json",
    "count": 9,
    "v": 1,
-   "bytes": 101352,
-   "sha256": "44521c213ec1632bdf847c1100eb793ae8170051fa45f0a6bf7baad02b00f937",
+   "bytes": 102030,
+   "sha256": "af8131075d84915005f19b90aab5ceb7b6934f7efd4cc9ae27029c4e9ac71399",
    "reviewed": true,
    "images": "none"
   },
@@ -2115,8 +2115,8 @@
    "file": "packs/social-g8-s1.json",
    "count": 8,
    "v": 1,
-   "bytes": 121418,
-   "sha256": "15b4612c5363ffe05d821a7a46aa9d7a3c92e6a6d5def992f4a53a0caffeb951",
+   "bytes": 122664,
+   "sha256": "4f42301767717bcbd7612453d0bcfb84e82f1cf0030163729f604521fcf58808",
    "reviewed": true,
    "images": "none"
   },
@@ -2127,8 +2127,8 @@
    "file": "packs/social-g8-s2.json",
    "count": 12,
    "v": 1,
-   "bytes": 199945,
-   "sha256": "a9a0952a1c2b0cde2b9ffcfc38c19fa71273464d4d2c559874d623bf4a72eee2",
+   "bytes": 200919,
+   "sha256": "a55c4daeabae90e234c9870124851c316e7497f27f6fcc22c6373fdaed2a7f8d",
    "reviewed": true,
    "images": "none"
   },
@@ -2151,8 +2151,8 @@
    "file": "packs/social-g9-s2.json",
    "count": 11,
    "v": 1,
-   "bytes": 183150,
-   "sha256": "be95c24b45ac8110868f1ee0339fdf0aacb77b47e3a314bed23e18382720c0e4",
+   "bytes": 183542,
+   "sha256": "2feb3589055918a2042d4dac844a8bdfd4b4790fc84fb6eaecd710ea00d6736a",
    "reviewed": true,
    "images": "none"
   },
@@ -2271,8 +2271,8 @@
    "file": "packs/watani-g11-s2.json",
    "count": 6,
    "v": 1,
-   "bytes": 126908,
-   "sha256": "23507bbcdc813a8876760674ca69ba2a47629cc2b7b214b96421786ead6c3ae6",
+   "bytes": 127705,
+   "sha256": "e856838a361e6afa72bc478de9992553c7e3f77d4dbe6db78727f7bdce175f84",
    "reviewed": true,
    "images": "none"
   },
@@ -2283,8 +2283,8 @@
    "file": "packs/watani-g12-s1.json",
    "count": 6,
    "v": 1,
-   "bytes": 111846,
-   "sha256": "d717de7860e34ccff30497da8bf43f2659e52a60075461b35576bf680de6113c",
+   "bytes": 112027,
+   "sha256": "b069138827ace15169806b3435b06139a320fa6cbf3dee945cbc0a47bff78321",
    "reviewed": true,
    "images": "none"
   },
