@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-03T13:55:07Z",
+ "updatedAt": "2026-12-03T14:51:16Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -83,8 +83,8 @@
    "file": "packs/arabic-g11-s1-munes-book.json",
    "count": 32,
    "v": 1,
-   "bytes": 336920,
-   "sha256": "6e5f93edab890c207d69bb9efadd97773dd915ad1abd6ddab64153cb437afe0b",
+   "bytes": 337117,
+   "sha256": "b19b3221d023c3aa546b6938403316451e09c5a1b441ae5bef1c00f65f3194a0",
    "reviewed": true,
    "images": "none",
    "title": "المؤنس (نسخة مبنية من الكتاب)"
@@ -109,8 +109,8 @@
    "file": "packs/arabic-g11-s2-mufeed.json",
    "count": 16,
    "v": 1,
-   "bytes": 180598,
-   "sha256": "a7c8e90ac9d5a053860a7537aea6a3bc84b2325e241c50240179bbda1361d10e",
+   "bytes": 181808,
+   "sha256": "c1ffb31007b04c44447d12ca9eb79a7c202bb4dfbac0942fe26ea5143da301e1",
    "reviewed": true,
    "images": "none",
    "title": "المفيد"
@@ -135,8 +135,8 @@
    "file": "packs/arabic-g12-s1-mufeed.json",
    "count": 16,
    "v": 1,
-   "bytes": 254373,
-   "sha256": "1a5da201afa213cae7be5bde6b426f8a7ea4688507025b4e767632ba7a8ef302",
+   "bytes": 254929,
+   "sha256": "5f2eb5280826bb7b95207a0b930b4d2d6068d9ade0c964800b8e2fa856dc41ca",
    "reviewed": true,
    "images": "none",
    "title": "المفيد"
