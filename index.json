@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-03T16:25:27Z",
+ "updatedAt": "2026-12-03T16:27:00Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1339,8 +1339,8 @@
    "file": "packs/lifeskills-g10-s1.json",
    "count": 4,
    "v": 1,
-   "bytes": 99373,
-   "sha256": "40437a8e42f4532e198692cc2a55e8ed958ec50c3b9eef466bba0add8b55c79a",
+   "bytes": 100411,
+   "sha256": "c9f655054ce258acdbcd65a2f6df4f976beb3f95c6e46af57414ef28c47fdf62",
    "reviewed": true,
    "images": "none"
   },
@@ -1351,8 +1351,8 @@
    "file": "packs/lifeskills-g10-s2.json",
    "count": 4,
    "v": 1,
-   "bytes": 86666,
-   "sha256": "0ee645229ab6de37a216de1412d43cb4b6c3b64c6caab650332f18513f6a9816",
+   "bytes": 88135,
+   "sha256": "85cceba26a0f17ce8830410ac0e00c6b7e5b3ff98506b8e30f85d50b04ec597b",
    "reviewed": true,
    "images": "none"
   },
@@ -1387,8 +1387,8 @@
    "file": "packs/lifeskills-g6-s1.json",
    "count": 6,
    "v": 1,
-   "bytes": 115153,
-   "sha256": "596760bccb0dc0a977ecf6f569be7d8da8945784ccbc212e5e32dee82183a99f",
+   "bytes": 116357,
+   "sha256": "8b687672df2f4fcd073ab0ad7f420352065fee85aa0805d483dfd70b3d657fd3",
    "reviewed": true,
    "images": "none"
   },
@@ -1399,8 +1399,8 @@
    "file": "packs/lifeskills-g6-s2.json",
    "count": 4,
    "v": 1,
-   "bytes": 75295,
-   "sha256": "23ef2505149bb5e136d587bb8db0de436657162bb605502b7101a002821ae81a",
+   "bytes": 76111,
+   "sha256": "3d18325fed0e53df0f2cea3b0ef67aa430938eb5a402bbff3b59519d95ba2e8e",
    "reviewed": true,
    "images": "none"
   },
@@ -1411,8 +1411,8 @@
    "file": "packs/lifeskills-g7-s1.json",
    "count": 5,
    "v": 1,
-   "bytes": 130282,
-   "sha256": "7f3f25fabc1fd668237522b9d083faecf594d77add807982b1ab43b5a3e690cf",
+   "bytes": 131569,
+   "sha256": "36db60c7f50a7d5373db7fe176357a6fc767a3b6a6939191e50c63048cc99eb0",
    "reviewed": true,
    "images": "none"
   },
