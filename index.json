@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-05T17:21:53Z",
+ "updatedAt": "2026-12-05T17:24:24Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -2283,8 +2283,8 @@
    "file": "packs/watani-g12-s1.json",
    "count": 6,
    "v": 1,
-   "bytes": 112027,
-   "sha256": "b069138827ace15169806b3435b06139a320fa6cbf3dee945cbc0a47bff78321",
+   "bytes": 113215,
+   "sha256": "d2b126313970d7191fa28fc226819f03f170ec390d0b0e57e7508e06db42154e",
    "reviewed": true,
    "images": "none"
   },
