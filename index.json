@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-03T16:27:15Z",
+ "updatedAt": "2026-12-05T17:20:01Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -979,8 +979,8 @@
    "file": "packs/ict-g11-s1.json",
    "count": 20,
    "v": 1,
-   "bytes": 240303,
-   "sha256": "0db997c55884f264550990d4f85e8e78250964a763405099d74e49520b5aaa2b",
+   "bytes": 241645,
+   "sha256": "709be9f2913223fdb8c5b83a15a5022d6667fc48ea5eb150ee2e0d4bd3485a66",
    "reviewed": true,
    "images": "none"
   },
@@ -991,8 +991,8 @@
    "file": "packs/ict-g11-s2.json",
    "count": 17,
    "v": 1,
-   "bytes": 173918,
-   "sha256": "10c685ff701a71bb1418c3c51497b9011cd0b585806ec818605a6cc134030740",
+   "bytes": 175116,
+   "sha256": "071454aaef5781dc4aa12f2cb45081e9c0639961328be68a3ae8cac5d2c7e8d6",
    "reviewed": true,
    "images": "none"
   },
@@ -1003,8 +1003,8 @@
    "file": "packs/ict-g12-s1.json",
    "count": 13,
    "v": 1,
-   "bytes": 165052,
-   "sha256": "4498481129efdb54e799570183fa5a1cda55c141a1caed3c51c4cc3f93cd71a5",
+   "bytes": 165784,
+   "sha256": "e4865e7fa7e27449205e437f2159cda3eec705ec24040f60340ed3d667eb39cc",
    "reviewed": true,
    "images": "none"
   },
@@ -1015,8 +1015,8 @@
    "file": "packs/ict-g12-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 183802,
-   "sha256": "e68a1d198e3d32fa324fe9980f0797093ae2f58a47b591ffc3dd6ca737184f7f",
+   "bytes": 184634,
+   "sha256": "1c3448d0f04ecc9eab5cd40b7f8b68bda64785e44d8b1e4fb961f3768cde6d99",
    "reviewed": true,
    "images": "none"
   },
@@ -1051,8 +1051,8 @@
    "file": "packs/ict-g6-s1.json",
    "count": 13,
    "v": 1,
-   "bytes": 188973,
-   "sha256": "6f2f6936fb2a46f25b07c55960de37db5cdd68155a8616e5bd49440e9965f870",
+   "bytes": 189461,
+   "sha256": "f2b28b7556ce64ca2358f778b69fb05087ac7644b169393f6d12d325b2c5cf90",
    "reviewed": true,
    "images": "none"
   },
@@ -1063,8 +1063,8 @@
    "file": "packs/ict-g6-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 146360,
-   "sha256": "8673e1a408422fc44393fa6eb1f7303a8a8ffd7c909046c6576d8347aeecd5ab",
+   "bytes": 147458,
+   "sha256": "1225c3b03bf919dfe2ef954e68b214af6b4aca4fc16960fee170e9c73446474c",
    "reviewed": true,
    "images": "none"
   },
@@ -1075,8 +1075,8 @@
    "file": "packs/ict-g7-s1.json",
    "count": 12,
    "v": 1,
-   "bytes": 160211,
-   "sha256": "38da0b07c9116814bcc6334d8d9d0a1f4a92b8d328b9cffd3baf3c60653a5808",
+   "bytes": 161065,
+   "sha256": "ce33bb4227f2709afab7bf2a18eecf3c161f589f1427e1b739eff98eeccaa44b",
    "reviewed": true,
    "images": "none"
   },
@@ -1087,8 +1087,8 @@
    "file": "packs/ict-g7-s2.json",
    "count": 13,
    "v": 1,
-   "bytes": 145953,
-   "sha256": "1596d499181958a53b76df4f56d6f449aa9521c2355b4e9a6edf4f0b4b0dea2e",
+   "bytes": 146319,
+   "sha256": "9b911294bc8866eb6828209d6b6844dc37444f573ff5dfd3ee29a9001824c1ff",
    "reviewed": true,
    "images": "none"
   },
