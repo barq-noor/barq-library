@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-05T17:20:01Z",
+ "updatedAt": "2026-12-05T17:21:53Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1027,8 +1027,8 @@
    "file": "packs/ict-g5-s1.json",
    "count": 11,
    "v": 1,
-   "bytes": 112383,
-   "sha256": "14cb73210f1b383b1c8260f9419adfdbaa383758284c5fa5e19798d9c486d604",
+   "bytes": 112871,
+   "sha256": "b2a3d81133d7db44ce208f39a9fe1b44701a6dbe3a9d2e40de6bf802cfcfb232",
    "reviewed": true,
    "images": "none"
   },
@@ -1039,8 +1039,8 @@
    "file": "packs/ict-g5-s2.json",
    "count": 11,
    "v": 1,
-   "bytes": 162769,
-   "sha256": "a709d27fa9e3a9581b0a91378ebadf73b36c76f566479601b06ff13798667497",
+   "bytes": 163013,
+   "sha256": "b1e93fe40b325904bcb1269c7f469c86475627c3fd2bfb4a4bc083369e668162",
    "reviewed": true,
    "images": "none"
   },
@@ -1099,8 +1099,8 @@
    "file": "packs/ict-g8-s1.json",
    "count": 13,
    "v": 1,
-   "bytes": 163585,
-   "sha256": "0080dd02a27f5de77a5cba8fa76be97d7736f9feeced701e99f6d49ef2df05ad",
+   "bytes": 163951,
+   "sha256": "e592edc202895f7665d899708995c26ab0c9bb2e0c8296adc6659b43a88d248b",
    "reviewed": true,
    "images": "none"
   },
@@ -1123,8 +1123,8 @@
    "file": "packs/ict-g9-s1.json",
    "count": 10,
    "v": 1,
-   "bytes": 193264,
-   "sha256": "140a4b7809ba6371f5d255df58948c101b4080ffc8e4da4961a3f1af8c64b95f",
+   "bytes": 194118,
+   "sha256": "2dd26a3439c7f29b47a7ef12836d017c45824b0514eede8ea9eebc4a76453686",
    "reviewed": true,
    "images": "none"
   },
@@ -1135,8 +1135,8 @@
    "file": "packs/ict-g9-s2.json",
    "count": 9,
    "v": 1,
-   "bytes": 122067,
-   "sha256": "ca50cefe23a1fe8a95b67a913faae394cc28d782b2e3b0926b7e01dda2c546f6",
+   "bytes": 122555,
+   "sha256": "b1dab5397d3342b6b1cea2353d08a5041bca5e06bb4aafe4c2fb59c809a8e8bf",
    "reviewed": true,
    "images": "none"
   },
