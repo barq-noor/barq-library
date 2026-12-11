@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صانع ألعاب برق — من أسئلتك إلى لعبة جاهزة</title>
+<link rel="stylesheet" href="css/maker.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M13 2 L5 13 h5 l-1 9 8-11 h-5 z" fill="#12294d"/></svg></div>
+  <div class="titles">
+    <h1>صانع ألعاب برق</h1>
+    <div class="sub">أسئلتك تتحول إلى لعبة جاهزة — كل شيء في متصفحك، بلا حساب وبلا خادم</div>
+  </div>
+  <a class="back-link" href="index.html">الألعاب</a>
+</header>
+
+<nav class="steps" id="steps">
+  <a href="#sec-q" class="step" data-step="q"><b>١</b> الأسئلة</a>
+  <a href="#sec-game" class="step" data-step="game"><b>٢</b> اللعبة</a>
+  <a href="#sec-play" class="step" data-step="play"><b>٣</b> المعاينة</a>
+  <a href="#sec-get" class="step" data-step="get"><b>٤</b> التنزيل والرفع</a>
+</nav>
+
+<main class="wrap">
+
+<!-- ======================= ١ — الأسئلة ======================= -->
+<section class="card" id="sec-q">
+  <h2><span class="n">١</span> من أين تأتي الأسئلة؟</h2>
+  <p class="hint">ثلاثة مداخل، وكلها تنتهي إلى القائمة نفسها التي تراجعها وتعدّلها قبل بناء اللعبة.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab is-on" data-tab="tool" role="tab">من الأداة</button>
+    <button class="tab" data-tab="ai" role="tab">بالذكاء الاصطناعي</button>
+    <button class="tab" data-tab="text" role="tab">لصق نص أو من المنصة</button>
+  </div>
+
+  <!-- من الأداة -->
+  <div class="pane is-on" id="pane-tool">
+    <p class="hint">
+      إن كان عندك ملف أسئلة (JSON) من أداة برق أو من أي مصدر آخر، اختره أو ألصق محتواه هنا.
+      وإن لم يكن، فالصق الأسئلة نصاً في تبويب «لصق نص أو من المنصة»، أو ولّدها في تبويب الذكاء الاصطناعي.
+    </p>
+    <div class="row">
+      <label class="btn ghost file-btn">
+        <input type="file" id="file-in" accept=".json,.txt,application/json,text/plain">
+        اختر ملف الأسئلة
+      </label>
+      <span class="file-name" id="file-name">لم يُختر ملف</span>
+    </div>
+    <textarea id="tool-text" rows="3" placeholder="ألصق هنا محتوى ملف الأسئلة (JSON) إن لم ترغب في اختيار ملف…"></textarea>
+    <div class="row">
+      <button class="btn" id="tool-read">اقرأ الأسئلة</button>
+    </div>
+    <details class="fmt">
+      <summary>ما الصيغ المقبولة؟</summary>
+      <div>
+        يقبل الصانع أكثر من شكل: قائمة أسئلة، أو كائن فيه <code>questions</code>، أو أسئلة بأسماء حقول
+        <code>q / options / answer</code> أو <code>text / choices / correct</code>، والإجابة رقماً أو حرفاً أو نصاً.
+        المثال الأصغر:
+<pre>{"title":"مراجعة","questions":[
+  {"q":"ما عاصمة عُمان؟","options":["صلالة","مسقط","نزوى"],"answer":1}
+]}</pre>
+      </div>
+    </details>
+  </div>
+
+  <!-- بالذكاء الاصطناعي -->
+  <div class="pane" id="pane-ai">
+    <p class="hint">
+      اكتب موضوع الدرس، ثم اختر إحدى الطريقتين: انسخ البرومبت الجاهز وألصقه في أي روبوت مجاني ثم ألصق جوابه هنا (بلا مفتاح)،
+      أو ضع مفتاحك مرة واحدة ليُبنى مباشرة من هذه الصفحة. المفتاح يبقى في متصفحك ولا يُرسل إلى أي خادم لنا.
+    </p>
+    <div class="grid2">
+      <label>المادة<input type="text" id="ai-subject" placeholder="اللغة العربية"></label>
+      <label>الصف<input type="text" id="ai-grade" placeholder="الثامن"></label>
+      <label>الدرس أو الموضوع<input type="text" id="ai-topic" placeholder="النعت — أمثلة وتدريبات"></label>
+      <label>عدد الأسئلة<input type="number" id="ai-count" min="1" max="40" value="10"></label>
+    </div>
+    <label>ملاحظات للمولّد (اختياري)
+      <textarea id="ai-notes" rows="2" placeholder="مثال: أسئلة قصيرة، مستوى متوسط، بلا إحالات إلى صفحات الكتاب"></textarea>
+    </label>
+
+    <div class="row">
+      <button class="btn" id="ai-prompt">انسخ برومبت جاهز</button>
+      <button class="btn ghost" id="ai-open-gemini">افتح روبوتاً مجانياً</button>
+    </div>
+    <textarea id="ai-prompt-out" rows="7" readonly class="mono" placeholder="سيظهر البرومبت هنا لتنسخه…"></textarea>
+
+    <details class="keybox">
+      <summary>توليد مباشر من الصفحة بمفتاحي (اختياري)</summary>
+      <div>
+        <div class="grid2">
+          <label>الخدمة<select id="ai-provider"></select></label>
+          <label>النموذج<input type="text" id="ai-model" placeholder="يُملأ تلقائياً"></label>
+        </div>
+        <label>المفتاح<input type="password" id="ai-key" placeholder="الصق المفتاح هنا" autocomplete="off"></label>
+        <div class="row">
+          <button class="btn ghost" id="ai-save-key">احفظ المفتاح في هذا المتصفح</button>
+          <button class="btn ghost" id="ai-del-key">امسح المفتاح</button>
+          <a class="linkish" id="ai-keyurl" href="#" target="_blank" rel="noopener">من أين أحصل على مفتاح مجاني؟</a>
+        </div>
+        <div class="row"><button class="btn" id="ai-generate">ولّد الأسئلة الآن</button></div>
+        <div class="note" id="ai-note"></div>
+      </div>
+    </details>
+
+    <label>جواب الذكاء الاصطناعي
+      <textarea id="ai-answer" rows="5" class="mono" placeholder="ألصق هنا الجواب الذي أعطاه الروبوت…"></textarea>
+    </label>
+    <div class="row"><button class="btn" id="ai-read">اقرأ الأسئلة من الجواب</button></div>
+  </div>
+
+  <!-- لصق نص -->
+  <div class="pane" id="pane-text">
+    <p class="hint">ألصق الأسئلة كما هي: سؤال، ثم خياراته، ثم سطر الإجابة. ويصلح أيضاً لنص منسوخ من صفحة أسئلة المنصة.</p>
+    <textarea id="text-in" rows="8" placeholder="س: ما إعراب كلمة (الكريم) في: هذا رجلٌ كريم؟
+أ) نعت
+ب) فاعل
+ج) خبر
+د) حال
+الإجابة: أ
+
+(اترك سطراً فارغاً بين سؤال وآخر)"></textarea>
+    <div class="row"><button class="btn" id="text-read">استخرج الأسئلة</button></div>
+    <div class="note" id="text-note"></div>
+  </div>
+
+  <hr>
+
+  <div class="review-head">
+    <h3>المراجعة والاعتماد <span class="count" id="q-count">٠ سؤال</span></h3>
+    <div class="row">
+      <button class="btn ghost" id="q-add">أضف سؤالاً</button>
+      <button class="btn ghost" id="q-clear">امسح القائمة</button>
+    </div>
+  </div>
+  <p class="hint">لا يبدأ أي شيء تلقائياً: راجع كل سؤال وعدّل ما شئت. اللعبة تُبنى مما في هذه القائمة فقط.</p>
+  <div id="q-list" class="q-list"></div>
+</section>
+
+<!-- ======================= ٢ — اللعبة ======================= -->
+<section class="card" id="sec-game">
+  <h2><span class="n">٢</span> اختر اللعبة</h2>
+  <p class="hint">كل لعبة تعمل بأسئلتك. اضغط البطاقة لاختيارها، ثم عاينها في الخطوة التالية.</p>
+
+  <div class="opts-row">
+    <label>مؤقت لكل سؤال (ثانية، ٠ = بلا مؤقت)
+      <input type="number" id="opt-sec" min="0" max="120" value="0">
+    </label>
+    <label>نسبة النجاح %
+      <input type="number" id="opt-pass" min="1" max="100" value="60">
+    </label>
+    <label class="check"><input type="checkbox" id="opt-shuf" checked> ترتيب عشوائي للأسئلة</label>
+  </div>
+
+  <div class="fam">
+    <h3>مغامرات وقصص</h3>
+    <div class="games" id="games-adv"></div>
+  </div>
+  <div class="fam">
+    <h3>ألعاب حركة ورياضة</h3>
+    <div class="games" id="games-sport"></div>
+  </div>
+  <div class="fam">
+    <h3>ألعاب سريعة</h3>
+    <div class="games" id="games-fast"></div>
+  </div>
+  <div class="fam">
+    <h3>وضع جماعي</h3>
+    <div class="games" id="games-group"></div>
+  </div>
+</section>
+
+<!-- ======================= ٣ — المعاينة ======================= -->
+<section class="card" id="sec-play">
+  <h2><span class="n">٣</span> المعاينة</h2>
+  <p class="hint">هذه هي اللعبة نفسها التي سيراها الطالب. جرّبها قبل التنزيل.</p>
+  <div class="row">
+    <button class="btn" id="preview-go">ابنِ المعاينة</button>
+    <button class="btn ghost" id="preview-full">ملء الشاشة</button>
+    <span class="note" id="preview-note"></span>
+  </div>
+  <div class="stage" id="stage">
+    <div class="stage-empty">اختر لعبة وأضف أسئلة، ثم اضغط «ابنِ المعاينة».</div>
+  </div>
+</section>
+
+<!-- ======================= ٤ — التنزيل والرفع ======================= -->
+<section class="card" id="sec-get">
+  <h2><span class="n">٤</span> التنزيل، ثم الرفع في المنصة</h2>
+  <label class="wide">عنوان النشاط (كما سيظهر في المنصة)
+    <input type="text" id="act-title" placeholder="مثال: مراجعة درس في النحو — الصف الثامن">
+  </label>
+
+  <div class="dl-grid">
+    <div class="dl">
+      <h3>حزمة للرفع في المنصة</h3>
+      <p class="hint">ملف واحد يُرفع كما هو دون فكّ ضغط. فيها اللعبة وأسئلتها وصورها.</p>
+      <button class="btn" id="dl-pack">نزّل الحزمة</button>
+      <div class="note" id="pack-note"></div>
+    </div>
+    <div class="dl">
+      <h3>ملف واحد للعب بلا إنترنت</h3>
+      <p class="hint">يعمل بالنقر عليه من أي جهاز بلا اتصال وبلا تثبيت. للصف وللإرسال في واتساب.</p>
+      <button class="btn ghost" id="dl-html">نزّل الملف</button>
+      <div class="note" id="html-note"></div>
+    </div>
+  </div>
+
+  <details class="steps-noor" open>
+    <summary>خطوات الرفع في المنصة، خطوة خطوة</summary>
+    <ol>
+      <li>افتح منصة نور في المتصفح وسجّل دخولك بحساب المعلم.</li>
+      <li>من الصفحة الرئيسية: اختر <b>المرحلة الدراسية</b>، ثم افتح بطاقة المادة المطلوبة.</li>
+      <li>مرّر المؤشر على بطاقة المادة واختر <b>إدارة المحتوى</b>.</li>
+      <li>من العناصر اختر <b>المكتبة الرقمية</b>، ثم تبويب <b>مكتبة الدروس التفاعلية</b>.</li>
+      <li>اضغط <b>رفع درس تفاعلي جديد</b>.</li>
+      <li>املأ الحقول: <b>التحضير</b> (اختر الدرس)، <b>الدروس</b> (اختر الدرس نفسه)، و<b>اللغة</b> (حقل إلزامي).</li>
+      <li>في حقل <b>نوع الدرس</b> اختر الخيار المكتوب <b>Scorm</b> من القائمة.</li>
+      <li>في حقل الملف ارفع ملف الحزمة الذي نزّلته من هنا، <b>كما هو دون فكّ ضغط</b>.</li>
+      <li>اضغط <b>رفع</b> مرة واحدة، وانتظر حتى تنتهي المعالجة.</li>
+      <li>للتحقق: ارجع إلى <b>مكتبة الدروس التفاعلية</b> وتأكد أن الدرس ظهر بعنوانه. إن لم يظهر، أعد المحاولة بعد تحديث الصفحة.</li>
+    </ol>
+    <p class="hint">
+      هذا الموقع لا يرفع شيئاً ولا يحفظ شيئاً في المنصة، ولا يضغط «رفع» عنك. الرفع والحفظ بيدك.
+      وإن نقص حقل إلزامي فلن تكتمل العملية عندك في المنصة، فراجع الحقول قبل الضغط.
+    </p>
+  </details>
+</section>
+
+<footer class="foot">
+  برق ⚡ — صانع الألعاب يعمل داخل متصفحك: لا حساب، لا خادم، ولا تُرسل أسئلتك إلى أي جهة.
+</footer>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/maker-parse.js"></script>
+<script src="js/maker-games.js"></script>
+<script src="js/maker-ai.js"></script>
+<script src="js/maker-skin.js"></script>
+<script src="js/maker-pack.js"></script>
+<script src="js/maker-hang.js"></script>
+<script src="js/maker-map.js"></script>
+<script src="js/maker-group.js"></script>
+<script src="js/maker-app.js"></script>
+</body>
+</html>
