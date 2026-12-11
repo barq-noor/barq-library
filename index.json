@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-11T14:34:00Z",
+ "updatedAt": "2026-12-11T14:34:11Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1482,9 +1482,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g10-s1.json",
    "count": 50,
-   "v": 1,
-   "bytes": 460588,
-   "sha256": "06a948ab19a6f2217d7700cc441bf8afb9df511e5fd707457baf95457b509ed9",
+   "v": 2,
+   "bytes": 460261,
+   "sha256": "692042bef613ebee390d19a0619378644e02457eb9e5c8337f46e72fcd8e79d7",
    "reviewed": true,
    "images": "none"
   },
@@ -1494,9 +1494,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/math-g10-s2.json",
    "count": 36,
-   "v": 1,
-   "bytes": 332157,
-   "sha256": "c747aa01b16adc7fedb60edcdd581224bb29541d06ba82ad09c3fda76b4aaa35",
+   "v": 2,
+   "bytes": 331829,
+   "sha256": "ebe6324332450d0943332e837420e4e6cdf3502cb6d282bce9ccae21bd8fee6e",
    "reviewed": true,
    "images": "none"
   },
@@ -1571,9 +1571,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g12-s1-pure.json",
    "count": 28,
-   "v": 1,
-   "bytes": 284734,
-   "sha256": "70d2513c507dcea479b33c8d79d96c13421b6d9a83e4364028ba142eff4b7411",
+   "v": 2,
+   "bytes": 282590,
+   "sha256": "2e9fe21d2f072449943b723db2f4043abb5a327a26c6d631eb9c15658b486d31",
    "reviewed": true,
    "images": "none",
    "title": "بحتة"
@@ -1706,9 +1706,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g9-s1.json",
    "count": 77,
-   "v": 1,
-   "bytes": 883412,
-   "sha256": "b6def03aa80aacfa6c4a62f5655ae63ff9c06ddcad22ff9357848387168d5c3a",
+   "v": 2,
+   "bytes": 872340,
+   "sha256": "b80958e3428e206cf6b86673037b45195d6df79244d5312457f3fb910570e9ab",
    "reviewed": true,
    "images": "none"
   },
