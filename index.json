@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-11T23:40:13Z",
+ "updatedAt": "2026-12-11T23:40:25Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -586,8 +586,8 @@
    "file": "packs/chemistry-g9-s1.json",
    "count": 13,
    "v": 10,
-   "bytes": 240830,
-   "sha256": "0a116cecbcb93eee69719236b829a65b1c866979bcde833215d71396d202dc83",
+   "bytes": 204940,
+   "sha256": "07993d95a4d34de8279c16660d2c7fe602422f1e16ea0996f385f87f7f39cc43",
    "reviewed": true,
    "images": "separate"
   },
@@ -1221,9 +1221,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/islamic-g5-s2.json",
    "count": 27,
-   "v": 15,
-   "bytes": 376117,
-   "sha256": "30dc498ae94574a0ec1f9ef26120be03046a1a41b6c4cdbda86c5106d2514ad5",
+   "v": 16,
+   "bytes": 451904,
+   "sha256": "276527369da454455eac8fb722cb5c49fedc43ff9de75757b68f8764c5f19bb2",
    "reviewed": true,
    "images": "separate"
   },
@@ -1821,9 +1821,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/physics-g10-s2.json",
    "count": 17,
-   "v": 18,
-   "bytes": 306769,
-   "sha256": "1fcdd51ec38784f06efc647bb29969171fc126debaa64141499812d482cd113f",
+   "v": 16,
+   "bytes": 282439,
+   "sha256": "842c23c94b441d4ff429398c00e35aa40d8bffe814e7599f65c03cbf4f04d52d",
    "reviewed": true,
    "images": "separate"
   },
@@ -1881,9 +1881,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/physics-g9-s1.json",
    "count": 26,
-   "v": 17,
-   "bytes": 1439795,
-   "sha256": "95cdb8f89d29b1f7a0be0783f0689ff0859a3e1f5ed88e91e810744179c55a3a",
+   "v": 16,
+   "bytes": 1394094,
+   "sha256": "0b68512cfa4e0f91b3e65ea71df0be07a9a0e23cc9b1dc3a8b3fca6a3481132a",
    "reviewed": true,
    "images": "none"
   },
@@ -1893,9 +1893,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/physics-g9-s2.json",
    "count": 12,
-   "v": 14,
-   "bytes": 214737,
-   "sha256": "05f828e061f6d56125582d49ed4f059e76805fe2d9c93603f7130ed391e1fdb2",
+   "v": 13,
+   "bytes": 182758,
+   "sha256": "8689c137798ab17f6ba17aaaed1cec1d526ef8e6828e8ffb340513b4341629f8",
    "reviewed": true,
    "images": "separate"
   },
