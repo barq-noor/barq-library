@@ -207,3 +207,6 @@ label.check input{width:20px;height:20px;accent-color:var(--blue)}
   .topbar h1{font-size:17px}
   .opts-row{gap:10px}
 }
+
+/* صورة مشهد لكل لعبة في المنتقي */
+.game .shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:0 0 8px;background:#eaf1fb}

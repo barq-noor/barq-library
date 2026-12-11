@@ -348,6 +348,19 @@
   }
 
   /* ---------- الألعاب ---------- */
+
+  /* مشهد كل لعبة في المنتقي: ملف SVG واحد لكل عائلة، وبقية الأنماط ترث مشهد عائلتها */
+  var SCENE = {
+    arc_race: 'race', arc_plane: 'plane', arc_tank: 'race', arc_treasure: 'treasure',
+    arc_board: 'bingo', arc_rescue: 'treasure', arc_tug: 'race', arc_penalty: 'quiz',
+    arc_bowl: 'cups', arc_basket: 'balloon', arc_tower: 'bingo', arc_dates: 'map',
+    arc_pirate_oman: 'treasure', arc_pirate_pal: 'treasure', arc_pirate_arab: 'treasure',
+    arc_story: 'cards', tf: 'truefalse', bingo: 'bingo', race: 'race', hang: 'hang',
+    cmap: 'cmap', treasure: 'treasure', escape: 'treasure', mystery: 'map', map: 'map',
+    cards: 'cards', match: 'match', quiz: 'quiz', wheel: 'wheel', flip: 'flip',
+    cups: 'cups', drag: 'drag', whack: 'whack', balloon: 'balloon', truefalse: 'truefalse'
+  };
+
   function renderGames() {
     var fams = { adv: 'games-adv', sport: 'games-sport', fast: 'games-fast', group: 'games-group' };
     MakerGames.list.forEach(function (g) {
@@ -357,10 +370,14 @@
       b.type = 'button';
       b.className = 'game' + (state.gameId === g.id ? ' is-on' : '');
       b.setAttribute('data-id', g.id);
+      var sc = document.createElement('img');
+      sc.className = 'shot'; sc.alt = ''; sc.width = 320; sc.height = 180; sc.loading = 'lazy';
+      sc.src = 'img/scene/' + (SCENE[g.id] || g.id) + '.svg';
+      sc.onerror = function () { if (this.parentNode) this.parentNode.removeChild(this); };
       var ic = document.createElement('div'); ic.className = 'ic'; ic.innerHTML = MakerGames.svg(g.ic);
       var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = g.name;
       var ds = document.createElement('div'); ds.className = 'ds'; ds.textContent = g.ds;
-      b.appendChild(ic); b.appendChild(nm); b.appendChild(ds);
+      b.appendChild(sc); b.appendChild(ic); b.appendChild(nm); b.appendChild(ds);
       if (g.group) {
         var badge = document.createElement('span');
         badge.className = 'badge grp';
