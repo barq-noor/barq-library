@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T03:45:40Z",
+ "updatedAt": "2026-12-11T23:46:44Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -201,9 +201,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g6-s1.json",
    "count": 51,
-   "v": 31,
-   "bytes": 537259,
-   "sha256": "d4779c15bade305bd4ff36e950ede3d04ab7567f14b463c88492f72e00a2c3a8",
+   "v": 32,
+   "bytes": 537241,
+   "sha256": "907253f6555521ceb0bfff9caff624f7687768a0cc62d26f8a068747271f7415",
    "reviewed": true,
    "images": "none"
   },
@@ -225,9 +225,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g7-s1.json",
    "count": 38,
-   "v": 12,
-   "bytes": 532756,
-   "sha256": "85a41f4acc0981b0a9804d6b4d16cb3d9291de8589ffed67c973f8feb645a70d",
+   "v": 13,
+   "bytes": 532888,
+   "sha256": "7a3487f41bc6bdc35810e99313640e575c58fc2943f5ba25cb02780b6e7caac4",
    "reviewed": true,
    "images": "none"
   },
@@ -261,9 +261,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g8-s1.json",
    "count": 28,
-   "v": 30,
-   "bytes": 409427,
-   "sha256": "5ab6ae6ec999665f859d5f6f401e3a64479bb4500cebded34192f4989b086822",
+   "v": 31,
+   "bytes": 408993,
+   "sha256": "550b796016de5720e28f2332c1750b1590652d83a2cb1fc3fa6a53433b99ecf0",
    "reviewed": true,
    "images": "none"
   },
