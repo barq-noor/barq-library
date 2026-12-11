@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-11T23:53:38Z",
+ "updatedAt": "2026-12-11T23:53:44Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -513,9 +513,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/chemistry-g10-s1.json",
    "count": 16,
-   "v": 12,
-   "bytes": 192065,
-   "sha256": "e75aaa9add8457ce7b5eb065d537aec8a0f6d06b7fbdea067e5360f968336a9f",
+   "v": 13,
+   "bytes": 225688,
+   "sha256": "a332450643b4a9a5bef7523448966ecb81814f8dcf96675df49716c1d1f0733d",
    "reviewed": true,
    "images": "separate"
   },
@@ -525,9 +525,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/chemistry-g10-s2.json",
    "count": 10,
-   "v": 12,
-   "bytes": 156079,
-   "sha256": "7f9aef5d0aef89a0d894ab81b6c204ccf7e819a79fb613c5bd5cf62181ad1298",
+   "v": 13,
+   "bytes": 181186,
+   "sha256": "63618f8a70168be94f7f0207c41149cfa9b543fa4ae85d5da26615bd03be1b4a",
    "reviewed": true,
    "images": "separate"
   },
@@ -585,9 +585,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/chemistry-g9-s1.json",
    "count": 13,
-   "v": 10,
+   "v": 11,
    "bytes": 240830,
-   "sha256": "0a116cecbcb93eee69719236b829a65b1c866979bcde833215d71396d202dc83",
+   "sha256": "3e5b031812ebd7369f8f1bc3a003b9222f41ecb807f4c6d1734c158b6c3d6e03",
    "reviewed": true,
    "images": "separate"
   },
@@ -597,9 +597,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/chemistry-g9-s2.json",
    "count": 15,
-   "v": 10,
-   "bytes": 208745,
-   "sha256": "5b4fb58e151cd959459a3c073122f186703dc4ac8ba0cda15bd100aeaaa3eb66",
+   "v": 11,
+   "bytes": 245316,
+   "sha256": "e2fa2fd45b94ed017f40b12614baf6fa75c79e7261d96e08f42f32eb039e71e7",
    "reviewed": true,
    "images": "separate"
   },
