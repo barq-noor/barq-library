@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-11T23:53:44Z",
+ "updatedAt": "2026-12-11T23:54:13Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -45,9 +45,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/arabic-g10-s2.json",
    "count": 39,
-   "v": 15,
-   "bytes": 395865,
-   "sha256": "3334f533f0f09be6aaceb02e625bf7cefda9bd4f1749e9c3aa489e94c5b6b077",
+   "v": 16,
+   "bytes": 395909,
+   "sha256": "07a5e4cb715e60f6245396a6eb44517806a321f5c3930c0c79b291a9f7e5895c",
    "reviewed": true,
    "images": "none"
   },
@@ -141,9 +141,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g12-s1.json",
    "count": 36,
-   "v": 19,
-   "bytes": 666700,
-   "sha256": "60f088840c08862e2032bb62fed7f3a7fbfa61623ee6672de447ba19fa25d5f2",
+   "v": 20,
+   "bytes": 666396,
+   "sha256": "5d2395d3a7d2bdc7ea9276dd0a27c9847b267161c23f3110dcc37526fe794d88",
    "reviewed": true,
    "images": "none"
   },
@@ -165,9 +165,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/arabic-g12-s2.json",
    "count": 33,
-   "v": 19,
-   "bytes": 527498,
-   "sha256": "4e63b0ac61b369fe833d0548b94d2dc1d295050cc7de3e57504324491cfa7a00",
+   "v": 20,
+   "bytes": 527105,
+   "sha256": "7c19bd0533155948bc45ae4a147f13dc269ad8b18c2593f1b1095250cd08a98d",
    "reviewed": true,
    "images": "none"
   },
@@ -273,9 +273,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/arabic-g8-s2.json",
    "count": 29,
-   "v": 22,
-   "bytes": 434384,
-   "sha256": "be1ce6f481bdb3ce90efe2b345207a4b8a67bab171852e04adbfedbe08670bfe",
+   "v": 23,
+   "bytes": 434336,
+   "sha256": "5e12941b7002537ffae0c9ea091c3cd8de6d24c608184e9c3c22a38600be25a5",
    "reviewed": true,
    "images": "none"
   },
@@ -297,9 +297,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/arabic-g9-s2.json",
    "count": 45,
-   "v": 14,
-   "bytes": 478118,
-   "sha256": "cf5c70c6c37cbbdf0f695afe5263d98d55fba0029efa46485524e6a03291bcc8",
+   "v": 15,
+   "bytes": 478162,
+   "sha256": "629d3d3cc1c80d28e407c13b5082dd7b465b70815ca63e81ec2ba1ec18e6d582",
    "reviewed": true,
    "images": "none"
   },
