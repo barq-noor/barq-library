@@ -81,14 +81,10 @@
     return byId(id) ? id : 'arc_race';
   }
 
-  /* صورة البطاقة: من شبكة لقطات الألعاب (٥×٥) */
+  /* صورة البطاقة: صورة اللعبة من مجلد img */
+  var IMG = {'treasure': 'nizwa.jpg', 'escape': 'bahla.jpg', 'mystery': 'sohar.jpg', 'map': 'map_muscat.png', 'arc_treasure': 'sur.jpg', 'arc_pirate_oman': 'wahiba.jpg', 'arc_pirate_pal': 'misfat.jpg', 'arc_pirate_arab': 'opera.jpg', 'arc_story': 'jabrin.jpg', 'arc_rescue': 'khanjar.jpg', 'arc_race': 'wadishab.jpg', 'arc_plane': 'musandam.jpg', 'arc_tank': 'rustaq.jpg', 'arc_tug': 'scene_tug.jpg', 'arc_penalty': 'scene_penalty.jpg', 'arc_bowl': 'scene_bowl.jpg', 'arc_basket': 'scene_basket.jpg', 'arc_tower': 'scene_tower.jpg', 'arc_dates': 'scene_dates.jpg', 'tf': 'mosque.jpg', 'cmap': 'map_ad_dakhiliyah.png', 'race': 'jebelshams.jpg', 'hang': 'map_dhofar.png', 'arc_board': 'map_al_batinah_north.png', 'teams': 'scene_tug.jpg'};
   function thumbStyle(id) {
-    var i = -1;
-    for (var k = 0; k < GAMES.length; k++) if (GAMES[k].id === id) { i = k; break; }
-    if (i < 0) return '';
-    var col = i % 5, row = Math.floor(i / 5);
-    return 'background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:' +
-      (col * 25) + '% ' + (row * 25) + '%;';
+    return '';
   }
 
   function build(g) {
@@ -165,7 +161,7 @@
     for (var i = 0; i < GAMES.length; i++) {
       var g = GAMES[i];
       html += '<button class="pick" type="button" data-id="' + g.id + '">' +
-        '<span class="th" style="' + thumbStyle(g.id) + ';display:block"></span>' +
+        '<span class="th"><img src="img/' + (IMG[g.id] || 'scene_quiz.svg') + '" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span>' +
         '<span class="n">' + g.name + '</span></button>';
     }
     pgrid.innerHTML = html;
