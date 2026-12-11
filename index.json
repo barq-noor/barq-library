@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-11T23:51:38Z",
+ "updatedAt": "2026-12-11T23:52:10Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1545,9 +1545,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g12-s1-applied.json",
    "count": 13,
-   "v": 11,
-   "bytes": 104394,
-   "sha256": "62c370c5885d74dab0355dbe3c10d43ff6d5b50584bbf18995d3fcf6bf668c7b",
+   "v": 12,
+   "bytes": 117950,
+   "sha256": "a952a80e3e580d11e442f1615d58d8267bb69ab7927983e91f1518e161e84f32",
    "reviewed": true,
    "images": "none"
   },
