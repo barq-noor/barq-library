@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ألعاب برق — ألعاب تُبنى من أسئلة الدرس</title>
+<title>ألعاب برق — تجربة أولى</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,17 +11,10 @@
   <div class="logo">⚡</div>
   <div>
     <h1>ألعاب برق التعليمية</h1>
-    <div class="sub">ألعاب تُبنى من أسئلة الدرس</div>
+    <div class="sub">تجربة أولى — ألعاب تُبنى من أسئلة الدرس</div>
   </div>
 </header>
 <main class="wrap">
-
-  <section class="card" style="border-color:#ffd22e;background:#fffaeb">
-    <h2 style="color:#12294d;font-size:17px;margin:0 0 6px">صانع الألعاب ⚡</h2>
-    <p class="hint" style="margin:0 0 10px">أسئلتك ← لعبة جاهزة: إما حزمة تُرفع في المنصة، أو ملف واحد يعمل بلا إنترنت.</p>
-    <a href="maker.html" style="display:inline-block;background:#12294d;color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:12px">افتح صانع الألعاب</a>
-  </section>
-
 
   <section class="card">
     <div class="meta-row">
@@ -106,10 +99,45 @@
     <p class="hint" style="margin-top:10px"> أسئلتك تُحفظ على جهازك فقط (لا تُرسل لأي خادم).</p>
   </section>
 
-  <footer class="foot">برق ⚡ — ألعاب تعليمية تُبنى من أسئلة الدرس</footer>
+  <footer class="foot">برق ⚡ — نموذج تجريبي خاص، غير منشور</footer>
 </main>
 <script src="js/data.js"></script>
 <script src="js/share.js"></script>
-<script src="js/page-index.js"></script>
+<script>
+(function () {
+  var lib = window.BARQ_LIBRARY_LESSON ? BarqData.normalizeLibraryLesson(window.BARQ_LIBRARY_LESSON) : null;
+  if (lib) BarqData.saveSet(lib); else document.getElementById('use-lib').style.display = 'none';
+  var active = BarqData.getActive();
+  var SRC = { teacher: 'أسئلتك', link: 'من الرابط', embedded: 'من الملف', demo: 'مجموعة تجريبية', library: 'من المكتبة' };
+  document.getElementById('count-pill').textContent = active.questions.length + ' سؤالًا — ' + (SRC[active.source] || '');
+  document.getElementById('title-line').textContent = active.title;
+  // الرابط يحمل المجموعة إلى اللعبة المختارة
+  if (location.hash) [].forEach.call(document.querySelectorAll('a.game-tile'), function (a) { a.href += location.hash; });
+
+  document.getElementById('use-mine').addEventListener('click', function () {
+    var text = document.getElementById('paste').value;
+    var title = document.getElementById('set-title').value.trim();
+    var res = BarqData.parseTeacherText(text);
+    var note = document.getElementById('parse-note');
+    if (!res.questions.length) {
+      note.innerHTML = '<div class="notice err">لم أجد سؤالًا مكتملًا. تأكد من الشكل: سؤال، ثم خياران على الأقل، ثم سطر «الإجابة: …».</div>';
+      return;
+    }
+    var set = BarqData.makeTeacherSet(title || 'أسئلة المعلم', res.questions);
+    BarqData.saveSet(set);
+    BarqData.setActive(set.id);
+    var msg = 'تم حفظ ' + res.questions.length + ' سؤالًا. الألعاب بالأعلى تلعب الآن بأسئلتك.';
+    if (res.invalidBlocks.length) msg += ' (تجاهلت ' + res.invalidBlocks.length + ' فقرة ناقصة: رقم ' + res.invalidBlocks.join('، ') + ')';
+    note.innerHTML = '<div class="notice ok">' + msg + '</div>';
+    document.getElementById('count-pill').textContent = set.questions.length + ' سؤالًا — أسئلتك';
+  });
+
+  document.getElementById('use-lib').addEventListener('click', function () {
+    BarqData.setActive(lib.id);
+    document.getElementById('count-pill').textContent = lib.questions.length + ' سؤالًا — من المكتبة';
+    document.getElementById('parse-note').innerHTML = '<div class="notice ok">رجعت الألعاب لأسئلة درس «النعت» من المكتبة.</div>';
+  });
+})();
+</script>
 </body>
 </html>
