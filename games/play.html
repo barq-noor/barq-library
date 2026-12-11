@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العب — ألعاب برق</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="play">
+
+<div class="playbar">
+  <a class="back" href="index.html">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6 L15 12 L9 18" fill="none" stroke="#e9f0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 12 12)"/></svg>
+    كل الألعاب
+  </a>
+  <div>
+    <div class="title" id="gname">اللعبة</div>
+    <div class="sub" id="gsub">أسئلة تجريبية</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="pbtn" id="btn-pick" type="button">لعبة أخرى</button>
+  <button class="pbtn" id="btn-full" type="button">ملء الشاشة</button>
+  <a class="pbtn" id="btn-make" href="maker.html" style="background:#ffd22e;color:#17223c;border-color:#ffd22e">اصنع لعبتك</a>
+</div>
+
+<div class="stagewrap" id="stagewrap">
+  <div class="loading" id="loading"><div class="spin"></div><div id="loadmsg">جارٍ تجهيز اللعبة…</div></div>
+
+  <div class="picker" id="picker">
+    <h3>اختر لعبة أخرى — كلها تعمل بهذه الأسئلة التجريبية</h3>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+
+</div>
+
+<script src="js/maker-games.js"></script>
+<script src="js/maker-skin.js"></script>
+<script src="js/maker-pack.js"></script>
+<script src="js/maker-hang.js"></script>
+<script src="js/maker-map.js"></script>
+<script src="js/maker-group.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* أسئلة تجريبية: ثمانية أسئلة عامة، الإجابات الصحيحة موزّعة على الخيارات
+     حتى يرى المعلم اللعبة كما ستكون بأسئلة حقيقية. */
+  var DEMO_TITLE = 'أسئلة تجريبية';
+  var DEMO = [
+    { q: 'ما عاصمة سلطنة عُمان؟', options: ['صلالة', 'مسقط', 'نزوى', 'صحار'], answer: 1 },
+    { q: 'كم عدد أيام الأسبوع؟', options: ['خمسة', 'ستة', 'سبعة', 'ثمانية'], answer: 2 },
+    { q: 'ما ناتج ٧ × ٨؟', options: ['٥٤', '٥٦', '٦٤', '٤٨'], answer: 1 },
+    { q: 'أي الكلمات التالية فعل؟', options: ['كتاب', 'يقرأ', 'قلم', 'مدرسة'], answer: 1 },
+    { q: 'الماء يتجمد عند درجة حرارة…', options: ['صفر', 'عشرة', 'خمسين', 'مئة'], answer: 0 },
+    { q: 'أي هذه الحيوانات من الثدييات؟', options: ['السلحفاة', 'الدولفين', 'السمكة', 'الضفدع'], answer: 1 },
+    { q: 'ما ضد كلمة «قديم»؟', options: ['جديد', 'كبير', 'قريب', 'سريع'], answer: 0 },
+    { q: 'أين تقع قلعة نزوى؟', options: ['محافظة ظفار', 'محافظة الداخلية', 'محافظة مسندم', 'محافظة مسقط'], answer: 1 }
+  ];
+  var QS = DEMO.map(function (q, i) {
+    return { id: 'p' + (i + 1), q: q.q, options: q.options.slice(), answer: q.answer };
+  });
+
+  var OPTS = { sec: 0, pass: 60, shuf: false };
+  var GAMES = window.MakerGames.list;
+  var stagewrap = document.getElementById('stagewrap');
+  var loading = document.getElementById('loading');
+  var loadmsg = document.getElementById('loadmsg');
+  var picker = document.getElementById('picker');
+  var pgrid = document.getElementById('pgrid');
+  var frame = null;
+  var currentId = null;
+  var token = 0;
+
+  function byId(id) {
+    for (var i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i];
+    return null;
+  }
+  function queryGame() {
+    var m = /[?&]game=([^&]+)/.exec(location.search);
+    var id = m ? decodeURIComponent(m[1]) : '';
+    return byId(id) ? id : 'arc_race';
+  }
+
+  /* صورة البطاقة: من شبكة لقطات الألعاب (٥×٥) */
+  function thumbStyle(id) {
+    var i = -1;
+    for (var k = 0; k < GAMES.length; k++) if (GAMES[k].id === id) { i = k; break; }
+    if (i < 0) return '';
+    var col = i % 5, row = Math.floor(i / 5);
+    return 'background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:' +
+      (col * 25) + '% ' + (row * 25) + '%;';
+  }
+
+  function build(g) {
+    if (g.own || g.group) {
+      var o = { title: DEMO_TITLE, questions: QS, sec: OPTS.sec, pass: OPTS.pass, shuf: OPTS.shuf };
+      if (g.id === 'hang') return Promise.resolve(MakerHang.buildHtml(o));
+      if (g.id === 'cmap') return Promise.resolve(MakerMap.buildHtml(o));
+      return Promise.resolve(MakerGroup.buildHtml(o));
+    }
+    return MakerPack.buildPackage(g, DEMO_TITLE, QS, OPTS)
+      .then(function (blob) { return MakerPack.unzipStore(blob); })
+      .then(function (entries) { return MakerPack.flatten(entries, true); });
+  }
+
+  function showError(msg, g) {
+    var box = document.createElement('div');
+    box.className = 'errbox';
+    box.innerHTML = '<div style="font-size:17px;font-weight:800">تعذّر تجهيز هذه اللعبة</div>' +
+      '<div style="color:#b9c6dd;font-size:14px;max-width:44ch"></div>' +
+      '<div><button class="pbtn" type="button">اختر لعبة أخرى</button></div>';
+    box.children[1].textContent = String(msg || '') + ' — جرّب لعبة أخرى، أو افتح الصانع.';
+    box.querySelector('button').addEventListener('click', function () { togglePicker(true); });
+    if (frame && frame.parentNode) frame.parentNode.removeChild(frame);
+    frame = null;
+    stagewrap.appendChild(box);
+  }
+
+  function load(id) {
+    var g = byId(id);
+    if (!g) return;
+    currentId = id;
+    var my = ++token;
+    if (frame && frame.parentNode) frame.parentNode.removeChild(frame);
+    frame = null;
+    var old = stagewrap.querySelector('.errbox');
+    if (old) stagewrap.removeChild(old);
+    loading.style.display = 'flex';
+    loadmsg.textContent = 'جارٍ تجهيز «' + g.name + '»…';
+    var gn = document.getElementById('gname'), gs = document.getElementById('gsub');
+    if (gn) gn.textContent = g.name;
+    if (gs) gs.textContent = MakerGames.families[g.fam] + ' · أسئلة تجريبية';
+    document.title = g.name + ' — ألعاب برق';
+    try { history.replaceState(null, '', 'play.html?game=' + encodeURIComponent(id)); } catch (e) {}
+    var links = pgrid.querySelectorAll('.pick');
+    for (var i = 0; i < links.length; i++) {
+      links[i].className = 'pick' + (links[i].getAttribute('data-id') === id ? ' cur' : '');
+    }
+    build(g).then(function (html) {
+      if (my !== token) return;
+      var f = document.createElement('iframe');
+      f.setAttribute('title', g.name);
+      f.setAttribute('allowfullscreen', '');
+      f.srcdoc = html;
+      stagewrap.insertBefore(f, loading);
+      frame = f;
+      loading.style.display = 'none';
+    }).catch(function (err) {
+      if (my !== token) return;
+      loading.style.display = 'none';
+      showError(err && err.message ? err.message : err, g);
+    });
+  }
+
+  function togglePicker(force) {
+    var open = force === undefined ? !picker.classList.contains('open') : !!force;
+    picker.classList[open ? 'add' : 'remove']('open');
+    var bp = document.getElementById('btn-pick');
+    if (bp) bp.classList[open ? 'add' : 'remove']('on');
+  }
+
+  /* شبكة اختيار اللعبة */
+  (function fillPicker() {
+    var html = '';
+    for (var i = 0; i < GAMES.length; i++) {
+      var g = GAMES[i];
+      html += '<button class="pick" type="button" data-id="' + g.id + '">' +
+        '<span class="th" style="' + thumbStyle(g.id) + ';display:block"></span>' +
+        '<span class="n">' + g.name + '</span></button>';
+    }
+    pgrid.innerHTML = html;
+    pgrid.addEventListener('click', function (e) {
+      var el = e.target;
+      while (el && el !== pgrid && !el.getAttribute('data-id')) el = el.parentNode;
+      if (!el || el === pgrid) return;
+      togglePicker(false);
+      load(el.getAttribute('data-id'));
+    });
+  })();
+
+  document.getElementById('btn-pick').addEventListener('click', function () { togglePicker(); });
+  document.getElementById('btn-full').addEventListener('click', function () {
+    var el = stagewrap;
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (el.requestFullscreen) el.requestFullscreen();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') togglePicker(false);
+  });
+
+  /* وضع العرض داخل صفحة أخرى أو لقطة شاشة: بلا شريط علوي */
+  if (/[?&]bare=1/.test(location.search)) {
+    document.body.classList.add('bare');
+    var pb = document.querySelector('.playbar');
+    if (pb) pb.style.display = 'none';
+  }
+
+  load(queryGame());
+})();
+</script>
+</body>
+</html>
