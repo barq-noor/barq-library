@@ -3,18 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ألعاب برق — تجربة أولى</title>
+<title>ألعاب برق — ألعاب تُبنى من أسئلة الدرس</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="logo">⚡</div>
+  <div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M13 2 L5 13 h5 l-1 9 8-11 h-5 z" fill="#12294d"/></svg></div>
   <div>
     <h1>ألعاب برق التعليمية</h1>
-    <div class="sub">تجربة أولى — ألعاب تُبنى من أسئلة الدرس</div>
+    <div class="sub">ألعاب تُبنى من أسئلة الدرس</div>
   </div>
 </header>
 <main class="wrap">
+
+  <section class="card" style="border-color:#ffd22e;background:#fffaeb">
+    <h2 style="color:#12294d;font-size:17px;margin:0 0 6px">صانع الألعاب</h2>
+    <p class="hint" style="margin:0 0 10px">أسئلتك ← لعبة جاهزة: إما حزمة تُرفع في المنصة، أو ملف واحد يعمل بلا إنترنت.</p>
+    <a href="maker.html" style="display:inline-block;background:#12294d;color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:12px">افتح صانع الألعاب</a>
+  </section>
 
   <section class="card">
     <div class="meta-row">
@@ -99,7 +105,7 @@
     <p class="hint" style="margin-top:10px"> أسئلتك تُحفظ على جهازك فقط (لا تُرسل لأي خادم).</p>
   </section>
 
-  <footer class="foot">برق ⚡ — نموذج تجريبي خاص، غير منشور</footer>
+  <footer class="foot">برق <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px"><path d="M13 2 L5 13 h5 l-1 9 8-11 h-5 z" fill="#12294d"/></svg> — ألعاب تعليمية تُبنى من أسئلة الدرس</footer>
 </main>
 <script src="js/data.js"></script>
 <script src="js/share.js"></script>
@@ -108,9 +114,10 @@
   var lib = window.BARQ_LIBRARY_LESSON ? BarqData.normalizeLibraryLesson(window.BARQ_LIBRARY_LESSON) : null;
   if (lib) BarqData.saveSet(lib); else document.getElementById('use-lib').style.display = 'none';
   var active = BarqData.getActive();
-  var SRC = { teacher: 'أسئلتك', link: 'من الرابط', embedded: 'من الملف', demo: 'مجموعة تجريبية', library: 'من المكتبة' };
+  var SRC = { teacher: 'أسئلتك', link: 'من الرابط', embedded: 'من الملف', demo: 'أسئلة الدرس', library: 'من المكتبة' };
   document.getElementById('count-pill').textContent = active.questions.length + ' سؤالًا — ' + (SRC[active.source] || '');
-  document.getElementById('title-line').textContent = active.title;
+  var TITLES = { 'مجموعة تجريبية': 'أسئلة الدرس' };
+  document.getElementById('title-line').textContent = TITLES[active.title] || active.title;
   // الرابط يحمل المجموعة إلى اللعبة المختارة
   if (location.hash) [].forEach.call(document.querySelectorAll('a.game-tile'), function (a) { a.href += location.hash; });
 
