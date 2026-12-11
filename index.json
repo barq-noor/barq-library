@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-11T19:33:00Z",
+ "updatedAt": "2026-12-11T19:59:00Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1137,9 +1137,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/islamic-g10-s1.json",
    "count": 23,
-   "v": 23,
-   "bytes": 410803,
-   "sha256": "d0a70a54a0af8f69ad7fde8e3d2f548ee2023d9c2a5eccafed2cd572f77a7126",
+   "v": 24,
+   "bytes": 460297,
+   "sha256": "cb1130fe3314d433e3c3a8fc1ffa17ea132153908546013f01e9357c9507229b",
    "reviewed": true,
    "images": "separate"
   },
