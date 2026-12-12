@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T02:40:46Z",
+ "updatedAt": "2026-12-12T02:41:12Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -213,9 +213,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/arabic-g6-s2.json",
    "count": 51,
-   "v": 28,
-   "bytes": 536474,
-   "sha256": "5b2353553fd4ef6914a6214417eaf14cc66736c094ad9c962a7618164b89e640",
+   "v": 29,
+   "bytes": 544127,
+   "sha256": "7db62ccc0e30f3020e786d2695e65a8f680f9704ef49b06492d76a669e09f560",
    "reviewed": true,
    "images": "none"
   },
