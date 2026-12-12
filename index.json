@@ -1485,9 +1485,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/math-g10-s2.json",
    "count": 36,
-   "v": 15,
-   "bytes": 342883,
-   "sha256": "222de7910315dbeedfbbe52ac10488f351b089a3a832ef43326e0b9d99a9e997",
+   "v": 16,
+   "bytes": 348262,
+   "sha256": "e81b8536197efbc956977f6286e8359d2e597770e884eb61154ce8cd6636aae2",
    "reviewed": true,
    "images": "separate"
   },
