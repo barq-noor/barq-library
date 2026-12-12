@@ -21,9 +21,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/alaalm-g12-s2.json",
    "count": 10,
-   "v": 8,
-   "bytes": 169564,
-   "sha256": "9b2164b809f739b01ce9d9cc0a3c8fd7442f603d765a6abe2a7639298e73505f",
+   "v": 9,
+   "bytes": 185320,
+   "sha256": "996d09d4fbd88ffa62e5619e903c075610e30c1eeba25b625421988c37f749c6",
    "reviewed": true,
    "images": "separate"
   },
