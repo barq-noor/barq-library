@@ -1989,9 +1989,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/science-g8-s2.json",
    "count": 34,
-   "v": 11,
-   "bytes": 468180,
-   "sha256": "7db03f6429042c0304c919892a9706c43f027c728f640fcee2766e84268415e9",
+   "v": 12,
+   "bytes": 559999,
+   "sha256": "3c0785e27aa35bffdf9c103efbd7973405916c4473bd22df8f1d332df6154a99",
    "reviewed": true,
    "images": "separate"
   },
