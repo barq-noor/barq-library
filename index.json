@@ -1977,9 +1977,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/science-g8-s1.json",
    "count": 45,
-   "v": 12,
-   "bytes": 601208,
-   "sha256": "3a3dd1a891314334b2e76585caeb3ae0c38993898c24a653d99c7110d002ced4",
+   "v": 13,
+   "bytes": 641868,
+   "sha256": "63a39b884928fc5a44ec85f182e81fefa105564bd55d03e24a254955d375b456",
    "reviewed": true,
    "images": "separate"
   },
