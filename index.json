@@ -1677,9 +1677,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/math-g8-s2.json",
    "count": 32,
-   "v": 10,
-   "bytes": 279504,
-   "sha256": "71653ffc2db3eb365712f7395ab20d7bd966d9981be6349015b19aa72520719c",
+   "v": 11,
+   "bytes": 284333,
+   "sha256": "686a88c6e704f901c9e7ddbb4c446c5df9d840565ac27d035365dc1fc6f8676a",
    "reviewed": true,
    "images": "separate"
   },
