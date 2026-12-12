@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T16:43:04Z",
+ "updatedAt": "2026-12-12T16:45:19Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -2286,7 +2286,8 @@
    "bytes": 127846,
    "sha256": "44ff6f04ebbf51bcc0b31bab785a74c9b10cd90ee3076d9ae19446af1c305147",
    "reviewed": true,
-   "images": "separate"
+   "images": "separate",
+   "title": "الدراسات الاجتماعية (هذا وطني) - الصف الثاني عشر - الفصل الدراسي الأول"
   },
   {
    "subject": "الدراسات الاجتماعية (هذا وطني)",
@@ -2298,7 +2299,8 @@
    "bytes": 117185,
    "sha256": "39f15c55d4f3f16c177c573c55f33efb50374ed7033b4712b1e6911054380ad6",
    "reviewed": true,
-   "images": "separate"
+   "images": "separate",
+   "title": "الدراسات الاجتماعية (هذا وطني) - الصف الثاني عشر - الفصل الدراسي الثاني"
   }
  ]
 }
