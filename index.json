@@ -1473,9 +1473,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g10-s1.json",
    "count": 50,
-   "v": 23,
-   "bytes": 518010,
-   "sha256": "b666936a8bab2f3371c1319c98d370b48cde75f93b4111d46a7294a86f0dff5b",
+   "v": 24,
+   "bytes": 523038,
+   "sha256": "351ce5894ddf441f284290010d9484c45546ce51906e5e38b4e6a8b9a35122ce",
    "reviewed": true,
    "images": "separate"
   },
