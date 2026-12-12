@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T03:16:14Z",
+ "updatedAt": "2026-12-12T03:16:51Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -861,9 +861,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/envsci-g11-s1.json",
    "count": 10,
-   "v": 19,
-   "bytes": 569656,
-   "sha256": "3ac1688fcfa17f68301dd155d1e43389c5d22a94c729a8eb20222afdaa863fdf",
+   "v": 21,
+   "bytes": 260295,
+   "sha256": "9dfc5a717c52a23b3f953a23223206f85ed38b03e84e9ce6f78e6a07af9c4529",
    "reviewed": true,
    "images": "none"
   },
@@ -1761,9 +1761,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/music-g12-s1.json",
    "count": 12,
-   "v": 9,
-   "bytes": 133020,
-   "sha256": "43355a69d693df17ee9f7104a232c410e4e66a7a67d0fb25746744142f2a02e1",
+   "v": 11,
+   "bytes": 135101,
+   "sha256": "4d9e52639d1b27f9b69355662235971bfd38f3466cee52b0f6811d49ff23bf93",
    "reviewed": true,
    "images": "none"
   },
@@ -2001,9 +2001,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/social-g10-s1.json",
    "count": 10,
-   "v": 9,
-   "bytes": 240844,
-   "sha256": "c810558cf8820f8db4ecbbd84257fd31ea42aa643e69229d250fccf7507c3c2a",
+   "v": 11,
+   "bytes": 242380,
+   "sha256": "607c4c350cc8f2efb9777d6dcb4be70e85c6b248d2a1fa12237bfde112e6367b",
    "reviewed": true,
    "images": "separate"
   },
