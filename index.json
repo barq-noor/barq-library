@@ -9,11 +9,11 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/alaalm-g12-s1.json",
    "count": 9,
-   "v": 7,
-   "bytes": 221014,
-   "sha256": "3ddbbc1fe5f4c05d9a423fe130aefdd83c5929f411acdc7f83383c69a3bbc5d8",
+   "v": 9,
+   "bytes": 232306,
+   "sha256": "b40526296f52ab61eec375206171bd6acea41a6464f69a09ba16651eb5bf8126",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الدراسات الاجتماعية",
@@ -309,11 +309,11 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/art-g10-s1.json",
    "count": 5,
-   "v": 5,
-   "bytes": 56141,
-   "sha256": "36891927756689a5d8c521ae5a901186bb6c32ba5c6ad2c17198209b1df0cacf",
+   "v": 6,
+   "bytes": 69082,
+   "sha256": "79cb31110087072510f4220a04489fee3600ef13ebcc3796ce2f158d477c9651",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الفنون التشكيلية",
@@ -321,11 +321,11 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/art-g10-s2.json",
    "count": 6,
-   "v": 6,
-   "bytes": 65727,
-   "sha256": "fd265ae9321296616eb7a7650d8ad0e3930dfbcdad4be16f8f5fe2cf7479c60e",
+   "v": 7,
+   "bytes": 80992,
+   "sha256": "df38f5da54b0d4059b2c000fa97a4dd30b54d11bf263b8d3318c53ea3313bcf3",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الفنون التشكيلية",
@@ -333,11 +333,11 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/art-g11-s1.json",
    "count": 10,
-   "v": 6,
-   "bytes": 117299,
-   "sha256": "f08d9025f2ef5ff375da4794acb34ac926b77089e3b64206319e42a3d45eaa2a",
+   "v": 7,
+   "bytes": 141280,
+   "sha256": "0e13f31a58a0d40d38d34837c4ddc7af246b6babe002c57fa0eceeee6438b504",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الفنون التشكيلية",
@@ -345,11 +345,11 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/art-g11-s2.json",
    "count": 8,
-   "v": 7,
-   "bytes": 95842,
-   "sha256": "121f3c81c953361612444e661714ee13f5cdf17d2d0f25b01c3ab674b7745292",
+   "v": 8,
+   "bytes": 114901,
+   "sha256": "544af868a7e10378baa33c6230ab6f54b1ca3c3b005b0e35c775c735870c7a94",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الفنون التشكيلية",
@@ -357,11 +357,11 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/art-g12-s1.json",
    "count": 15,
-   "v": 10,
-   "bytes": 158019,
-   "sha256": "d802cb5093e20889fd52646cf0ff1aa10f86d80b3a88d12422c1bbe447ca79e3",
+   "v": 11,
+   "bytes": 191410,
+   "sha256": "14956a3882c924bbff3f0f6b6ea6e6de5bf7ba820be2cccd2933eabe56f4db5c",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الفنون التشكيلية",
@@ -369,11 +369,11 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/art-g12-s2.json",
    "count": 14,
-   "v": 10,
-   "bytes": 142432,
-   "sha256": "e5967638366437d084e7e486d5d0a4c1babc03c9e0243c92616d38883c080d29",
+   "v": 11,
+   "bytes": 169843,
+   "sha256": "1093f3619aaaa9b991d448765e5d61a87d535d8dd1ebdae4d3defbd86fef876f",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الأحياء",
@@ -909,11 +909,11 @@
    "semester": "العام الدراسي (كتاب واحد)",
    "file": "packs/geo-econ-g11-year.json",
    "count": 15,
-   "v": 10,
-   "bytes": 360476,
-   "sha256": "1da6f4b47027371549720c3e0697b214ddec3da9670fd1477da5c1040ce50dd8",
+   "v": 11,
+   "bytes": 365092,
+   "sha256": "d2d5ee401c5bccafc195fd3a9e629fc23fc488847cb214d7e684bd518c1233f8",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الجغرافيا والتقنيات الحديثة",
@@ -921,11 +921,11 @@
    "semester": "العام الدراسي (كتاب واحد)",
    "file": "packs/geotech-g12-year.json",
    "count": 17,
-   "v": 10,
-   "bytes": 368224,
-   "sha256": "089e240e6649f82d1960f020441bb21b7a2a31439b731b6794fba86697ea313d",
+   "v": 11,
+   "bytes": 411366,
+   "sha256": "34a2ed130139c346a2f01713ee61a5aa2f64905b386ea9fe2de0841d8c651281",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الحضارة الإسلامية",
@@ -2241,11 +2241,11 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/watani-g11-s1.json",
    "count": 7,
-   "v": 10,
-   "bytes": 159876,
-   "sha256": "2a7888c5d2cb564573394484548e9be37f839590268734587c5670fd4f38762f",
+   "v": 11,
+   "bytes": 160459,
+   "sha256": "92051f99acc4f87353540a3406db681bf093836a1a91d7e210e440664e5e8d04",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الدراسات الاجتماعية (هذا وطني)",
@@ -2253,11 +2253,11 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/watani-g11-s2.json",
    "count": 6,
-   "v": 12,
-   "bytes": 127705,
-   "sha256": "e856838a361e6afa72bc478de9992553c7e3f77d4dbe6db78727f7bdce175f84",
+   "v": 13,
+   "bytes": 128116,
+   "sha256": "bbd0a85be75b48859ac22d63fb5f79790fa5b4ac3f35478ea990e9ee138b4f4f",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الدراسات الاجتماعية",
@@ -2265,11 +2265,11 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/watani-g12-s1.json",
    "count": 6,
-   "v": 8,
-   "bytes": 113215,
-   "sha256": "d2b126313970d7191fa28fc226819f03f170ec390d0b0e57e7508e06db42154e",
+   "v": 9,
+   "bytes": 126534,
+   "sha256": "0c583cd3f5900d636562c6472c649085f671049b483693fbef306ad2e6e1e5c0",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   },
   {
    "subject": "الدراسات الاجتماعية",
@@ -2277,11 +2277,11 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/watani-g12-s2.json",
    "count": 6,
-   "v": 9,
-   "bytes": 97104,
-   "sha256": "5ce5e7540db6192d0e52e6fe49e5f0ad6b9ce60926136293447f64c32129fdcb",
+   "v": 10,
+   "bytes": 114019,
+   "sha256": "99abc49b6f9f48b7fd1bfa7707fefa8538e09a8b1899c2b9b70e67226f0c18c5",
    "reviewed": true,
-   "images": "separate"
+   "images": "none"
   }
  ]
 }
