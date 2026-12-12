@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T10:02:48Z",
+ "updatedAt": "2026-12-12T10:22:49Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -499,8 +499,8 @@
    "file": "packs/career-g11.json",
    "count": 10,
    "v": 10,
-   "bytes": 130129,
-   "sha256": "e14131fce6f46527682197cabc04337599d5efaab661be1adb3b827018e44195",
+   "bytes": 130157,
+   "sha256": "6224094104ac84ce65927546c8a6d9243c20924f915b3e069b9483e2d9c33c1a",
    "reviewed": true,
    "images": "none"
   },
@@ -511,8 +511,8 @@
    "file": "packs/career-g12.json",
    "count": 10,
    "v": 9,
-   "bytes": 122469,
-   "sha256": "0de5335e157ae4e129a95c34ba2d4f61bc7343d78f17fc56025ec3115b59c022",
+   "bytes": 122592,
+   "sha256": "f68070e327e2cc7791c70711b6e36702e9c67ba21d8ea56a328d4dea21fbd15c",
    "reviewed": true,
    "images": "none"
   },
