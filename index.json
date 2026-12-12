@@ -1941,9 +1941,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/science-g6-s2.json",
    "count": 17,
-   "v": 13,
-   "bytes": 248596,
-   "sha256": "a5c6d974bd3513966396c48ca997e6fcb1203675b941b0b9a2551e679d853dcc",
+   "v": 14,
+   "bytes": 248786,
+   "sha256": "1d585c5fe0d782664052d1deef7f7219aea817721c04c0eb41d6369945028dc7",
    "reviewed": true,
    "images": "separate"
   },
