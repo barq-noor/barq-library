@@ -1629,9 +1629,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/math-g6-s2.json",
    "count": 33,
-   "v": 24,
-   "bytes": 347705,
-   "sha256": "4f6049b8b7604a683e6678d7c5cc7a01ac04c96218947f5e6c326def57982141",
+   "v": 25,
+   "bytes": 355817,
+   "sha256": "ec9195d0c123763c6bf492aa7d981c024aecd0cd7daa4269c70f0cdc326b07b0",
    "reviewed": true,
    "images": "separate"
   },
