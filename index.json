@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T03:08:48Z",
+ "updatedAt": "2026-12-12T03:10:00Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1773,9 +1773,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/music-g12-s2.json",
    "count": 12,
-   "v": 12,
-   "bytes": 131137,
-   "sha256": "dd0aef2dcc208a1160b6cae15ee9b60008208f0da2b71c684d6a03f20cb04db9",
+   "v": 13,
+   "bytes": 131183,
+   "sha256": "6e8606a5a5dd66d054d2f8f33aa4cebaa44a5875034a0484b880c6f0c5de440c",
    "reviewed": true,
    "images": "none"
   },
@@ -1821,9 +1821,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/physics-g10-s2.json",
    "count": 17,
-   "v": 19,
-   "bytes": 309635,
-   "sha256": "58576a3c8141e6073e5583bbf0d06a323be609cccfede22776f232e5113bc639",
+   "v": 20,
+   "bytes": 309715,
+   "sha256": "3af6bde7f8c82706adc9762a59e11c33470af8a6c1e6b99aa4c2885dcd6d21a2",
    "reviewed": true,
    "images": "separate"
   },
@@ -1857,9 +1857,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/physics-g12-s1.json",
    "count": 28,
-   "v": 16,
-   "bytes": 398241,
-   "sha256": "992accf38827db07b0905bdd61f9e8517bc91d2226642b635a0798dc67ce0885",
+   "v": 17,
+   "bytes": 354502,
+   "sha256": "d0b1da821812f6b1f5697e70d358d6f0f59011ca65fbf500cd3c33a1dfad691a",
    "reviewed": true,
    "images": "separate"
   },
