@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T02:29:55Z",
+ "updatedAt": "2026-12-12T02:30:00Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1533,9 +1533,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/math-g11-s2-basic.json",
    "count": 19,
-   "v": 15,
-   "bytes": 174378,
-   "sha256": "843c8a076a5ff76151e1cff65f32b3c9c228e0bd9f33bc4ca8ba561d6062da1c",
+   "v": 16,
+   "bytes": 174392,
+   "sha256": "e560a98ecfbd7b82b2bd6a2c93ce00906396d1b7596b39389c4735b466a97fa3",
    "reviewed": true,
    "images": "none"
   },
