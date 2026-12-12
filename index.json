@@ -801,9 +801,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/english-g7-s2.json",
    "count": 45,
-   "v": 9,
-   "bytes": 294623,
-   "sha256": "c15056acbf118ade7f9d56745103a0133f891572f350bbce73782e91b8b96bfb",
+   "v": 10,
+   "bytes": 351344,
+   "sha256": "dae3795ccf89ac5a5f4d85abcc9cb6573d935d417a089aac5315b4d1b068310f",
    "reviewed": true,
    "images": "none"
   },
