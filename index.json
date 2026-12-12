@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T03:13:46Z",
+ "updatedAt": "2026-12-12T03:14:00Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -873,9 +873,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/envsci-g11-s2.json",
    "count": 9,
-   "v": 18,
-   "bytes": 2343338,
-   "sha256": "9d5b1ef6a08983d595dbefa792d8cfe15b2d0089344ba639eca5b7e67bd9b891",
+   "v": 20,
+   "bytes": 289580,
+   "sha256": "89440c11caff3412ba383366f8ff0a60c164919923dc839908fa5b2569f2fb54",
    "reviewed": true,
    "images": "none"
   },
