@@ -1605,9 +1605,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/math-g5-s2.json",
    "count": 28,
-   "v": 13,
-   "bytes": 333995,
-   "sha256": "a6a95717521c169ba6898f77c70a6f462e6b37cc35a4d7db460b9fc242a67873",
+   "v": 14,
+   "bytes": 339952,
+   "sha256": "0861e66bbf4982fed3becf8122a31f6f3dbe6732e5885a4173047916b9b90fdf",
    "reviewed": true,
    "images": "separate"
   },
