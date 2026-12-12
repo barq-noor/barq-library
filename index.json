@@ -813,9 +813,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/english-g8-s1.json",
    "count": 44,
-   "v": 17,
-   "bytes": 325270,
-   "sha256": "cb10bd80a8c04fbf568e10fd698d34a5956be380b2323f1e463d354754743ddf",
+   "v": 18,
+   "bytes": 348400,
+   "sha256": "d63e697726d1ef3f497a7c356cd186eb2d258185fffad6c97c11cc885bb70c50",
    "reviewed": true,
    "images": "separate"
   },
