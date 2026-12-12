@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T02:59:00Z",
+ "updatedAt": "2026-12-12T03:00:19Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -453,9 +453,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/biology-g9-s1.json",
    "count": 19,
-   "v": 18,
-   "bytes": 289836,
-   "sha256": "5702f598b46ee20fb38a75e1f1fc71585058eac68480fa26bde5e7f50e9d1981",
+   "v": 27,
+   "bytes": 292410,
+   "sha256": "178d0010393da1710e242e0650a13158cb96baba88edf059c48a958f3d075770",
    "reviewed": true,
    "images": "separate"
   },
@@ -1869,9 +1869,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/physics-g12-s2.json",
    "count": 24,
-   "v": 16,
-   "bytes": 300983,
-   "sha256": "a24ad5e032c5e6f8af6878b0da82d11632f1bf40e3758222393c459cbc4d5960",
+   "v": 17,
+   "bytes": 303371,
+   "sha256": "6f4a7b15832ce8362f042293b208ba04048878e5d468960e58a4b01116a7ba6c",
    "reviewed": true,
    "images": "separate"
   },
