@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T02:11:50Z",
+ "updatedAt": "2026-12-12T02:12:17Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -129,9 +129,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g12-s1-mufeed.json",
    "count": 16,
-   "v": 16,
-   "bytes": 254341,
-   "sha256": "bdcc5e5c8789aee8c5c28fb8517218153c371259948356d0c12ea4d998343af3",
+   "v": 17,
+   "bytes": 258049,
+   "sha256": "bdc6eb0d16fdf8438a5cfcb8b4a6d95658a0abb83cb9a1dd590b9b6145caf101",
    "reviewed": true,
    "images": "none"
   },
