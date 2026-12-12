@@ -1965,9 +1965,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/science-g7-s2.json",
    "count": 34,
-   "v": 20,
-   "bytes": 500735,
-   "sha256": "78d21d4a229dd2997ad0ff75c72eab5018cc510ec320518ccc1ff168f5adfec8",
+   "v": 21,
+   "bytes": 509202,
+   "sha256": "b58d7e3f32af23716b941d24d412e00144befab0f67cf7997511ea4009eac163",
    "reviewed": true,
    "images": "separate"
   },
