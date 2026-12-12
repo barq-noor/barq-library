@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T03:06:52Z",
+ "updatedAt": "2026-12-12T03:07:33Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1701,9 +1701,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/math-g9-s2.json",
    "count": 29,
-   "v": 12,
-   "bytes": 349746,
-   "sha256": "2e02ec3ddba49a394254c3c38c09da005666e3f276228af3abb97cf47e99824e",
+   "v": 13,
+   "bytes": 393593,
+   "sha256": "c9b532f6c8be8033ce1e35c236e561aba2a10d12277008db7ccc61bfecad4e9c",
    "reviewed": true,
    "images": "separate"
   },
