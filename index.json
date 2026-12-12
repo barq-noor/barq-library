@@ -1617,9 +1617,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g6-s1.json",
    "count": 35,
-   "v": 21,
-   "bytes": 390658,
-   "sha256": "fb03c786e7dc86ab6477c03693bffb42ed0ec77120220541a7303323cfc373a5",
+   "v": 22,
+   "bytes": 450312,
+   "sha256": "3524a02ec2d22ac44f2ecc1885054b7d08fb5140220bbd3a8b0f9eb7746b03b3",
    "reviewed": true,
    "images": "separate"
   },
