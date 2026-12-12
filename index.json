@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T03:14:43Z",
+ "updatedAt": "2026-12-12T03:15:33Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -489,9 +489,9 @@
    "semester": "العام الدراسي (كتاب واحد)",
    "file": "packs/career-g11.json",
    "count": 10,
-   "v": 7,
-   "bytes": 124705,
-   "sha256": "c5bb4bc9bc8a032c706c31425a3d1a09a728ef1c9958b3e65cb660df48a42389",
+   "v": 10,
+   "bytes": 127765,
+   "sha256": "56c26276c7d1bf6422ec5f79c2b1341ccaa72d6bfb924a11fbf133dae815efcb",
    "reviewed": true,
    "images": "none"
   },
@@ -1845,9 +1845,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/physics-g11-s2.json",
    "count": 34,
-   "v": 19,
-   "bytes": 514266,
-   "sha256": "2cb726685311147a3243659c507d6dc43a5ddfe53f38320a90ddfc24a0b2bd83",
+   "v": 20,
+   "bytes": 458465,
+   "sha256": "78d6d9d4e69e3e3b4e89218e9c837733dbba885da27fce1e16eb1291517e5824",
    "reviewed": true,
    "images": "separate"
   },
@@ -2109,9 +2109,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/social-g8-s2.json",
    "count": 12,
-   "v": 12,
-   "bytes": 228300,
-   "sha256": "bf3decd873919d3b9af80925bb2972798f9db5427c60ca901bafc73e795e5506",
+   "v": 13,
+   "bytes": 232386,
+   "sha256": "f8f5c7d6afef0c05f48f2a97afa80edec7a68664aec456d27e89c3ea0086ea22",
    "reviewed": true,
    "images": "separate"
   },
