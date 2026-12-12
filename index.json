@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T00:27:57Z",
+ "updatedAt": "2026-12-12T00:36:57Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1557,9 +1557,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g12-s1-pure.json",
    "count": 28,
-   "v": 16,
-   "bytes": 282538,
-   "sha256": "ed993edfa43f5bb479f1e0593a8d7b2e42b2f759bef26d9c5a4d5bb84f042808",
+   "v": 17,
+   "bytes": 312042,
+   "sha256": "5411591c70b55520d0420d824a7ff23993f23552b08fc008ec28fc725cfda82e",
    "reviewed": true,
    "images": "separate"
   },
