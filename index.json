@@ -1665,9 +1665,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g8-s1.json",
    "count": 35,
-   "v": 10,
-   "bytes": 296220,
-   "sha256": "5b4fb1c6971ee0d5acb7455eddcc5d6b3751a75cc7b281918913e8c3cd64b06a",
+   "v": 11,
+   "bytes": 299969,
+   "sha256": "be37c2ba1a33d1226a359a6ebe5ce6a1a0a476abe4c0c2a8bccf399ca2cef292",
    "reviewed": true,
    "images": "separate"
   },
