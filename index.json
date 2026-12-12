@@ -225,9 +225,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g7-s1.json",
    "count": 38,
-   "v": 14,
-   "bytes": 578035,
-   "sha256": "b62ffbc8f4e48de61db9998ae071f85c8cd6d7da5b33c75b06c7303682915d37",
+   "v": 15,
+   "bytes": 583865,
+   "sha256": "cff2cf88ec213fc6b3ff9408157de7ec491ee27f85acd2aaa7327fe93b9a5ec0",
    "reviewed": true,
    "images": "none"
   },
