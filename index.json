@@ -1245,9 +1245,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/islamic-g6-s2.json",
    "count": 27,
-   "v": 19,
-   "bytes": 399581,
-   "sha256": "371dd0debc2daf25ec01d2c0bebbcadb7954b690e6c836e143f7c6ccc78368d8",
+   "v": 20,
+   "bytes": 399556,
+   "sha256": "5ab1535d3fa5792f4fa8ef1c2dead88d9debb0c1853ab747bdc5b52baef1e14d",
    "reviewed": true,
    "images": "separate"
   },
