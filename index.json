@@ -2157,9 +2157,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/sports-g10-s2.json",
    "count": 7,
-   "v": 6,
-   "bytes": 81461,
-   "sha256": "34add503af2b661e83559f02bfad979bfc6cc9afe56db50b3ffba30152094855",
+   "v": 7,
+   "bytes": 97616,
+   "sha256": "5f4e3a4913e77f19e2dcf9abb669db5a29f14e5e033a219d6ad3e189fbcdbe73",
    "reviewed": true,
    "images": "separate"
   },
