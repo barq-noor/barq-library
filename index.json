@@ -1653,9 +1653,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/math-g7-s2.json",
    "count": 38,
-   "v": 24,
-   "bytes": 387072,
-   "sha256": "fdcaaef043620a3aaca8d0e4355ba0add1e334982f1064ff7f845343d3bf71c2",
+   "v": 25,
+   "bytes": 391526,
+   "sha256": "665919bdb456a2e1116467f30cac8b39a872d267e8f5900441984d928eb1941c",
    "reviewed": true,
    "images": "separate"
   },
