@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T03:17:24Z",
+ "updatedAt": "2026-12-12T03:20:45Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -549,9 +549,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/chemistry-g11-s2.json",
    "count": 18,
-   "v": 18,
+   "v": 19,
    "bytes": 258808,
-   "sha256": "4dabf985c3000aa4fe6f7beca671159b36065b0aef15113f52be3833c4a8254b",
+   "sha256": "b9316f73cc1371045c34925f9cb167987a5a4794ec51de81cec574a6e49d35e8",
    "reviewed": true,
    "images": "separate"
   },
@@ -1089,9 +1089,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/ict-g8-s1.json",
    "count": 13,
-   "v": 16,
-   "bytes": 191390,
-   "sha256": "8047213280d3e9470d28b79867962288700f5b3fe1d4ca50253bd69399b3c29f",
+   "v": 17,
+   "bytes": 191325,
+   "sha256": "9f73cd345839087b76196bc746215f98dc73c5fb6d36b91251520c7277b41ce1",
    "reviewed": true,
    "images": "none"
   },
@@ -1137,9 +1137,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/islamic-g10-s1.json",
    "count": 23,
-   "v": 26,
-   "bytes": 460297,
-   "sha256": "cc40ff6400f87b5b5cc80767317b9639fc96c553777d7a02ae888349d3a18ef4",
+   "v": 27,
+   "bytes": 458465,
+   "sha256": "3570d964289839b52d08b0a42415d14146c35bebecf43c567105d8f2c3029d90",
    "reviewed": true,
    "images": "separate"
   },
@@ -1161,9 +1161,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/islamic-g11-s1.json",
    "count": 29,
-   "v": 25,
-   "bytes": 362873,
-   "sha256": "59f717e5eec73e83e5b826e5c12d06e87281c918cbccdc6f7e99eafa66612b20",
+   "v": 26,
+   "bytes": 361084,
+   "sha256": "eff4e71e36ba68b90dac9d9454b4835266aabf0e682f059d51fd639b2e100c69",
    "reviewed": true,
    "images": "none"
   },
