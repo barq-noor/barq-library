@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T02:13:23Z",
+ "updatedAt": "2026-12-12T02:13:48Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -129,9 +129,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g12-s1-mufeed.json",
    "count": 16,
-   "v": 17,
-   "bytes": 258049,
-   "sha256": "bdc6eb0d16fdf8438a5cfcb8b4a6d95658a0abb83cb9a1dd590b9b6145caf101",
+   "v": 18,
+   "bytes": 255094,
+   "sha256": "1e273aca0b06cec2a7d9a269e5a315f3b0c01763459388cb613c56875afc6da3",
    "reviewed": true,
    "images": "none"
   },
@@ -141,9 +141,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g12-s1.json",
    "count": 36,
-   "v": 23,
-   "bytes": 667356,
-   "sha256": "84399baa0aea6ddfe74238d7f8c59942fd2763cc91630b37cf0c5f3c54e81aae",
+   "v": 24,
+   "bytes": 619703,
+   "sha256": "c0e7dbae0fadb2ce2ef56e93ad7a410008cf09ba6b74540cca80202cf31e342b",
    "reviewed": true,
    "images": "none"
   },
@@ -153,9 +153,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/arabic-g12-s2-mufeed.json",
    "count": 17,
-   "v": 15,
-   "bytes": 324644,
-   "sha256": "c6ea1e06ae1ce087ff743c2c48b54ec538844f7dbb1ef3c71c9fd4b190a5bf69",
+   "v": 16,
+   "bytes": 314153,
+   "sha256": "bcdf1ec1f3e99999a23f0c185864ea82cb149e93a37278e05d859d1486435a1e",
    "reviewed": true,
    "images": "none"
   },
@@ -165,9 +165,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/arabic-g12-s2.json",
    "count": 33,
-   "v": 21,
-   "bytes": 527909,
-   "sha256": "6b59cbe8a0b3e437e335fbf8c5fd6db1ac4a1c5aebddce47fd80e2deadb4bb54",
+   "v": 22,
+   "bytes": 491176,
+   "sha256": "26aeefd7f1a593744d6adc9bf6c144a0b147614c4b2fc80f93f9fd9d071373d1",
    "reviewed": true,
    "images": "none"
   },
