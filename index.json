@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T09:25:24Z",
+ "updatedAt": "2026-12-12T10:02:48Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -487,8 +487,8 @@
    "file": "packs/career-g10.json",
    "count": 10,
    "v": 10,
-   "bytes": 114453,
-   "sha256": "a7e010b8db7295fc9addf3a520fae73baf556bd8c14ddbcfffd916d1adad7bc3",
+   "bytes": 114603,
+   "sha256": "06b7741ef66555b6e8eb3f54d8b0acae8ee6ce55f2c7914b7297822394d3bc0f",
    "reviewed": true,
    "images": "none"
   },
@@ -943,8 +943,8 @@
    "file": "packs/hadhara-g11-year.json",
    "count": 15,
    "v": 14,
-   "bytes": 303154,
-   "sha256": "bd10a6d31bebaf0fd519e1f38b0c4d3edfc12b9521c941610a5924f7fbafae91",
+   "bytes": 303209,
+   "sha256": "a0dc8a76e88c61e60ea2810024d7f04891d25392ce185c42f282c403ccfa17b9",
    "reviewed": true,
    "images": "separate"
   },
