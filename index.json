@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T03:10:56Z",
+ "updatedAt": "2026-12-12T03:11:09Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1965,9 +1965,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/science-g7-s2.json",
    "count": 34,
-   "v": 48,
-   "bytes": 521201,
-   "sha256": "eb1383ed0cea19e29dc8adaf99a5bb903eb26f7a6cb762d7245bd0ff772b32a0",
+   "v": 49,
+   "bytes": 521223,
+   "sha256": "a96e3ceff1f0b62f2463abcfd1889343242e21b21021a5ec94c2ae8a11147e46",
    "reviewed": true,
    "images": "separate"
   },
