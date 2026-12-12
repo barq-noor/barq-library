@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T02:57:15Z",
+ "updatedAt": "2026-12-12T02:59:00Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1377,9 +1377,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/lifeskills-g6-s1.json",
    "count": 6,
-   "v": 15,
-   "bytes": 134302,
-   "sha256": "cb2a6f902f6620dc1a9ed8435d36ee27b459e9cfe6fed633ab15e816097a1b37",
+   "v": 16,
+   "bytes": 134320,
+   "sha256": "e91ca1f46e24991de8fed56ca3be2c2c5271c984951a2fa17e4d20d6fbe98cf9",
    "reviewed": true,
    "images": "separate"
   },
@@ -1425,9 +1425,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/lifeskills-g8-s1.json",
    "count": 6,
-   "v": 11,
-   "bytes": 123538,
-   "sha256": "ec3404af0d6a3d37459ea39c71d35ac99952300fd71f351f60a3fa5657503468",
+   "v": 12,
+   "bytes": 126071,
+   "sha256": "33fca95e0c7c747d2c2476676b77f8f9f9f4e3c7c4d168ebc69c0f62c7936482",
    "reviewed": true,
    "images": "separate"
   },
@@ -1833,9 +1833,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/physics-g11-s1.json",
    "count": 37,
-   "v": 24,
-   "bytes": 506048,
-   "sha256": "a9faf80c9e10081e5aa0d6d871a4893bbbe3319d2da02a0448366e6a95751b88",
+   "v": 23,
+   "bytes": 445332,
+   "sha256": "1902edcae39988b5e36fa8e4f1c576e401d289e36d5fe6feaf66009e77faddab",
    "reviewed": true,
    "images": "separate"
   },
@@ -2133,9 +2133,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/social-g9-s2.json",
    "count": 11,
-   "v": 10,
-   "bytes": 198377,
-   "sha256": "0e5f27aeb073a82b2a9e87baf8af7f018fdaa3cdcc5c380ad697f49984649014",
+   "v": 12,
+   "bytes": 201974,
+   "sha256": "e8d33aedc8f03525eea23ebae67c13515445d10becced71de084eac9ed3468b2",
    "reviewed": true,
    "images": "none"
   },
