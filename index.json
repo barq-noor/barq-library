@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T02:36:58Z",
+ "updatedAt": "2026-12-12T02:37:20Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -81,9 +81,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/arabic-g11-s1-munes-book.json",
    "count": 32,
-   "v": 19,
-   "bytes": 369951,
-   "sha256": "cf55467f5e14044462e907639e364ad1264a8a66e6df2f2868e7cfcc8e6f7119",
+   "v": 20,
+   "bytes": 381297,
+   "sha256": "bf218131b551d03654d63c87d32b8543ea744c4eb404ffb7398306a920d56b5c",
    "reviewed": true,
    "images": "none"
   },
