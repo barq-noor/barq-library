@@ -753,9 +753,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/english-g5-s2.json",
    "count": 1100,
-   "v": 12,
-   "bytes": 388851,
-   "sha256": "0b333fa52139b3930eb5e11f75c131592c688e4b77f96695fab6d8a489554d10",
+   "v": 13,
+   "bytes": 389006,
+   "sha256": "95046bcf70cb8f5d7a6a68eb658d569e3cf3b797850ee9a4919ad80f86371f1c",
    "reviewed": true,
    "images": "separate"
   },
