@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T03:12:39Z",
+ "updatedAt": "2026-12-12T03:12:53Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -2193,9 +2193,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/sports-g12-s1.json",
    "count": 12,
-   "v": 12,
-   "bytes": 165866,
-   "sha256": "c8537220312ab9847f77664e080281e7bd66c23dfde9403886fd45e8216a4012",
+   "v": 13,
+   "bytes": 170243,
+   "sha256": "04edb3d97974e85a87b7c837d3bf10e441384d15f303b39950619aee25a27790",
    "reviewed": true,
    "images": "separate"
   },
