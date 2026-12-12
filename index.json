@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T02:55:06Z",
+ "updatedAt": "2026-12-12T02:57:15Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -405,9 +405,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/biology-g11-s1.json",
    "count": 25,
-   "v": 20,
-   "bytes": 665777,
-   "sha256": "a318b9f70af9f3d8775a4f297c5f200cb3c4a1644643560f5d155974368c5a6e",
+   "v": 41,
+   "bytes": 369018,
+   "sha256": "5dc7f03b754959e5082d515e5ccc46ec241b254430ebcfddf846e53d4f2fa6ae",
    "reviewed": true,
    "images": "none"
   },
@@ -1377,9 +1377,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/lifeskills-g6-s1.json",
    "count": 6,
-   "v": 11,
-   "bytes": 131366,
-   "sha256": "57f1e4bfde48189e94e35a281bc103b306293e8ba486eb0df8ef69554c5dd5ff",
+   "v": 15,
+   "bytes": 134302,
+   "sha256": "cb2a6f902f6620dc1a9ed8435d36ee27b459e9cfe6fed633ab15e816097a1b37",
    "reviewed": true,
    "images": "separate"
   },
@@ -1437,9 +1437,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/lifeskills-g8-s2.json",
    "count": 5,
-   "v": 9,
-   "bytes": 117224,
-   "sha256": "60a31ad921fee65f93c46630ce4b0be63d3c258a670a6e4ba5e4245f4686cd44",
+   "v": 10,
+   "bytes": 119743,
+   "sha256": "2ca4bd7a01059d55edd877ce7eab31feeb3ce62939cfaec8c7db6260ad3e92d2",
    "reviewed": true,
    "images": "separate"
   },
@@ -1713,9 +1713,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/music-g10-s1.json",
    "count": 9,
-   "v": 7,
-   "bytes": 101627,
-   "sha256": "3166d00657cda0e554612826f901747e2b6b4d4ced3dae867b622467435a7c5a",
+   "v": 8,
+   "bytes": 104183,
+   "sha256": "2b2344ab7ee1de2c6c3dc881842fcd58c4fcfafa198a94106fe7512b9170839f",
    "reviewed": true,
    "images": "separate"
   },
@@ -1725,9 +1725,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/music-g10-s2.json",
    "count": 9,
-   "v": 7,
-   "bytes": 106434,
-   "sha256": "c504eda7f33f78dfbb677a4e4546ae55302bebb3540c52f85329a54da5954a88",
+   "v": 8,
+   "bytes": 108916,
+   "sha256": "95090f95a762dac504b261d6f29c8b6e9bd758e7606bb77235dac0795e9d65bc",
    "reviewed": true,
    "images": "separate"
   },
