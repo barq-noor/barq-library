@@ -1641,9 +1641,9 @@
    "semester": "الفصل الدراسي الأول",
    "file": "packs/math-g7-s1.json",
    "count": 45,
-   "v": 18,
-   "bytes": 394522,
-   "sha256": "d52ee9df0534b35f84e46522d50ea721b50b708e4e1356ad8baa72b1edd6ff1d",
+   "v": 19,
+   "bytes": 400003,
+   "sha256": "04ed10c2ad9470e158efdf7aa3828b02aa85452d350d6ab948a32bfbcf0ce691",
    "reviewed": true,
    "images": "separate"
   },
