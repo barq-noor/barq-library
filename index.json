@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T00:20:08Z",
+ "updatedAt": "2026-12-12T00:27:57Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -1269,9 +1269,9 @@
    "semester": "الفصل الدراسي الثاني",
    "file": "packs/islamic-g7-s2.json",
    "count": 26,
-   "v": 14,
-   "bytes": 468735,
-   "sha256": "abfd9cb19c2438e3a465f7af0d24efc1fb5c180dc3304d0ad27d7305d84a2286",
+   "v": 15,
+   "bytes": 523234,
+   "sha256": "b15a0b4f6e5e42a6b592c8def62839d482c479925c8e0375c1b01ac733f4f392",
    "reviewed": true,
    "images": "separate"
   },
