@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "edition": "clean",
- "updatedAt": "2026-12-12T17:59:51Z",
+ "updatedAt": "2026-12-13T10:21:11Z",
  "packs": [
   {
    "subject": "الدراسات الاجتماعية",
@@ -187,8 +187,8 @@
    "file": "packs/arabic-g5-s1.json",
    "count": 54,
    "v": 39,
-   "bytes": 679595,
-   "sha256": "3b8d129eee6571126db017afc03754ee4927c0449724b193cdf48e14b925d563",
+   "bytes": 679573,
+   "sha256": "d8918dec709a2e50456461d3f2035af9e3a16349339b9c7135d0e18003259559",
    "reviewed": true,
    "images": "separate"
   },
@@ -235,8 +235,8 @@
    "file": "packs/arabic-g7-s1.json",
    "count": 38,
    "v": 17,
-   "bytes": 587157,
-   "sha256": "5e8c730e247d0fab07840d8c0fa8fcf9e206bc44e2f7f9ca29f2b0be76bc7e40",
+   "bytes": 587128,
+   "sha256": "ef37cbcfa2adab0c3390dfef9c31c724950a28e15f96d8d27512dd00940e05a9",
    "reviewed": true,
    "images": "none"
   },
@@ -451,8 +451,8 @@
    "file": "packs/biology-g12-s2.json",
    "count": 18,
    "v": 16,
-   "bytes": 445130,
-   "sha256": "fcb123160bc5b4376f04b07953d9fdc6128bd60a57b0ce1d83f885856e4ea461",
+   "bytes": 445162,
+   "sha256": "b26920b72103dbb03c76243429a89d9087dd7bf6c39bda3629dfc04274df1d3f",
    "reviewed": true,
    "images": "separate"
   },
