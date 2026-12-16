@@ -1,0 +1,62 @@
+[
+  {
+    "id": "esports-arena",
+    "title": "ساحة الرياضات الإلكترونية",
+    "file": "games/esports-arena.html"
+  },
+  {
+    "id": "parkour-city",
+    "title": "باركور المدينة",
+    "file": "games/parkour-city.html"
+  },
+  {
+    "id": "drift-night",
+    "title": "سباق انجراف ليلي",
+    "file": "games/drift-night.html"
+  },
+  {
+    "id": "escape-room",
+    "title": "غرفة الهروب والألغاز",
+    "file": "games/escape-room.html"
+  },
+  {
+    "id": "detective-city",
+    "title": "المحقق والمدينة",
+    "file": "games/detective-city.html"
+  },
+  {
+    "id": "rhythm-beat",
+    "title": "إيقاع الموسيقى",
+    "file": "games/rhythm-beat.html"
+  },
+  {
+    "id": "skate-street",
+    "title": "لوح تزلج الشوارع",
+    "file": "games/skate-street.html"
+  },
+  {
+    "id": "street-hoops",
+    "title": "كرة سلة الشوارع",
+    "file": "games/street-hoops.html"
+  },
+  {
+    "id": "space-colony",
+    "title": "مستعمرة الفضاء",
+    "file": "games/space-colony.html"
+  },
+  {
+    "id": "cipher-lab",
+    "title": "مخترق الألغاز الرقمية",
+    "file": "games/cipher-lab.html"
+  },
+  {
+    "id": "island-survival",
+    "title": "نجاة الجزيرة",
+    "file": "games/island-survival.html"
+  },
+  {
+    "id": "freestyle-football",
+    "title": "بطولة كرة القدم الحرة",
+    "file": "games/freestyle-football.html"
+  }
+]

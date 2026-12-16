@@ -1,0 +1,92 @@
+[
+  {
+    "id": "aflaj-oman",
+    "title": "أفلاج عُمان",
+    "file": "games/aflaj-oman.html"
+  },
+  {
+    "id": "forts-oman",
+    "title": "حصون وقلاع",
+    "file": "games/forts-oman.html"
+  },
+  {
+    "id": "ghanjah-oman",
+    "title": "سفينة الغنجة",
+    "file": "games/ghanjah-oman.html"
+  },
+  {
+    "id": "turtles-ras-al-jinz",
+    "title": "سلاحف رأس الجنز",
+    "file": "games/turtles-ras-al-jinz.html"
+  },
+  {
+    "id": "salalah-khareef",
+    "title": "خريف صلالة",
+    "file": "games/salalah-khareef.html"
+  },
+  {
+    "id": "jabal-akhdar",
+    "title": "الجبل الأخضر",
+    "file": "games/jabal-akhdar.html"
+  },
+  {
+    "id": "wahiba-sands",
+    "title": "رمال وهيبة",
+    "file": "games/wahiba-sands.html"
+  },
+  {
+    "id": "mutrah-souq",
+    "title": "سوق مطرح",
+    "file": "games/mutrah-souq.html"
+  },
+  {
+    "id": "dates-oman",
+    "title": "نخيل وتمور",
+    "file": "games/dates-oman.html"
+  },
+  {
+    "id": "wadi-shab",
+    "title": "وادي شاب",
+    "file": "games/wadi-shab.html"
+  },
+  {
+    "id": "frankincense-trail",
+    "title": "اللبان والحوجري",
+    "file": "games/frankincense-trail.html"
+  },
+  {
+    "id": "old-muscat",
+    "title": "مسقط القديمة",
+    "file": "games/old-muscat.html"
+  },
+  {
+    "id": "aqsa-ch1",
+    "title": "رحلة الأقصى: الطريق إلى القدس",
+    "file": "games/aqsa-ch1.html"
+  },
+  {
+    "id": "aqsa-ch2",
+    "title": "رحلة الأقصى: أبواب القدس",
+    "file": "games/aqsa-ch2.html"
+  },
+  {
+    "id": "aqsa-ch3",
+    "title": "رحلة الأقصى: ساحات الأقصى",
+    "file": "games/aqsa-ch3.html"
+  },
+  {
+    "id": "aqsa-ch4",
+    "title": "رحلة الأقصى: قبة الصخرة",
+    "file": "games/aqsa-ch4.html"
+  },
+  {
+    "id": "aqsa-ch5",
+    "title": "رحلة الأقصى: المكتبة والمخطوطات",
+    "file": "games/aqsa-ch5.html"
+  },
+  {
+    "id": "aqsa-ch6",
+    "title": "رحلة الأقصى: العودة بالمعلومات",
+    "file": "games/aqsa-ch6.html"
+  }
+]

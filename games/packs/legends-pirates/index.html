@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ألعاب الأساطير والقراصنة والكنز — ألعاب برق</title>
+<style>
+:root{
+  --bg:#0a0f24; --bg2:#111a3d; --card:#16204a; --card2:#1c2a5e;
+  --ink:#f5ecd7; --muted:#b9c0dd; --gold:#e3b94e; --gold2:#f6d67c;
+  --teal:#2dd4bf; --rose:#fb7185; --green:#4ade80; --line:#2c3a75;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f3ead2; --bg2:#eadfc0; --card:#fffaf0; --card2:#fdf3da;
+    --ink:#2a2110; --muted:#6b5d3f; --gold:#a87b12; --gold2:#c99a1e;
+    --line:#ddcda1; --shadow:0 14px 30px rgba(120,90,20,.18); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Geeza Pro",system-ui,sans-serif;
+  background:radial-gradient(1100px 500px at 85% -10%,var(--bg2),transparent),var(--bg);
+  color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+/* hero */
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;
+  padding:34px 26px 26px;background:linear-gradient(135deg,#0d1b4c,#123a6b 55%,#0b5e63);color:#f7eed2;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(3px 3px at 12% 30%,#ffe9a8 50%,transparent 51%),
+  radial-gradient(2px 2px at 30% 70%,#ffe9a8 50%,transparent 51%),
+  radial-gradient(2.5px 2.5px at 55% 20%,#fff3c4 50%,transparent 51%),
+  radial-gradient(2px 2px at 72% 55%,#ffe9a8 50%,transparent 51%),
+  radial-gradient(3px 3px at 88% 25%,#fff3c4 50%,transparent 51%),
+  radial-gradient(2px 2px at 45% 85%,#ffe9a8 50%,transparent 51%);opacity:.85;pointer-events:none}
+.hero h1{margin:0 0 8px;font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.25}
+.hero h1 .g{color:var(--gold2)}
+.hero p{margin:0;max-width:680px;color:#dbe4ff;line-height:1.9;font-size:1.02rem}
+.hero .row{position:relative;z-index:1}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.badges span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  padding:6px 12px;border-radius:999px;font-size:.86rem}
+/* toolbar */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 6px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:10px;color:var(--muted);font-weight:700}
+.seg button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a02}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--muted);
+  padding:8px 16px;border-radius:999px;font-weight:700}
+.chips button.on{background:var(--teal);color:#04241f;border-color:transparent}
+.btn{border:0;border-radius:12px;padding:10px 20px;font-weight:800;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a02;box-shadow:0 6px 16px rgba(227,185,78,.35)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.teal{background:linear-gradient(135deg,#14b8a6,#2dd4bf);color:#04241f}
+.btn.rose{background:linear-gradient(135deg,#f43f5e,#fb7185);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.spacer{flex:1}
+.daily{margin:14px 0 4px;border:1px dashed var(--gold);border-radius:16px;padding:12px 16px;
+  background:color-mix(in srgb,var(--gold) 10%,transparent);line-height:1.8}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s}
+.card:hover{transform:translateY(-4px)}
+.art{height:138px;position:relative;display:grid;place-items:center;overflow:hidden}
+.art svg{width:84px;height:84px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));animation:float 3.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.art .tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(0,0,0,.45);color:#ffe9a8;
+  font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px}
+.art .lvl{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(0,0,0,.45);color:#fff;
+  font-size:.78rem;padding:4px 10px;border-radius:999px}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:1.18rem}
+.card p{margin:0;color:var(--muted);line-height:1.75;font-size:.93rem;flex:1}
+.card .acts{display:flex;gap:8px}
+.card .acts .btn{flex:1;padding:10px 8px}
+.card .acts .ghost{flex:0 0 auto}
+/* panels / modal */
+.overlay{position:fixed;inset:0;background:rgba(4,6,20,.72);backdrop-filter:blur(4px);
+  display:none;place-items:center;z-index:60;padding:14px;overflow:auto}
+.overlay.open{display:grid}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:22px;max-width:640px;width:100%;
+  padding:24px;box-shadow:var(--shadow);max-height:92vh;overflow:auto}
+.sheet.wide{max-width:860px}
+.sheet h2{margin:0 0 6px}
+.sheet .sub{color:var(--muted);line-height:1.8;margin:0 0 14px}
+label.f{display:block;margin:12px 0 6px;font-weight:800}
+input[type=text],select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);
+  border-radius:12px;padding:11px 14px;min-height:44px}
+textarea{min-height:110px;line-height:1.8;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.frow{grid-template-columns:1fr}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.acts .btn{flex:1}
+.note{background:color-mix(in srgb,var(--teal) 12%,transparent);border:1px solid var(--teal);
+  border-radius:12px;padding:10px 14px;line-height:1.8;font-size:.92rem}
+.err{background:color-mix(in srgb,var(--rose) 14%,transparent);border:1px solid var(--rose);
+  border-radius:12px;padding:10px 14px;line-height:1.8;font-size:.92rem;white-space:pre-wrap}
+/* story */
+.story-art{height:230px;border-radius:18px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:16px}
+.story-art svg{width:130px;height:130px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 12px 20px rgba(0,0,0,.45))}
+.story-art .wave{position:absolute;bottom:-30px;left:-10%;width:120%;height:70px;border-radius:50%;
+  background:rgba(255,255,255,.14);animation:wave 4s ease-in-out infinite}
+.story-art .wave.w2{bottom:-42px;animation-delay:-2s;background:rgba(255,255,255,.1)}
+@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
+#storyText{font-size:1.12rem;line-height:2;min-height:108px}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold)}
+/* game screen */
+#gameScreen{display:none}
+.hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:.92rem}
+.pill b{color:var(--gold)}
+.pill.turn{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--card))}
+.stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#0b1533}
+canvas#cv{display:block;width:100%;height:auto;touch-action:none}
+.progress{height:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+.controls{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
+.pad{display:flex;gap:8px}
+.pad button{width:58px;height:58px;border-radius:16px;border:1px solid var(--line);background:var(--card);
+  font-size:1.3rem;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button:active{background:var(--gold);color:#241a02}
+.hintline{text-align:center;color:var(--muted);margin-top:8px;line-height:1.8}
+.toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  left:50%;transform:translateX(-50%) translateY(20px);background:#1c2a5e;color:#ffe9a8;border:1px solid var(--gold);
+  padding:12px 22px;border-radius:14px;font-weight:800;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* question */
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#qText{font-size:1.3rem;line-height:1.9;font-weight:800;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;background:var(--bg2);border:2px solid var(--line);border-radius:14px;
+  padding:14px 16px;font-size:1.05rem;font-weight:700;line-height:1.7}
+.opt:hover{border-color:var(--gold)}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,var(--bg2))}
+.opt.wrong{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 16%,var(--bg2))}
+.opt:disabled{opacity:.85;cursor:default}
+.timerbar{height:9px;background:var(--bg2);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.timerbar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));width:100%}
+#qFeedback{margin-top:14px;line-height:1.9;display:none}
+#qFeedback .big{font-size:1.25rem;font-weight:900}
+/* teacher */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:8px 16px;font-weight:800;color:var(--muted)}
+.tabs button.on{background:var(--gold);color:#241a02;border-color:transparent}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:start;line-height:1.6;vertical-align:top}
+.qitem{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--bg2)}
+.qitem .acts{margin-top:8px}
+.qitem .acts .btn{flex:0 0 auto;padding:7px 14px;min-height:38px}
+pre.fmt{background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:12px;overflow:auto;
+  direction:ltr;text-align:left;font-size:.85rem;line-height:1.7}
+.stars{font-size:2.2rem;letter-spacing:6px;color:var(--gold);text-align:center}
+.result-num{font-size:2.6rem;font-weight:900;text-align:center;color:var(--gold)}
+footer{margin-top:34px;color:var(--muted);text-align:center;line-height:1.9;font-size:.9rem}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="homeScreen">
+  <header class="hero"><div class="row">
+    <h1>الأساطير والقراصنة <span class="g">والكنز</span></h1>
+    <p>اثنتا عشرة مغامرة أصلية: أبحر مع سندباد، احفر بحثًا عن الكنز، اهرب من فخاخ المقبرة، واجه وحش البحر، وحلّق مع العنقاء — وكل بوابة في الطريق سؤال يقوّي لغتك وتاريخك وجغرافيتك.</p>
+    <div class="badges"><span>12 لعبة بآليات مختلفة</span><span>6 بوابات أسئلة في الجولة</span><span>فردي وجماعي ولعب حر</span><span>وضع معلم كامل</span></div>
+  </div></header>
+
+  <div class="toolbar" role="group" aria-label="وضع اللعب">
+    <div class="seg" id="modeSeg">
+      <button data-mode="solo" class="on">فردي</button>
+      <button data-mode="team">جماعي — فريقان</button>
+      <button data-mode="free">لعب حر</button>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="soundBtn">الصوت: يعمل</button>
+    <button class="btn teal" id="teacherBtn">وضع المعلم</button>
+  </div>
+  <div class="daily" id="dailyBox"></div>
+  <div class="toolbar"><div class="chips" id="filterChips">
+    <button data-f="all" class="on">الكل</button>
+    <button data-f="sea">البحار والقراصنة</button>
+    <button data-f="treasure">الكنوز والمدن المفقودة</button>
+    <button data-f="legend">الأساطير والحكايات</button>
+  </div></div>
+  <main class="grid" id="grid"></main>
+  <footer>ألعاب برق التعليمية — الإجابة الصحيحة +150 نقطة ومكافأة، والخاطئة −75 مع فرصة ثانية بتلميح. تُحفظ الأسئلة والنتائج على هذا الجهاز.</footer>
+</div>
+
+<div class="wrap" id="gameScreen">
+  <div class="hud" id="hud"></div>
+  <div class="stage"><canvas id="cv" width="960" height="540" aria-label="ساحة اللعب"></canvas></div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="controls">
+    <div class="pad" id="pad"></div>
+    <button class="btn ghost" id="pauseBtn">إيقاف مؤقت</button>
+    <button class="btn rose" id="quitBtn">إنهاء الجولة</button>
+  </div>
+  <p class="hintline" id="hintLine"></p>
+</div>
+
+<!-- setup -->
+<div class="overlay" id="setupOv"><div class="sheet">
+  <h2 id="setupTitle"></h2><p class="sub" id="setupSub"></p>
+  <div id="soloFields">
+    <label class="f" for="studentName">اسم الطالب</label>
+    <input type="text" id="studentName" placeholder="اكتب اسمك يا بطل" autocomplete="off">
+  </div>
+  <div id="teamFields" style="display:none">
+    <div class="frow">
+      <div><label class="f" for="team1">الفريق الأول</label><input type="text" id="team1" value="فريق القراصنة"></div>
+      <div><label class="f" for="team2">الفريق الثاني</label><input type="text" id="team2" value="فريق الأساطير"></div>
+    </div>
+  </div>
+  <label class="f" for="levelSel">مستوى الأسئلة</label>
+  <select id="levelSel">
+    <option value="mix">مختلط — يتدرج مع البوابات</option>
+    <option value="1">سهل</option><option value="2">متوسط</option><option value="3">صعب</option>
+  </select>
+  <p class="note" style="margin-top:14px">ستبدأ بمشهد قصصي قصير، ثم تلعب وتجمع، وعند كل بوابة تجيب عن سؤال: الصحيحة <b>+150</b> ومكافأة، والخاطئة <b>−75</b> وعقوبة، مع فرصة ثانية بتلميح.</p>
+  <div class="acts">
+    <button class="btn" id="startBtn">ابدأ المغامرة</button>
+    <button class="btn ghost" data-close="setupOv">رجوع</button>
+  </div>
+</div></div>
+
+<!-- story -->
+<div class="overlay" id="storyOv"><div class="sheet">
+  <div class="story-art" id="storyArt"><div class="wave"></div><div class="wave w2"></div><span id="storyIcon"></span></div>
+  <h2 id="storyTitle"></h2>
+  <p id="storyText"></p>
+  <div class="dots" id="storyDots"></div>
+  <div class="acts">
+    <button class="btn" id="storyNext">التالي</button>
+    <button class="btn ghost" id="storyVoice">استمع للقصة</button>
+    <button class="btn ghost" id="storySkip">تخطي وابدأ اللعب</button>
+  </div>
+</div></div>
+
+<!-- question -->
+<div class="overlay" id="qOv"><div class="sheet">
+  <div class="qmeta" id="qMeta"></div>
+  <div class="timerbar"><i id="qTimer"></i></div>
+  <p id="qText"></p>
+  <div class="opts" id="qOpts"></div>
+  <div id="qFeedback"></div>
+  <div class="acts"><button class="btn" id="qContinue" style="display:none">تابع المغامرة</button></div>
+</div></div>
+
+<!-- result -->
+<div class="overlay" id="resultOv"><div class="sheet">
+  <h2 id="resTitle" style="text-align:center"></h2>
+  <div class="stars" id="resStars"></div>
+  <div class="result-num" id="resScore"></div>
+  <p class="sub" id="resDetail" style="text-align:center"></p>
+  <div class="acts">
+    <button class="btn" id="dlCard">تنزيل بطاقة النتيجة</button>
+    <button class="btn teal" id="dlCert">تنزيل شهادة تقدير</button>
+  </div>
+  <div class="acts">
+    <button class="btn ghost" id="againBtn">العب مرة أخرى</button>
+    <button class="btn ghost" id="homeBtn">كل الألعاب</button>
+  </div>
+</div></div>
+
+<!-- teacher -->
+<div class="overlay" id="teacherOv"><div class="sheet wide">
+  <h2>وضع المعلم</h2>
+  <p class="sub">جهّز أسئلة درسك واربطها بالمغامرات: بمعالج البلد والمرحلة والصف والدرس، أو ببرومبت ذكي، أو إدراج جماعي، أو استيراد ملف. كل شيء يُحفظ على هذا الجهاز.</p>
+  <div class="tabs" id="teacherTabs">
+    <button data-t="wizard" class="on">معالج إعداد الأسئلة</button>
+    <button data-t="bank">بنك الأسئلة</button>
+    <button data-t="results">النتائج</button>
+    <button data-t="export">تصدير وإعدادات</button>
+  </div>
+  <div id="tab-wizard"></div>
+  <div id="tab-bank" style="display:none"></div>
+  <div id="tab-results" style="display:none"></div>
+  <div id="tab-export" style="display:none"></div>
+  <div class="acts"><button class="btn ghost" data-close="teacherOv">إغلاق</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script src="barq-bridge.js"></script><script src="app-1.js"></script>
+  <script src="../../js/pack-gate.js"></script>
+</body>
+</html>

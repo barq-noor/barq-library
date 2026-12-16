@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>بطولة برق القتالية التعليمية</title>
+<style>
+:root{
+  --bg:#0a0e24; --bg2:#121838; --card:#171f47; --card2:#1d2757;
+  --ink:#f4f6ff; --muted:#aab4e0; --gold:#ffc93c; --gold2:#ff9d2e;
+  --teal:#2ee6c8; --red:#ff5470; --violet:#9b6bff; --line:#2c3770;
+  --radius:18px; --shadow:0 18px 44px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1100px 520px at 85% -10%,rgba(155,107,255,.35),transparent 60%),
+  radial-gradient(900px 480px at 8% 0%,rgba(46,230,200,.22),transparent 55%),
+  linear-gradient(180deg,var(--bg),#070a1c 70%);
+  color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:2.6rem}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 44px}
+body.embed .wrap{padding-top:8px}
+body.embed .sitefoot{display:none}
+h1,h2,h3{margin:0;line-height:1.25}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;
+  background:linear-gradient(135deg,#1a2260,#3a1660 55%,#6b1d4e);box-shadow:var(--shadow);
+  padding:34px 26px 28px;text-align:center}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+.hero::before{width:340px;height:340px;background:radial-gradient(circle,rgba(255,201,60,.55),transparent 65%);top:-150px;inset-inline-start:-90px}
+.hero::after{width:300px;height:300px;background:radial-gradient(circle,rgba(46,230,200,.5),transparent 65%);bottom:-170px;inset-inline-end:-70px}
+.hero>*{position:relative;z-index:1}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  padding:4px 16px;border-radius:999px;font-weight:700;font-size:.92rem}
+.hero h1{font-size:clamp(2rem,6.4vw,3.6rem);font-weight:900;margin:12px 0 6px;
+  background:linear-gradient(90deg,#fff3c4,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:680px;margin:0 auto;color:#e6eaff;font-size:1.05rem;line-height:1.8}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.hero .chips span{background:rgba(10,14,36,.55);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px;font-size:.9rem;font-weight:700}
+
+/* ---------- cards & forms ---------- */
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:18px}
+.panel h2{font-size:1.35rem;margin-bottom:6px}
+.grid{display:grid;gap:14px}
+.grid.modes{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:14px}
+.modecard{text-align:start;background:rgba(10,14,36,.45);border:2px solid var(--line);border-radius:16px;
+  padding:16px;transition:border-color .15s,transform .15s;width:100%}
+.modecard:hover{transform:translateY(-2px)}
+.modecard.sel{border-color:var(--gold);background:rgba(255,201,60,.1)}
+.modecard .t{font-size:1.18rem;font-weight:900;display:block;margin-bottom:4px}
+.modecard .d{color:var(--muted);line-height:1.7;font-size:.95rem}
+label.f{display:block;font-weight:700;margin:12px 0 5px}
+input[type=text],select,textarea{width:100%;background:#0c1233;border:1.5px solid var(--line);
+  border-radius:12px;padding:11px 13px;min-height:2.8rem}
+textarea{min-height:110px;line-height:1.7;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>*{flex:0 1 auto}
+.grow{flex:1 1 200px}
+.btn{border:0;border-radius:14px;padding:12px 24px;font-weight:900;font-size:1.05rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#3a2400;box-shadow:0 8px 22px rgba(255,157,46,.35);
+  transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.teal{background:linear-gradient(135deg,var(--teal),#17b6ff);color:#00332b;box-shadow:0 8px 22px rgba(46,230,200,.3)}
+.btn.danger{background:linear-gradient(135deg,#ff7a90,var(--red));color:#3d0010;box-shadow:none}
+.btn.small{padding:8px 16px;font-size:.95rem;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.toggle{display:inline-flex;gap:8px;align-items:center;background:rgba(10,14,36,.45);
+  border:1.5px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:700;cursor:pointer;min-height:2.6rem}
+.toggle input{width:19px;height:19px;accent-color:var(--gold)}
+.notice{border:1.5px dashed var(--line);border-radius:14px;padding:12px 16px;line-height:1.8;color:var(--muted);margin-top:14px}
+.notice b{color:var(--ink)}
+
+/* ---------- fighter select ---------- */
+.fighters{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin-top:16px}
+.fcard{background:rgba(10,14,36,.5);border:2.5px solid var(--line);border-radius:18px;padding:12px 12px 14px;
+  text-align:center;transition:transform .15s,border-color .15s;width:100%}
+.fcard:hover{transform:translateY(-3px)}
+.fcard.sel{border-color:var(--gold);background:rgba(255,201,60,.1);box-shadow:0 12px 30px rgba(255,201,60,.18)}
+.fcard canvas{width:118px;height:132px;display:block;margin:0 auto}
+.fcard .nm{font-weight:900;font-size:1.12rem;margin-top:4px}
+.fcard .st{color:var(--muted);font-size:.88rem;line-height:1.6;min-height:2.8em}
+.fcard .sp{color:var(--gold);font-weight:800;font-size:.9rem;margin:4px 0 8px}
+.stat{display:grid;grid-template-columns:44px 1fr;gap:7px;align-items:center;font-size:.8rem;color:var(--muted);margin:3px 0;text-align:start}
+.stat .bar{height:8px;background:#0c1233;border-radius:99px;overflow:hidden}
+.stat .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#17b6ff)}
+.arenas{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.arenas button{background:rgba(10,14,36,.5);border:2px solid var(--line);border-radius:999px;padding:9px 19px;font-weight:800}
+.arenas button.sel{border-color:var(--teal);background:rgba(46,230,200,.13)}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.ladder .step{background:rgba(10,14,36,.5);border:1.5px solid var(--line);border-radius:12px;padding:7px 13px;font-weight:700;font-size:.92rem}
+.ladder .step.boss{border-color:var(--gold);color:var(--gold)}
+.ladder .arr{color:var(--muted)}
+
+/* ---------- story ---------- */
+.storybox{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin-top:18px}
+.storybox canvas{display:block;width:100%;height:auto;background:#101736}
+.storytext{position:absolute;inset-inline:0;bottom:0;padding:44px 22px 20px;text-align:center;
+  background:linear-gradient(180deg,transparent,rgba(5,7,22,.88) 45%)}
+.storytext p{font-size:clamp(1.05rem,3.4vw,1.45rem);font-weight:800;line-height:1.9;margin:0 auto;max-width:760px;text-shadow:0 2px 10px #000}
+.storybar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold)}
+
+/* ---------- fight HUD ---------- */
+.fightwrap{margin-top:14px}
+.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}
+.fighterhud .nm{font-weight:900;font-size:1.02rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fighterhud.end{text-align:end}
+.fighterhud.end .nm{flex-direction:row-reverse}
+.pips{display:inline-flex;gap:4px}
+.pips i{width:13px;height:13px;border-radius:50%;border:2px solid var(--gold);display:inline-block}
+.pips i.won{background:var(--gold)}
+.hpbar{height:20px;background:#0c1233;border:2px solid rgba(255,255,255,.28);border-radius:8px;overflow:hidden;margin-top:5px;transform:skewX(-12deg)}
+.hpbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#37e08b,#b6f34d);transition:width .25s}
+.hpbar.low i{background:linear-gradient(90deg,var(--red),var(--gold2))}
+.enbar{height:11px;background:#0c1233;border:1.5px solid rgba(255,255,255,.22);border-radius:7px;overflow:hidden;margin-top:5px;transform:skewX(-12deg)}
+.enbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#17b6ff,var(--violet));transition:width .2s}
+.enbar.full i{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.fighterhud.end .hpbar i,.fighterhud.end .enbar i{margin-inline-start:auto}
+.timerbox{text-align:center;background:rgba(10,14,36,.6);border:2px solid var(--line);border-radius:16px;padding:6px 16px;min-width:92px}
+.timerbox .tm{font-size:1.9rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.timerbox .rd{color:var(--gold);font-weight:800;font-size:.85rem}
+.scorebar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 0}
+.scorebar span{background:rgba(10,14,36,.55);border:1.5px solid var(--line);border-radius:999px;padding:5px 15px;font-weight:800;font-size:.93rem}
+.scorebar .gate{border-color:var(--violet)}
+.gatebar{display:inline-block;vertical-align:middle;width:90px;height:9px;background:#0c1233;border-radius:99px;overflow:hidden;margin-inline-start:7px}
+.gatebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),#ff6bd5)}
+.stage{position:relative;margin-top:12px;border-radius:20px;overflow:hidden;border:2px solid var(--line);box-shadow:var(--shadow);background:#101736}
+.stage canvas{display:block;width:100%;height:auto}
+.announce{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;pointer-events:none;padding:16px}
+.announce .big{font-size:clamp(2.2rem,9vw,4.6rem);font-weight:900;color:#fff;
+  text-shadow:0 4px 0 #b3540e,0 10px 34px rgba(0,0,0,.75);letter-spacing:.5px}
+.announce .sub{font-size:clamp(1rem,3.6vw,1.4rem);font-weight:800;color:var(--gold);text-shadow:0 2px 12px #000;margin-top:6px}
+.combo{position:absolute;top:14px;inset-inline-start:16px;font-weight:900;font-size:clamp(1.1rem,4vw,1.7rem);
+  color:var(--gold);text-shadow:0 2px 0 #7a3c00,0 6px 18px rgba(0,0,0,.7);pointer-events:none}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{border:2px solid var(--line);background:rgba(23,31,71,.85);border-radius:16px;
+  font-weight:900;font-size:1rem;padding:13px 4px;min-height:56px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button:active,.pad button.held{background:rgba(255,201,60,.28);border-color:var(--gold)}
+.pad button.special{border-color:var(--violet);color:#e3d4ff}
+.pad button.special.ready{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#3a2400;border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(255,201,60,.35),0 10px 26px rgba(255,157,46,.45)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.keys{color:var(--muted);text-align:center;line-height:1.9;margin-top:10px;font-size:.93rem}
+kbd{background:#0c1233;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:1px 8px;font-family:inherit;font-weight:800;color:var(--ink)}
+.teampanel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.teambox{background:rgba(10,14,36,.5);border:2px solid var(--line);border-radius:16px;padding:13px;text-align:center}
+.teambox.turn{border-color:var(--gold)}
+.teambox .tn{font-weight:900;font-size:1.1rem}
+.teambox .ts{font-size:1.7rem;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+
+/* ---------- question modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(4,6,18,.78);backdrop-filter:blur(4px);z-index:60;
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.qcard{background:linear-gradient(180deg,#232f6e,#161f4c);border:2.5px solid var(--violet);border-radius:24px;
+  box-shadow:0 30px 70px rgba(0,0,0,.6);max-width:640px;width:100%;padding:24px;max-height:92vh;overflow:auto}
+.qcard .tag{display:inline-block;background:rgba(155,107,255,.25);border:1.5px solid var(--violet);
+  border-radius:999px;padding:3px 14px;font-weight:800;font-size:.88rem}
+.qcard h3{font-size:clamp(1.2rem,4.6vw,1.55rem);line-height:1.8;margin:13px 0 16px}
+.choices{display:grid;gap:10px}
+.choices button{text-align:start;background:rgba(10,14,36,.55);border:2px solid var(--line);border-radius:15px;
+  padding:14px 17px;font-size:1.08rem;font-weight:700;line-height:1.6;min-height:56px}
+.choices button:hover{border-color:var(--teal)}
+.choices button.right{border-color:#37e08b;background:rgba(55,224,139,.2)}
+.choices button.wrong{border-color:var(--red);background:rgba(255,84,112,.2)}
+.choices button:disabled{opacity:.85;cursor:default}
+.feedback{margin-top:15px;border-radius:14px;padding:13px 16px;line-height:1.85;font-weight:700;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(55,224,139,.16);border:1.5px solid #37e08b}
+.feedback.bad{background:rgba(255,84,112,.14);border:1.5px solid var(--red)}
+.feedback.hint{background:rgba(255,201,60,.13);border:1.5px solid var(--gold)}
+
+/* ---------- teacher / records / result ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tabs button{background:rgba(10,14,36,.5);border:2px solid var(--line);border-radius:999px;padding:9px 19px;font-weight:800}
+.tabs button.sel{border-color:var(--gold);background:rgba(255,201,60,.12)}
+.qlist{display:grid;gap:10px;margin-top:14px}
+.qitem{background:rgba(10,14,36,.45);border:1.5px solid var(--line);border-radius:15px;padding:14px 16px}
+.qitem .qq{font-weight:800;line-height:1.75}
+.qitem .meta{color:var(--muted);font-size:.9rem;line-height:1.8;margin-top:3px}
+.qitem .meta b{color:var(--teal)}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:10px 9px;border-bottom:1.5px solid var(--line);text-align:start;line-height:1.6}
+th{color:var(--gold);font-size:.93rem}
+.resultstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin-top:16px}
+.resultstats .cell{background:rgba(10,14,36,.5);border:1.5px solid var(--line);border-radius:16px;padding:15px;text-align:center}
+.resultstats .v{font-size:1.85rem;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.resultstats .k{color:var(--muted);font-weight:700;font-size:.9rem;margin-top:2px}
+#certCanvas{width:100%;height:auto;border-radius:16px;border:2px solid var(--gold);margin-top:16px;background:#fff8e7}
+.sitefoot{text-align:center;color:var(--muted);line-height:1.9;margin-top:26px;font-size:.93rem}
+.toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  inset-inline:0;display:flex;justify-content:center;z-index:80;pointer-events:none;padding:0 16px}
+.toast span{background:#1d2757;border:2px solid var(--teal);border-radius:999px;padding:11px 24px;font-weight:800;
+  box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.25s}
+.toast span.show{opacity:1;transform:none}
+@media(max-width:640px){
+  .wrap{padding:12px 10px 36px}
+  .panel{padding:16px 14px}
+  .hud{gap:6px}
+  .timerbox{min-width:70px;padding:5px 8px}
+  .timerbox .tm{font-size:1.45rem}
+  .fighterhud .nm{font-size:.9rem}
+  .hpbar{height:16px}
+  .controls{grid-template-columns:1fr 1fr;gap:8px}
+  .pad{gap:6px}
+  .pad button{font-size:.92rem;padding:11px 2px;min-height:52px}
+  .keys{display:none}
+  .storytext{position:static;background:#0d1338;padding:16px 18px 18px}
+  .storytext p{font-size:1.08rem}
+  th,td{padding:8px 5px;font-size:.9rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home">
+    <div class="hero">
+      <span class="kicker">ألعاب برق التعليمية</span>
+      <h1>بطولة برق القتالية</h1>
+      <p>اختر مقاتلك، واجه أبطال الحلبة في جولات حاسمة، وافتح بوابة المعرفة بإجاباتك الصحيحة لتشحن ضربتك الخاصة وتقلب نتيجة النزال.</p>
+      <div class="chips">
+        <span>6 مقاتلين</span><span>جولات: الأفضل من 3</span><span>ضربات خاصة</span>
+        <span>صحيحة <bdi dir="ltr">+150</bdi></span><span>خاطئة <bdi dir="ltr">−75</bdi></span><span>فردي وجماعي ولعب حر</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>كيف تريد أن تلعب؟</h2>
+      <p class="muted" style="line-height:1.8;margin:0">في البطولة والجماعي تفتح بوابة المعرفة أثناء القتال: الإجابة الصحيحة تشحن طاقتك الخاصة وتعيد جزءًا من صحتك، والخاطئة تمنح خصمك دفعة قوية.</p>
+      <div class="grid modes" role="radiogroup" aria-label="وضع اللعب">
+        <button class="modecard sel" data-mode="solo" role="radio" aria-checked="true">
+          <span class="t">بطولة فردية</span>
+          <span class="d">واجه خمسة خصوم يزدادون قوة وذكاءً حتى تصل إلى بطل القمة، مع أسئلة اللغة العربية.</span>
+        </button>
+        <button class="modecard" data-mode="team" role="radio" aria-checked="false">
+          <span class="t">تحدي الفريقين</span>
+          <span class="d">فريقان يتناوبان أسئلة بوابة المعرفة ويشجعان المقاتلين، ولوحة نقاط تحسم الفائز في الفصل.</span>
+        </button>
+        <button class="modecard" data-mode="free" role="radio" aria-checked="false">
+          <span class="t">لعب حر</span>
+          <span class="d">قتال كامل دون أسئلة ودون نقاط رسمية، لتتعلم التحكم وتستمتع بالضربات الخاصة.</span>
+        </button>
+      </div>
+
+      <div id="soloFields">
+        <label class="f" for="studentName">اسم الطالب</label>
+        <input type="text" id="studentName" placeholder="اكتب اسمك هنا" autocomplete="off" maxlength="40">
+      </div>
+      <div id="teamFields" class="hidden">
+        <div class="row">
+          <div class="grow"><label class="f" for="team1Name">اسم الفريق الأول</label>
+          <input type="text" id="team1Name" placeholder="مثال: فريق الصقور" maxlength="30"></div>
+          <div class="grow"><label class="f" for="team2Name">اسم الفريق الثاني</label>
+          <input type="text" id="team2Name" placeholder="مثال: فريق النجوم" maxlength="30"></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:18px">
+        <button class="btn" id="btnStart" style="font-size:1.2rem;padding:15px 38px">ابدأ البطولة</button>
+        <label class="toggle"><input type="checkbox" id="optStory" checked> المشهد القصصي</label>
+        <label class="toggle"><input type="checkbox" id="optVoice"> التعليق الصوتي</label>
+        <label class="toggle"><input type="checkbox" id="optSound" checked> المؤثرات الصوتية</label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost small" id="btnTeacher">وضع المعلم: الأسئلة والإعدادات</button>
+        <button class="btn ghost small" id="btnRecords">سجل النتائج</button>
+      </div>
+      <div class="notice"><b>طريقة اللعب:</b> تحرك واقفز وادافع، الكم واركل لتصنع ضربات مركبة، وعندما تمتلئ طاقتك أطلق الضربة الخاصة. املأ بوابة المعرفة بضرباتك لتظهر الأسئلة في اللحظة المناسبة دون أن ينقطع حماس القتال.</div>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section id="screen-story" class="hidden">
+    <div class="storybox">
+      <canvas id="storyCanvas" width="960" height="540" aria-label="مشهد قصصي متحرك لبداية البطولة"></canvas>
+      <div class="storytext"><p id="storyLine"></p>
+        <div class="dots" id="storyDots"></div>
+      </div>
+    </div>
+    <div class="storybar">
+      <button class="btn" id="btnStoryNext">التالي</button>
+      <button class="btn ghost" id="btnStorySkip">تخطي إلى اختيار المقاتل</button>
+    </div>
+  </section>
+
+  <!-- ============ SELECT ============ -->
+  <section id="screen-select" class="hidden">
+    <div class="panel">
+      <h2>اختر مقاتلك</h2>
+      <p class="muted" style="margin:0;line-height:1.8">لكل مقاتل أسلوبه: السرعة للمناورة، والقوة لضربات أثقل، والدفاع لتحمل أطول، والطاقة لشحن أسرع للضربة الخاصة.</p>
+      <div class="fighters" id="fighterGrid"></div>
+      <h3 style="margin-top:22px">ساحة القتال</h3>
+      <div class="arenas" id="arenaRow"></div>
+      <h3 style="margin-top:22px">طريق البطولة</h3>
+      <div class="ladder" id="ladderRow"></div>
+      <div class="row" style="margin-top:22px">
+        <button class="btn" id="btnFight" style="font-size:1.18rem;padding:15px 36px">إلى الحلبة</button>
+        <div class="grow" style="max-width:240px">
+          <label class="f" for="difficulty" style="margin-top:0">مستوى الخصوم</label>
+          <select id="difficulty">
+            <option value="easy">سهل</option>
+            <option value="normal" selected>متوسط</option>
+            <option value="hard">صعب</option>
+          </select>
+        </div>
+        <button class="btn ghost" id="btnBackHome1">رجوع</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FIGHT ============ -->
+  <section id="screen-fight" class="hidden fightwrap">
+    <div class="hud">
+      <div class="fighterhud">
+        <div class="nm"><span id="hudPName">أنت</span><span class="pips" id="pipsP"><i></i><i></i></span></div>
+        <div class="hpbar" id="hpBarP"><i></i></div>
+        <div class="enbar" id="enBarP"><i></i></div>
+      </div>
+      <div class="timerbox"><div class="tm" id="hudTimer">60</div><div class="rd" id="hudRound">الجولة 1</div></div>
+      <div class="fighterhud end">
+        <div class="nm"><span id="hudOName">الخصم</span><span class="pips" id="pipsO"><i></i><i></i></span></div>
+        <div class="hpbar" id="hpBarO"><i></i></div>
+        <div class="enbar" id="enBarO"><i></i></div>
+      </div>
+    </div>
+    <div class="scorebar">
+      <span id="hudScore">النقاط: 0</span>
+      <span id="hudMatch">النزال 1 من 5</span>
+      <span class="gate" id="hudGate">بوابة المعرفة<span class="gatebar"><i id="gateFill"></i></span></span>
+    </div>
+    <div class="stage">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="حلبة القتال"></canvas>
+      <div class="combo hidden" id="comboBox"></div>
+      <div class="announce hidden" id="announce"><div class="big" id="announceBig"></div><div class="sub" id="announceSub"></div></div>
+    </div>
+
+    <div class="teampanel hidden" id="teamPanel">
+      <div class="teambox" id="teamBox1">
+        <div class="tn" id="teamName1">الفريق الأول</div><div class="ts" id="teamScore1">0</div>
+        <button class="btn teal small" id="cheer1">تشجيع المقاتل</button>
+      </div>
+      <div class="teambox" id="teamBox2">
+        <div class="tn" id="teamName2">الفريق الثاني</div><div class="ts" id="teamScore2">0</div>
+        <button class="btn teal small" id="cheer2">تشجيع الخصم</button>
+      </div>
+    </div>
+
+    <div class="controls" aria-label="أزرار التحكم باللمس">
+      <div class="pad">
+        <button data-act="right" aria-label="التحرك يمينًا">يمين</button>
+        <button data-act="jump" aria-label="قفز">قفز</button>
+        <button data-act="left" aria-label="التحرك يسارًا">يسار</button>
+      </div>
+      <div class="pad">
+        <button data-act="punch">لكم</button>
+        <button data-act="kick">ركل</button>
+        <button data-act="block">دفاع</button>
+        <button data-act="special" class="special" id="btnSpecial" style="grid-column:1/-1">الضربة الخاصة</button>
+      </div>
+    </div>
+    <p class="keys">لوحة المفاتيح: <kbd>◀</kbd><kbd>▶</kbd> للحركة، <kbd>▲</kbd> للقفز، <kbd>▼</kbd> للدفاع، <kbd>Z</kbd> لكم، <kbd>X</kbd> ركل، <kbd>C</kbd> ضربة خاصة. ويمكنك أيضًا استخدام <kbd>A</kbd><kbd>D</kbd><kbd>W</kbd><kbd>S</kbd> مع <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd>.</p>
+    <div class="row" style="justify-content:center;margin-top:8px">
+      <button class="btn ghost small" id="btnPause">إيقاف مؤقت</button>
+      <button class="btn ghost small" id="btnQuit">إنهاء والخروج</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-result" class="hidden">
+    <div class="panel" style="text-align:center">
+      <h2 id="resultTitle" style="font-size:clamp(1.6rem,5vw,2.3rem)">انتهت البطولة</h2>
+      <p class="muted" id="resultSub" style="line-height:1.9"></p>
+      <div class="resultstats">
+        <div class="cell"><div class="v" id="resScore" dir="ltr">0</div><div class="k">النقاط</div></div>
+        <div class="cell"><div class="v" id="resBeaten" dir="ltr">0</div><div class="k">خصوم هزمتهم</div></div>
+        <div class="cell"><div class="v" id="resCorrect">0</div><div class="k">إجابات صحيحة</div></div>
+        <div class="cell"><div class="v" id="resWrong">0</div><div class="k">إجابات خاطئة</div></div>
+        <div class="cell"><div class="v" id="resCombo" dir="ltr">0</div><div class="k">أطول سلسلة ضربات</div></div>
+      </div>
+      <canvas id="certCanvas" width="1000" height="700" aria-label="شهادة النتيجة"></canvas>
+      <div class="row" style="justify-content:center;margin-top:18px">
+        <button class="btn" id="btnCert">تنزيل صورة الشهادة</button>
+        <button class="btn teal" id="btnAgain">العب من جديد</button>
+        <button class="btn ghost" id="btnHome2">الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEACHER ============ -->
+  <section id="screen-teacher" class="hidden">
+    <div class="panel">
+      <h2>وضع المعلم</h2>
+      <p class="muted" style="line-height:1.8;margin:0">حرر بنك الأسئلة، أو ولّده ببرومبت ذكي لأي ذكاء اصطناعي، أو استورده دفعة واحدة. تُحفظ الأسئلة والسجلات على هذا الجهاز وتعمل اللعبة دون إنترنت.</p>
+      <div class="tabs" id="teacherTabs">
+        <button data-tab="wizard" class="sel">معالج إعداد الأسئلة</button>
+        <button data-tab="bank">بنك الأسئلة</button>
+        <button data-tab="settings">إعدادات اللعبة</button>
+      </div>
+
+      <div id="tab-wizard">
+        <div class="row">
+          <div class="grow"><label class="f" for="wzCountry">البلد</label>
+            <select id="wzCountry"><option>عُمان</option><option>السعودية</option><option>الإمارات</option><option>قطر</option><option>الكويت</option><option>البحرين</option><option>مصر</option><option>الأردن</option><option>أخرى</option></select></div>
+          <div class="grow"><label class="f" for="wzStage">المرحلة الدراسية</label>
+            <select id="wzStage"><option>الابتدائية</option><option>الإعدادية / المتوسطة</option><option>الثانوية</option></select></div>
+          <div class="grow"><label class="f" for="wzGrade">الصف</label>
+            <input type="text" id="wzGrade" placeholder="مثال: الصف الخامس"></div>
+        </div>
+        <div class="row">
+          <div class="grow"><label class="f" for="wzSubject">المادة</label>
+            <input type="text" id="wzSubject" placeholder="مثال: اللغة العربية"></div>
+          <div class="grow"><label class="f" for="wzLesson">اسم الدرس كاملًا</label>
+            <input type="text" id="wzLesson" placeholder="مثال: الفاعل والمفعول به"></div>
+          <div class="grow"><label class="f" for="wzCount">عدد الأسئلة</label>
+            <select id="wzCount"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn" id="btnPrompt">توليد برومبت الأسئلة</button>
+          <button class="btn ghost" id="btnCopyPrompt">نسخ البرومبت</button>
+        </div>
+        <label class="f" for="promptOut">البرومبت الجاهز: انسخه إلى أي موقع ذكاء اصطناعي، ثم الصق الناتج في خانة الاستيراد بالأسفل</label>
+        <textarea id="promptOut" readonly placeholder="سيظهر البرومبت هنا بعد الضغط على توليد"></textarea>
+      </div>
+
+      <div id="tab-bank" class="hidden">
+        <h3 style="margin-top:14px">استيراد جماعي</h3>
+        <p class="muted" style="line-height:1.85;margin:6px 0">الصق الأسئلة بهذا الشكل، سؤالًا في كل سطر:<br>
+        <b style="color:var(--ink)">س: نص السؤال؟ | أ: خيار | ب: خيار | ج: خيار | د: خيار | الصحيحة: أ | تلميح: تلميح قصير | مهارة: اسم المهارة</b><br>
+        ويقبل أيضًا صيغة JSON. الأسئلة الناقصة تُرفض مع بيان سببها، وتُستورد السليمة فقط.</p>
+        <textarea id="bulkIn" placeholder="س: ما جمع كلمة كتاب؟ | أ: كاتب | ب: كتب | ج: مكتبة | د: كتابة | الصحيحة: ب | تلميح: فكر في وزن فُعُل | مهارة: الجمع"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="btnImportAdd">استيراد وإضافة إلى البنك</button>
+          <button class="btn danger" id="btnImportReplace">استيراد واستبدال البنك</button>
+          <label class="btn ghost" style="display:inline-flex;align-items:center">استيراد من ملف
+            <input type="file" id="fileIn" accept=".txt,.json" class="hidden"></label>
+        </div>
+        <div class="notice hidden" id="importReport"></div>
+
+        <h3 style="margin-top:24px">إضافة سؤال يدويًا</h3>
+        <label class="f" for="qText">نص السؤال</label>
+        <input type="text" id="qText" placeholder="اكتب السؤال">
+        <div class="row">
+          <div class="grow"><label class="f" for="qA">الخيار أ</label><input type="text" id="qA"></div>
+          <div class="grow"><label class="f" for="qB">الخيار ب</label><input type="text" id="qB"></div>
+          <div class="grow"><label class="f" for="qC">الخيار ج</label><input type="text" id="qC"></div>
+          <div class="grow"><label class="f" for="qD">الخيار د</label><input type="text" id="qD"></div>
+        </div>
+        <div class="row">
+          <div class="grow"><label class="f" for="qCorrect">الإجابة الصحيحة</label>
+            <select id="qCorrect"><option value="0">أ</option><option value="1">ب</option><option value="2">ج</option><option value="3">د</option></select></div>
+          <div class="grow"><label class="f" for="qHint">تلميح الفرصة الثانية</label><input type="text" id="qHint"></div>
+          <div class="grow"><label class="f" for="qSkill">المهارة</label><input type="text" id="qSkill" placeholder="مثال: النحو"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn teal" id="btnAddQ">حفظ السؤال</button>
+          <button class="btn ghost" id="btnCancelEdit" style="display:none">إلغاء التعديل</button>
+        </div>
+
+        <h3 style="margin-top:24px">الأسئلة الحالية <span class="muted" id="qCount"></span></h3>
+        <div class="row">
+          <button class="btn ghost small" id="btnExportQ">تنزيل نسخة من الأسئلة</button>
+          <button class="btn ghost small" id="btnCopyQ">نسخ الأسئلة نصًا</button>
+          <button class="btn ghost small" id="btnResetQ">استعادة الأسئلة الافتراضية</button>
+        </div>
+        <div class="qlist" id="qList"></div>
+      </div>
+
+      <div id="tab-settings" class="hidden">
+        <div class="grid" style="margin-top:14px">
+          <label class="toggle"><input type="checkbox" id="setSecond" checked> فرصة ثانية بتلميح عند الخطأ (بنقاط أقل: 75)</label>
+          <div class="row">
+            <div class="grow"><label class="f" for="setTimer">مدة الجولة</label>
+              <select id="setTimer"><option value="45">45 ثانية</option><option value="60" selected>60 ثانية</option><option value="90">90 ثانية</option></select></div>
+            <div class="grow"><label class="f" for="setGate">سرعة امتلاء بوابة المعرفة</label>
+              <select id="setGate"><option value="0.7">بطيئة: أسئلة أقل</option><option value="1" selected>متوسطة</option><option value="1.5">سريعة: أسئلة أكثر</option></select></div>
+          </div>
+          <p class="muted" style="line-height:1.85;margin:0">التسجيل ثابت: الإجابة الصحيحة تضيف 150 نقطة وتشحن الطاقة الخاصة وتعيد جزءًا من الصحة، والخاطئة تخصم 75 نقطة وتمنح الخصم دفعة. الفوز بجولة يضيف 100 نقطة، وبالضربة القاضية 200 إضافية، وبالبطولة كاملة 500 نقطة.</p>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:20px">
+        <button class="btn ghost" id="btnBackHome2">رجوع إلى الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECORDS ============ -->
+  <section id="screen-records" class="hidden">
+    <div class="panel">
+      <h2>سجل النتائج</h2>
+      <p class="muted" style="line-height:1.8;margin:0">نتائج البطولات المسجلة على هذا الجهاز.</p>
+      <div style="overflow-x:auto">
+      <table id="recordsTable">
+        <thead><tr><th>الاسم</th><th>الوضع</th><th>النقاط</th><th>خصوم هزمهم</th><th>صحيحة</th><th>خاطئة</th><th>النتيجة</th><th>التاريخ</th></tr></thead>
+        <tbody id="recordsBody"></tbody>
+      </table>
+      </div>
+      <p class="muted hidden" id="recordsEmpty" style="line-height:1.9">لا توجد نتائج بعد. العب أول بطولة وسجل اسمك هنا.</p>
+      <div class="row" style="margin-top:16px">
+        <button class="btn ghost small" id="btnExportCsv">تنزيل السجل CSV</button>
+        <button class="btn danger small" id="btnClearRecords">مسح السجل</button>
+        <button class="btn ghost small" id="btnBackHome3">رجوع</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="sitefoot">بطولة برق القتالية التعليمية — قتال رياضي كرتوني بلا دم، مصمم للطلاب والفصل والمنصة، ويعمل دون إنترنت.</p>
+</div>
+
+<!-- ============ QUESTION MODAL ============ -->
+<div class="modal hidden" id="qModal" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+  <div class="qcard">
+    <span class="tag" id="qTag">بوابة المعرفة</span>
+    <h3 id="qTitle"></h3>
+    <div class="choices" id="qChoices"></div>
+    <div class="feedback" id="qFeedback"></div>
+  </div>
+</div>
+
+<div class="toast" aria-live="polite"><span id="toastText"></span></div>
+
+<script src="barq-bridge.js"></script><script src="app-1.js"></script>
+  <script src="../../js/pack-gate.js"></script>
+</body>
+</html>

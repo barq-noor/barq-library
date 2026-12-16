@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>ألعاب المراهقين التعليمية | برق</title>
+<style>
+:root{
+  --bg:#060714;--bg2:#0b0d24;--panel:#11142e;--panel2:#171b3d;--line:#2a2f5e;
+  --ink:#f4f6ff;--muted:#a7add6;--cyan:#22d3ee;--mag:#f0f;--pink:#ff2e88;--lime:#a3e635;
+  --amber:#fbbf24;--violet:#8b5cf6;--good:#34d399;--bad:#fb7185;--radius:18px;
+  --shadow:0 18px 50px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.35),transparent 60%),
+  radial-gradient(800px 480px at 0% 10%,rgba(34,211,238,.22),transparent 55%),
+  radial-gradient(700px 600px at 50% 110%,rgba(255,46,136,.16),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2));
+  color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Cairo",system-ui,sans-serif;
+  min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:40px;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(6,7,20,.78);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem}
+.logo-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet) 55%,var(--pink));font-size:1.3rem;box-shadow:0 0 24px rgba(139,92,246,.65)}
+.logo small{display:block;font-size:.68rem;color:var(--muted);font-weight:600;letter-spacing:.14em}
+.top-actions{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:9px 16px;font-weight:800;transition:.18s}
+.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));border:0;color:#fff;box-shadow:0 8px 28px rgba(255,46,136,.35)}
+.btn.lime{background:linear-gradient(90deg,#65a30d,var(--lime));border:0;color:#122006}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 12px;min-height:36px;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hero{padding:34px 0 8px;display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}
+.hero h1{font-size:clamp(2rem,5.4vw,3.6rem);line-height:1.12;margin:0 0 12px;font-weight:950}
+.hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--lime),var(--amber),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.06rem;line-height:1.9;margin:0 0 18px;max-width:62ch}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{border:1px solid var(--line);background:rgba(23,27,61,.7);padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+.tag b{color:var(--lime)}
+.panel{background:linear-gradient(180deg,rgba(23,27,61,.92),rgba(13,15,38,.94));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.panel h2,.panel h3{margin:0 0 12px}
+.setup label{display:block;font-weight:800;margin:12px 0 6px;font-size:.92rem}
+input[type=text],input[type=password],select,textarea{width:100%;background:#0a0c22;border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.7}
+.seg{display:flex;background:#0a0c22;border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:10px;font-weight:900;padding:10px 6px;color:var(--muted)}
+.seg button.on{background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff}
+.avatars{display:flex;gap:8px;flex-wrap:wrap}
+.avatar{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);font-size:1.35rem;font-weight:950;display:grid;place-items:center;color:#fff}
+.avatar.on{border-color:#fff;box-shadow:0 0 0 3px var(--cyan),0 0 22px rgba(34,211,238,.7)}
+.team-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat{background:rgba(17,20,46,.85);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:var(--cyan)}
+.stat span{color:var(--muted);font-size:.85rem;font-weight:700}
+.daily{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:1px solid rgba(251,191,36,.55);background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(255,46,136,.12));border-radius:var(--radius);padding:16px 18px;margin:6px 0 22px}
+.daily .flame{font-size:2.2rem}
+.daily h3{margin:0 0 4px}.daily p{margin:0;color:var(--muted)}
+.daily .btn{margin-inline-start:auto}
+.section-head{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:26px 0 14px}
+.section-head h2{margin:0;font-size:1.6rem}
+.section-head p{margin:0;color:var(--muted)}
+.filters{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-weight:800;min-height:38px}
+.chip.on{background:var(--cyan);color:#04222b;border-color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 16px 40px rgba(34,211,238,.18)}
+.card-art{height:138px;position:relative;display:flex;align-items:flex-end;padding:14px;overflow:hidden}
+.card-art::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 18% 20%,rgba(255,255,255,.35) 0 3px,transparent 4px),
+  radial-gradient(circle at 78% 30%,rgba(255,255,255,.3) 0 2px,transparent 3px),
+  radial-gradient(circle at 60% 80%,rgba(255,255,255,.25) 0 3px,transparent 4px),
+  repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.07) 26px 28px)}
+.card-art .latin{position:relative;font-weight:950;font-size:1.9rem;letter-spacing:.06em;color:rgba(255,255,255,.92);text-shadow:0 4px 22px rgba(0,0,0,.5);direction:ltr}
+.card-art .lvl{position:absolute;top:12px;inset-inline-end:12px;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:800}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{margin:0;font-size:1.18rem}
+.card-body p{margin:0;color:var(--muted);line-height:1.75;font-size:.94rem;flex:1}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;font-size:.78rem;font-weight:800}
+.card-meta span{background:#0a0c22;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+.card .play{margin:0 16px 16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.leader{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.leader li{display:flex;gap:10px;align-items:center;background:#0a0c22;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.leader .rank{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:950;background:linear-gradient(135deg,var(--amber),var(--pink));color:#fff;flex:none}
+.leader .pts{margin-inline-start:auto;font-weight:950;color:var(--lime)}
+.leader small{color:var(--muted);display:block}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{width:104px;text-align:center;background:#0a0c22;border:1px solid var(--line);border-radius:16px;padding:12px 6px;opacity:.38;filter:grayscale(1)}
+.badge.got{opacity:1;filter:none;border-color:var(--amber);box-shadow:0 0 20px rgba(251,191,36,.25)}
+.badge .ic{font-size:1.8rem}.badge b{display:block;font-size:.82rem;margin-top:4px}.badge span{font-size:.72rem;color:var(--muted)}
+/* game screen */
+.game-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 12px}
+.game-head h2{margin:0;font-size:1.7rem}
+.game-head p{margin:2px 0 0;color:var(--muted)}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.hud .h{background:rgba(17,20,46,.9);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:800;font-size:.92rem}
+.hud .h b{color:var(--cyan);font-size:1.05rem;direction:ltr;unicode-bidi:embed}
+.tag b,.stat b{direction:ltr;unicode-bidi:embed}
+.hud .h.team-on{border-color:var(--amber);box-shadow:0 0 16px rgba(251,191,36,.3)}
+.energy-bar{height:10px;background:#0a0c22;border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+.energy-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--amber),var(--lime));transition:width .3s}
+.stage{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#05060f;box-shadow:var(--shadow)}
+canvas#cv{display:block;width:100%;height:auto;touch-action:none}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,5,16,.78);backdrop-filter:blur(4px);z-index:60}
+.overlay[hidden]{display:none}
+.sheet{background:linear-gradient(180deg,#191d42,#0d0f2a);border:1px solid var(--violet);border-radius:22px;padding:24px;max-width:640px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.sheet h3{margin:0 0 10px;font-size:1.45rem}
+.sheet p{color:var(--muted);line-height:1.9}
+.story-art{height:110px;border-radius:16px;margin-bottom:16px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.story-art span{font-size:2rem;font-weight:950;letter-spacing:.08em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.55);direction:ltr;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row .btn{flex:1 1 150px}
+.q-subject{display:inline-block;background:rgba(34,211,238,.16);color:var(--cyan);border:1px solid rgba(34,211,238,.5);padding:4px 12px;border-radius:999px;font-weight:900;font-size:.85rem}
+.q-text{font-size:1.28rem;font-weight:900;line-height:1.8;margin:14px 0}
+.q-timer{height:8px;background:#0a0c22;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.q-timer i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--amber),var(--pink))}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;background:#0a0c22;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:800;font-size:1.02rem;transition:.15s}
+.opt:hover{border-color:var(--cyan)}
+.opt.right{border-color:var(--good);background:rgba(52,211,153,.16)}
+.opt.wrong{border-color:var(--bad);background:rgba(251,113,133,.16)}
+.opt:disabled{cursor:default;opacity:.85}
+.feedback{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.85;font-weight:700}
+.feedback.good{background:rgba(52,211,153,.14);border:1px solid var(--good)}
+.feedback.bad{background:rgba(251,113,133,.13);border:1px solid var(--bad)}
+.feedback.hint{background:rgba(251,191,36,.13);border:1px solid var(--amber)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.pad{display:flex;gap:8px;flex-wrap:wrap}
+.pad button{min-width:56px;height:56px;padding:0 18px;border-radius:16px;border:1px solid var(--line);background:var(--panel2);font-size:1.05rem;font-weight:950;white-space:nowrap;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button:active{background:var(--violet)}
+.howto{color:var(--muted);font-size:.92rem;line-height:1.8}
+.toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline-start:50%;transform:translateX(50%);background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;font-weight:900;padding:13px 22px;border-radius:14px;z-index:80;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast[hidden]{display:none}
+/* teacher */
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.form-grid label{font-weight:800;font-size:.9rem;display:grid;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.step{background:#0a0c22;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:.88rem;color:var(--muted);line-height:1.7}
+.step b{color:var(--cyan);display:block}
+.qitem{display:flex;gap:10px;align-items:flex-start;background:#0a0c22;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.qitem p{margin:0;line-height:1.75;flex:1}
+.qitem small{color:var(--muted);display:block}
+.note{background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.45);border-radius:14px;padding:12px 16px;line-height:1.85;color:#c9f3fc}
+code{direction:ltr;display:inline-block;background:#0a0c22;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:.85em}
+.cert-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+canvas#cert{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0;color:var(--muted);line-height:1.9;font-size:.92rem}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.cols,.cert-wrap{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.team-fields{grid-template-columns:1fr}.res-grid{grid-template-columns:repeat(2,1fr)}.sheet{padding:18px}.q-text{font-size:1.12rem}.pad button{min-width:52px;height:52px}}
+</style>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <div class="logo"><span class="logo-mark">⚡</span><span>برق | ألعاب المراهقين<small>BARQ TEENS ARENA</small></span></div>
+    <nav class="top-actions">
+      <button class="btn small" data-nav="home">الألعاب</button>
+      <button class="btn small" data-nav="teacher">وضع المعلم</button>
+      <button class="btn small" id="soundBtn" aria-label="تشغيل أو كتم الصوت">الصوت: يعمل</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<!-- ============ HOME ============ -->
+<section id="view-home">
+  <div class="hero">
+    <div>
+      <h1>العب بذكاء.<br><span class="grad">اكسب بمهارتك.</span></h1>
+      <p>12 لعبة مصممة للمراهقين من 13 إلى 18 سنة: ساحات إلكترونية وباركور وسباقات وانجراف وغرف هروب وتحقيقات وإيقاع وفضاء وشيفرات. كل جولة فيها 6 بوابات معرفية سريعة — الإجابة الصحيحة تشحن قوتك، والخاطئة تمنحك فرصة ثانية بتلميح. أو العب حرًا بلا أسئلة متى شئت.</p>
+      <div class="hero-tags">
+        <span class="tag">الصحيحة <b>+150</b></span><span class="tag">فرصة ثانية <b>+75</b></span>
+        <span class="tag">الخاطئة <b>−75</b></span><span class="tag">6 بوابات في الجولة</span>
+        <span class="tag">فردي وفرق وبطولة</span><span class="tag">يعمل بلا إنترنت</span>
+      </div>
+    </div>
+    <div class="panel setup">
+      <h2>جهّز ملفك</h2>
+      <label for="playerName">اسم اللاعب</label>
+      <input type="text" id="playerName" placeholder="اكتب اسمك أو لقبك" maxlength="30">
+      <label>اختر أفاتارك</label>
+      <div class="avatars" id="avatars" role="radiogroup" aria-label="اختيار الأفاتار"></div>
+      <label>وضع اللعب</label>
+      <div class="seg" id="modeSeg">
+        <button data-mode="solo" class="on">فردي</button>
+        <button data-mode="team">فريقان</button>
+        <button data-mode="free">لعب حر</button>
+      </div>
+      <div class="team-fields" id="teamFields" hidden>
+        <div><label for="teamA">الفريق الأول</label><input type="text" id="teamA" value="الذئاب" maxlength="20"></div>
+        <div><label for="teamB">الفريق الثاني</label><input type="text" id="teamB" value="الصقور" maxlength="20"></div>
+      </div>
+      <p class="howto" id="modeHint">الوضع الفردي: 6 بوابات، نقاط وشارات وشهادة باسمك في النهاية.</p>
+    </div>
+  </div>
+
+  <div class="stats" id="statsRow"></div>
+
+  <div class="daily" id="dailyCard"></div>
+
+  <div class="section-head">
+    <div><h2>اختر ساحتك</h2><p>كل لعبة بقصة قصيرة وآلية مختلفة. اضغط «العب» وابدأ فورًا.</p></div>
+    <div class="filters" id="filters">
+      <button class="chip on" data-f="all">الكل</button>
+      <button class="chip" data-f="action">حركة وسرعة</button>
+      <button class="chip" data-f="mind">تفكير وألغاز</button>
+      <button class="chip" data-f="sport">رياضة ومهارة</button>
+      <button class="chip" data-f="strategy">استراتيجية</button>
+    </div>
+  </div>
+  <div class="grid" id="gameGrid"></div>
+
+  <div class="cols">
+    <div class="panel"><h3>لوحة الصدارة على هذا الجهاز</h3><ol class="leader" id="leaderList"></ol></div>
+    <div class="panel"><h3>شاراتك وسلاسل إنجازك</h3><div class="badges" id="badgeRow"></div>
+      <h3 style="margin-top:20px">بطولة الفريقين</h3><div id="tourneyBox" class="howto"></div>
+      <div class="row"><button class="btn small ghost" id="resetTourney">تصفير البطولة</button>
+      <button class="btn small ghost" id="resetAll">مسح كل البيانات المحفوظة</button></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h3>مركز التصدير — خذ الحزمة إلى موقعك أو منصتك</h3>
+    <p class="howto">صدّر الحزمة كاملة بأسئلتها الحالية: ملف <b>HTML5</b> واحد يعمل بلا إنترنت، أو حزمة <b>SCORM 1.2</b> تُرفع إلى منصة التعلم وترسل النتيجة تلقائيًا. ويمكن تضمين أي لعبة مباشرة برابط مثل <code>barq-teens.html?game=drift-night&amp;embed=1</code>، وتستقبل الصفحة المضيفة أحداث النتائج عبر <code>postMessage</code>، كما تتاح الواجهة البرمجية <code>window.BARQ_GAMES</code>.</p>
+    <div class="row">
+      <button class="btn primary" id="exportHtml">تصدير HTML5</button>
+      <button class="btn lime" id="exportScorm">تصدير SCORM</button>
+      <button class="btn" id="copyEmbed">نسخ كود التضمين</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section id="view-game" hidden>
+  <div class="game-head">
+    <div><h2 id="gTitle"></h2><p id="gSub"></p></div>
+    <div class="top-actions">
+      <button class="btn small" id="pauseBtn">إيقاف مؤقت</button>
+      <button class="btn small" id="restartBtn">إعادة</button>
+      <button class="btn small ghost" id="exitBtn">خروج</button>
+    </div>
+  </div>
+  <div class="hud" id="hud"></div>
+  <div class="energy-bar" aria-label="الطاقة"><i id="energyFill" style="width:100%"></i></div>
+  <div class="stage">
+    <canvas id="cv" width="960" height="540" aria-label="ساحة اللعب"></canvas>
+    <div class="overlay" id="storyOverlay" hidden>
+      <div class="sheet">
+        <div class="story-art" id="storyArt"><span id="storyLatin"></span></div>
+        <h3 id="storyTitle"></h3><p id="storyText"></p>
+        <p class="howto" id="storyHow"></p>
+        <div class="row">
+          <button class="btn primary" id="storyStart">ابدأ اللعب</button>
+          <button class="btn" id="storyVoice">استمع للقصة</button>
+          <button class="btn ghost" id="storySkip">تخطي</button>
+        </div>
+      </div>
+    </div>
+    <div class="overlay" id="gateOverlay" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="qText">
+        <span class="q-subject" id="qSubject"></span>
+        <span class="q-subject" id="qTurn" style="background:rgba(251,191,36,.15);color:var(--amber);border-color:rgba(251,191,36,.5)"></span>
+        <div class="q-text" id="qText"></div>
+        <div class="q-timer"><i id="qTimerFill" style="width:100%"></i></div>
+        <div class="opts" id="qOpts"></div>
+        <div id="qFeedback"></div>
+        <div class="row" id="qActions" hidden><button class="btn primary" id="qContinue">تابع اللعب</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="pad" id="pad"></div>
+    <p class="howto" id="howto" style="flex:1;min-width:220px"></p>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="view-result" hidden>
+  <div class="game-head"><div><h2 id="resTitle"></h2><p id="resSub"></p></div></div>
+  <div class="cert-wrap">
+    <canvas id="cert" width="1000" height="700" aria-label="بطاقة النتيجة"></canvas>
+    <div class="panel">
+      <h3>ملخص الجولة</h3>
+      <div class="res-grid" id="resGrid"></div>
+      <div id="resBadges" class="howto"></div>
+      <div class="row">
+        <button class="btn primary" id="dlCard">تنزيل صورة النتيجة</button>
+        <button class="btn lime" id="dlCert">تنزيل الشهادة</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="againBtn">العب مجددًا</button>
+        <button class="btn ghost" id="homeBtn">كل الألعاب</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEACHER ============ -->
+<section id="view-teacher" hidden>
+  <div class="game-head"><div><h2>وضع المعلم — معالج إعداد الأسئلة</h2>
+  <p>اختر اللعبة والبلد والمرحلة والصف والمادة والدرس، ثم ولّد الأسئلة بالطريقة التي تناسبك. كل شيء يُحفظ على هذا الجهاز ويُصدَّر مع الحزمة.</p></div>
+  <div class="top-actions"><button class="btn small ghost" data-nav="home">عودة للألعاب</button></div></div>
+
+  <div class="steps">
+    <div class="step"><b>1 — حدّد الدرس</b>البلد والمرحلة والصف والمادة واسم الدرس كاملًا.</div>
+    <div class="step"><b>2 — اختر المصدر</b>برومبت ذكاء اصطناعي، أو إلصاق مباشر، أو كتاب المدرسة.</div>
+    <div class="step"><b>3 — راجع</b>عدّل أو احذف أي سؤال قبل اعتماده في البنك.</div>
+    <div class="step"><b>4 — العب وصدّر</b>الأسئلة تدخل كل الألعاب، وتخرج مع HTML5 وSCORM.</div>
+  </div>
+
+  <div class="panel">
+    <h3>بيانات الدرس</h3>
+    <div class="form-grid">
+      <label>اللعبة المستهدفة<select id="tGame"></select></label>
+      <label>البلد<select id="tCountry"></select></label>
+      <label>المرحلة<select id="tStage"><option>المتوسطة / الإعدادية</option><option selected>الثانوية</option><option>الجامعية التأسيسية</option></select></label>
+      <label>الصف<select id="tGrade"></select></label>
+      <label>المادة<select id="tSubject"></select></label>
+      <label>عدد الأسئلة<input type="text" id="tCount" value="12" inputmode="numeric"></label>
+      <label style="grid-column:span 2">اسم الدرس كاملًا<input type="text" id="tLesson" placeholder="مثال: أسلوب الاستثناء وأحكامه"></label>
+      <label>المستوى<select id="tLevel"><option>متوسط</option><option selected>متقدم للمراهقين</option><option>تحدي عالٍ</option></select></label>
+    </div>
+    <div class="row"><button class="btn primary" id="makePrompt">إنشاء برومبت التوليد</button>
+    <button class="btn" id="copyPrompt">نسخ البرومبت</button></div>
+    <label style="display:block;font-weight:800;margin:14px 0 6px">البرومبت الجاهز — الصقه في أي موقع ذكاء اصطناعي ثم الصق الناتج بالأسفل</label>
+    <textarea id="promptOut" readonly placeholder="سيظهر البرومبت هنا بعد الضغط على «إنشاء برومبت التوليد»"></textarea>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h3>الإلصاق المباشر / لصق ناتج الذكاء الاصطناعي</h3>
+      <p class="howto">الصيغة الأبسط، سؤال في كل سطر:<br><code>السؤال | خيار1 | خيار2 | خيار3 | خيار4 | رقم الصحيح | الشرح</code><br>وتُقبل أيضًا مصفوفة JSON من البرومبت مباشرة.</p>
+      <textarea id="bulkIn" placeholder="ما عاصمة سلطنة عمان؟ | صلالة | مسقط | نزوى | صحار | 2 | مسقط عاصمة عمان وأكبر مدنها"></textarea>
+      <div class="row"><button class="btn primary" id="importBulk">إدراج الأسئلة في البنك</button>
+      <label class="btn" style="text-align:center">استيراد ملف<input type="file" id="importFile" accept=".txt,.json" hidden></label></div>
+      <p class="howto" id="bulkMsg" role="status"></p>
+    </div>
+    <div class="panel">
+      <h3>من كتاب المدرسة</h3>
+      <p class="howto">الصق نص الدرس من الكتاب (أو ارفع ملفًا نصيًا)، وسيولّد النظام محليًا أسئلة إكمال من جمل الدرس نفسه مع مشتتات من مصطلحاته. راجعها قبل الاعتماد. نص PDF يُنسخ ويُلصق هنا.</p>
+      <textarea id="bookIn" placeholder="الصق نص الدرس هنا…"></textarea>
+      <div class="row"><button class="btn primary" id="genBook">توليد أسئلة من النص</button>
+      <label class="btn" style="text-align:center">رفع ملف نصي<input type="file" id="bookFile" accept=".txt" hidden></label></div>
+      <p class="howto" id="bookMsg" role="status"></p>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h3>إضافة سؤال يدويًا</h3>
+    <div class="form-grid">
+      <label style="grid-column:span 2">نص السؤال<input type="text" id="mQ" aria-label="نص السؤال"></label>
+      <label>المادة<select id="mSubject"></select></label>
+      <label>الخيار 1<input type="text" id="mO1" aria-label="الخيار الأول"></label><label>الخيار 2<input type="text" id="mO2" aria-label="الخيار الثاني"></label>
+      <label>الخيار 3<input type="text" id="mO3" aria-label="الخيار الثالث"></label><label>الخيار 4<input type="text" id="mO4" aria-label="الخيار الرابع"></label>
+      <label>رقم الإجابة الصحيحة<select id="mRight"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label style="grid-column:span 2">الشرح / التلميح<input type="text" id="mExplain" aria-label="الشرح أو التلميح"></label>
+    </div>
+    <div class="row"><button class="btn lime" id="addManual">إضافة إلى البنك</button>
+    <button class="btn" id="exportBank">تصدير البنك JSON</button>
+    <button class="btn ghost" id="restoreBank">استعادة الأسئلة الجاهزة</button></div>
+  </div>
+
+  <div class="section-head"><div><h2>بنك الأسئلة الحالي</h2><p id="bankInfo"></p></div>
+  <div class="filters"><select id="bankFilter" style="width:auto"></select></div></div>
+  <div id="qList"></div>
+</section>
+
+<footer id="foot">
+  <b>ألعاب برق للمراهقين</b> — حزمة تعليمية واحدة تعمل على الجوال وشاشة الفصل وبلا إنترنت. الأسئلة والنتائج والشارات تُحفظ على جهازك فقط، ولا حسابات للطلاب ولا تتبع. صُممت المحتويات لتكون محترمة ومناسبة للمدرسة: تحدٍّ ومهارة وتفكير، بلا عنف مصور.
+</footer>
+</main>
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="barq-bridge.js"></script><script src="app-1.js"></script>
+<script src="app-2.js"></script>
+<script src="app-3.js"></script>
+<script src="app-4.js"></script>
+<script src="app-5.js"></script>
+  <script src="../../js/pack-gate.js"></script>
+</body>
+</html>

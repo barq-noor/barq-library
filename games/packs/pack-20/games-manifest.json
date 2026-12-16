@@ -1,0 +1,102 @@
+[
+  {
+    "id": "car-race",
+    "title": "سباق السيارات",
+    "file": "games/car-race.html"
+  },
+  {
+    "id": "football",
+    "title": "كرة القدم",
+    "file": "games/football.html"
+  },
+  {
+    "id": "plane-combat",
+    "title": "قتال الطائرات",
+    "file": "games/plane-combat.html"
+  },
+  {
+    "id": "web-hero",
+    "title": "البطل الشبكي",
+    "file": "games/web-hero.html"
+  },
+  {
+    "id": "martial-arts",
+    "title": "القتال الحركي",
+    "file": "games/martial-arts.html"
+  },
+  {
+    "id": "motorbike",
+    "title": "سباق الدراجات",
+    "file": "games/motorbike.html"
+  },
+  {
+    "id": "space",
+    "title": "سفينة الفضاء",
+    "file": "games/space.html"
+  },
+  {
+    "id": "pirates",
+    "title": "القراصنة والكنز",
+    "file": "games/pirates.html"
+  },
+  {
+    "id": "jungle-platform",
+    "title": "مغامرة الغابة",
+    "file": "games/jungle-platform.html"
+  },
+  {
+    "id": "basketball",
+    "title": "كرة السلة",
+    "file": "games/basketball.html"
+  },
+  {
+    "id": "horse-race",
+    "title": "سباق الخيول",
+    "file": "games/horse-race.html"
+  },
+  {
+    "id": "submarine",
+    "title": "الغواصة",
+    "file": "games/submarine.html"
+  },
+  {
+    "id": "dinosaur",
+    "title": "الهروب من الديناصور",
+    "file": "games/dinosaur.html"
+  },
+  {
+    "id": "ninja",
+    "title": "النينجا",
+    "file": "games/ninja.html"
+  },
+  {
+    "id": "boat-race",
+    "title": "سباق القوارب",
+    "file": "games/boat-race.html"
+  },
+  {
+    "id": "boxing",
+    "title": "الملاكمة",
+    "file": "games/boxing.html"
+  },
+  {
+    "id": "tennis",
+    "title": "التنس",
+    "file": "games/tennis.html"
+  },
+  {
+    "id": "skiing",
+    "title": "التزلج",
+    "file": "games/skiing.html"
+  },
+  {
+    "id": "robots",
+    "title": "قتال الروبوتات",
+    "file": "games/robots.html"
+  },
+  {
+    "id": "wizard-dragon",
+    "title": "الساحر والتنين",
+    "file": "games/wizard-dragon.html"
+  }
+]

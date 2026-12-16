@@ -3,171 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ألعاب برق — ألعاب تعليمية تُبنى من أسئلة الدرس</title>
-<meta name="description" content="٢٥ لعبة تعليمية تُبنى من أسئلة درسك: مغامرات ورياضة وألعاب سريعة، تعمل على أي جهاز وبلا حساب.">
-<link rel="stylesheet" href="css/site.css">
+<meta name="color-scheme" content="dark">
+<title>ألعاب برق — المكتبة الموحّدة</title>
+<style>
+  :root{
+    --bg:#070b1f; --bg2:#0d1433; --panel:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+    --text:#f8fafc; --muted:#b8c2e8; --amber:#fbbf24; --amber2:#f59e0b; --cyan:#22d3ee; --green:#34d399;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--text);line-height:1.6;
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    background:radial-gradient(1100px 520px at 85% -10%,rgba(245,158,11,.20),transparent 60%),
+      radial-gradient(900px 520px at 8% 0%,rgba(34,211,238,.16),transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 340px)}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .bolt{width:44px;height:44px;display:grid;place-items:center;font-size:1.5rem;border-radius:13px;
+    background:linear-gradient(135deg,var(--amber),var(--amber2));color:#451a03;
+    box-shadow:0 6px 20px rgba(245,158,11,.45)}
+  header h1{margin:0;font-size:1.22rem;font-weight:900}
+  header small{display:block;color:var(--muted);font-weight:600;font-size:.78rem}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(7,11,31,.92);backdrop-filter:blur(12px);
+    border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .bar label{font-size:.8rem;color:var(--muted);font-weight:700}
+  select,input[type=search]{font:inherit;color:var(--text);background:rgba(255,255,255,.07);
+    border:1px solid var(--line);border-radius:11px;padding:9px 12px;min-height:40px}
+  select:focus,input:focus{outline:2px solid rgba(34,211,238,.5)}
+  .search{flex:1;min-width:200px}
+  .count{color:var(--muted);font-size:.85rem;margin-inline-start:auto}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .chips button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);
+    border-radius:999px;padding:7px 13px;font:inherit;font-size:.83rem;font-weight:700;cursor:pointer}
+  .chips button.on{border-color:transparent;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#451a03}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;
+    display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text)}
+  .card:hover{border-color:var(--cyan);background:rgba(34,211,238,.08)}
+  .card .t{font-weight:800;font-size:.98rem}
+  .card .m{color:var(--muted);font-size:.78rem}
+  .card .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .card .ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:13px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:8px}
+  .card .ic svg{display:block}
+  .badge{font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 9px;
+    background:rgba(251,191,36,.16);color:#fde68a;border:1px solid rgba(251,191,36,.4)}
+  .play{margin-inline-start:auto;font-weight:900;font-size:.8rem;color:#451a03;
+    background:linear-gradient(135deg,var(--amber),var(--amber2));border-radius:10px;padding:6px 12px}
+  .pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px}
+  .pager button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;
+    padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+  .pager button:disabled{opacity:.4;cursor:default}
+  .empty{color:var(--muted);font-size:.9rem;background:var(--panel);border:1px dashed var(--line);
+    border-radius:14px;padding:18px;text-align:center}
+  .note{color:var(--muted);font-size:.8rem;margin-top:16px}
+  .lesson-hint{font-size:.78rem;color:var(--muted)}
+</style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="in">
-    <a class="brand" href="index.html">
-      <span class="mark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13 2 L5 13 h5 l-1 9 8-11 h-5 z" fill="#12294d"/></svg></span>
-      <span><b>ألعاب برق</b><span>ألعاب تُبنى من أسئلة درسك</span></span>
-    </a>
-    <nav class="nav">
-      <a href="#adv">المغامرات</a>
-      <a href="#sport">الحركة</a>
-      <a href="#fast">السريعة</a>
-      <a href="maker.html">صانع الألعاب</a>
-      <a class="cta" href="maker.html">اصنع لعبتك</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <section class="hero">
-    <div class="in">
-      <div>
-        <span class="eyebrow">٢٥ لعبة تعليمية · عربية بالكامل</span>
-        <h1>حوّل درسك إلى <em>لعبة</em> يلعبها الصف كله</h1>
-        <p class="lead">
-          اختر لعبة، وأضف أسئلة درسك، واحصل على لعبة جاهزة تُلعب من المتصفح أو تُرفع في المنصة.
-          كل لعبة هنا تعمل الآن بأسئلة تجريبية — جرّبها قبل أن تُجهّز أسئلتك.
-        </p>
-        <div class="btns">
-          <a class="btn primary" href="play.html?game=arc_race">جرّب لعبة الآن</a>
-          <a class="btn ghost" href="maker.html">اصنع لعبتك من أسئلتك</a>
-        </div>
-        <div class="trust">
-          <span>بلا حساب</span><span>·</span><span>بلا تثبيت</span><span>·</span>
-          <span>يعمل على ويندوز ٧ وكروم ١٠٩</span><span>·</span><span>بلا إنترنت بعد التحميل</span>
-        </div>
-      </div>
-      <div class="art">
-        <a class="frame f1" href="play.html?game=arc_race"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:0% 50%;"></span></a>
-        <a class="frame f2" href="play.html?game=arc_dates"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:75% 75%;"></span></a>
-        <a class="frame f3" href="play.html?game=treasure"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:0% 0%;"></span></a>
-        <span class="tag t1">جرّبها الآن</span>
-        <span class="tag t2">أسئلة تجريبية جاهزة</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="stats">
-    <div class="stat"><b>٢٥</b><span>لعبة تعليمية</span></div>
-    <div class="stat"><b>٤</b><span>عوالم مختلفة</span></div>
-    <div class="stat"><b>فردي</b><span>وجماعي</span></div>
-    <div class="stat"><b>ملف واحد</b><span>يعمل بلا إنترنت</span></div>
-  </div>
-
-  <section class="sec">
-    <div class="sec-head"><span class="dot"></span><h2>الأكثر جرأة</h2>
-      <span class="count">جرّبها أولاً</span></div>
-    <div class="grid feature">
-<a class="gcard " href="play.html?game=arc_race"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:0% 50%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><path d="M3 15 h18 v3 h-18 z" fill="#12294d"/><path d="M6 15 l2-5 h8 l2 5 z" fill="#2a5298"/><circle cx="7.5" cy="18.5" r="2" fill="#333"/><circle cx="16.5" cy="18.5" r="2" fill="#333"/><circle cx="12" cy="11" r="1.4" fill="#ffd22e"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>سباق سيارات 3D</h3><span class="meta"><span class="chip">حركة</span><span class="chip">أسئلة تجريبية</span></span></span></a><a class="gcard " href="play.html?game=arc_dates"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:75% 75%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><path d="M12 21 V11" stroke="#c98a00" stroke-width="2.4"/><path d="M12 11 C8 6, 4 8, 3 10 C7 9, 10 10, 12 11 C12 6, 16 5, 19 6 C16 8, 14 9, 12 11 Z" fill="#1e9e5a"/><circle cx="12" cy="12" r="1.6" fill="#c98a00"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>جني التمر</h3><span class="meta"><span class="chip">رياضة</span><span class="chip">أسئلة تجريبية</span></span></span></a><a class="gcard " href="play.html?game=treasure"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:0% 0%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="#e8f0fb" stroke="#12294d" stroke-width="1.6"/><path d="M7 9 l3 6 M12 8 l4 7" stroke="#9bb4d6" stroke-width="1.4" fill="none"/><path d="M15 10 l3 3 M18 10 l-3 3" stroke="#c98a00" stroke-width="1.8"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>كنز الأجداد</h3><span class="meta"><span class="chip hot">مغامرة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-    </div>
-  </section>
-
-  <section class="sec" id="adv">
-    <div class="sec-head"><span class="dot"></span><h2>مغامرات وقصص</h2>
-      <span class="count">10 ألعاب</span><span class="more">عوالم وقصص تُبنى بالأسئلة</span></div>
-    <div class="grid">
-<a class="gcard" href="play.html?game=treasure"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:0% 0%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="#e8f0fb" stroke="#12294d" stroke-width="1.6"/><path d="M7 9 l3 6 M12 8 l4 7" stroke="#9bb4d6" stroke-width="1.4" fill="none"/><path d="M15 10 l3 3 M18 10 l-3 3" stroke="#c98a00" stroke-width="1.8"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>كنز الأجداد</h3><span class="meta"><span class="chip hot">مغامرة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=escape"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:25% 0%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><rect x="4" y="10" width="16" height="11" rx="2.5" fill="#12294d"/><path d="M8 10 V7.5 a4 4 0 0 1 8 0 V10" fill="none" stroke="#12294d" stroke-width="2"/><circle cx="12" cy="15.5" r="1.7" fill="#ffd22e"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>الهروب من الحصن</h3><span class="meta"><span class="chip hot">مغامرة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=mystery"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:50% 0%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><circle cx="10.5" cy="10.5" r="6" fill="#fff" stroke="#12294d" stroke-width="2"/><path d="M15 15 L21 21" stroke="#12294d" stroke-width="2.6" stroke-linecap="round"/><circle cx="10.5" cy="10.5" r="2.2" fill="#ffd22e"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>لغز مخطوطة مطرح</h3><span class="meta"><span class="chip">لغز</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=map"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:75% 0%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><circle cx="12" cy="12" r="9" fill="#fff" stroke="#12294d" stroke-width="1.8"/><path d="M15.5 8.5 L13.6 13.6 8.5 15.5 10.4 10.4 Z" fill="#c98a00"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>رحلة محافظات عُمان</h3><span class="meta"><span class="chip">خرائط</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_treasure"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:100% 0%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="#e8f0fb" stroke="#12294d" stroke-width="1.6"/><path d="M7 9 l3 6 M12 8 l4 7" stroke="#9bb4d6" stroke-width="1.4" fill="none"/><path d="M15 10 l3 3 M18 10 l-3 3" stroke="#c98a00" stroke-width="1.8"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>البحث عن الكنز</h3><span class="meta"><span class="chip hot">مغامرة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_pirate_oman"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:0% 25%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><circle cx="12" cy="12" r="9" fill="#fff" stroke="#12294d" stroke-width="1.8"/><path d="M15.5 8.5 L13.6 13.6 8.5 15.5 10.4 10.4 Z" fill="#c98a00"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>كنز القراصنة: عُمان</h3><span class="meta"><span class="chip hot">مغامرة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_pirate_pal"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:25% 25%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><circle cx="12" cy="12" r="9" fill="#fff" stroke="#12294d" stroke-width="1.8"/><path d="M15.5 8.5 L13.6 13.6 8.5 15.5 10.4 10.4 Z" fill="#c98a00"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>كنز القراصنة: فلسطين</h3><span class="meta"><span class="chip hot">مغامرة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_pirate_arab"><span class="shot" style="background-image:url(img/opera.jpg);background-size:cover;background-position:center;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><circle cx="12" cy="12" r="9" fill="#fff" stroke="#12294d" stroke-width="1.8"/><path d="M15.5 8.5 L13.6 13.6 8.5 15.5 10.4 10.4 Z" fill="#c98a00"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>كنز القراصنة: العواصم العربية</h3><span class="meta"><span class="chip hot">مغامرة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_story"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:75% 25%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><path d="M4 17 h16 l1.5-8-5 3-4.5-6-4.5 6-5-3 z" fill="#ffd22e" stroke="#12294d" stroke-width="1.4"/><rect x="4" y="17.5" width="16" height="3" rx="1" fill="#12294d"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>حكاية الأميرة والقصر</h3><span class="meta"><span class="chip hot">قصة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_rescue"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:100% 25%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="#12294d" stroke-width="2"/><path d="M8 3 V21 M12 3 V21 M16 3 V21" stroke="#12294d" stroke-width="1.3"/><circle cx="12" cy="12" r="2" fill="#ffd22e"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>أنقذ الشخصية</h3><span class="meta"><span class="chip hot">مغامرة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-    </div>
-  </section>
-  <section class="sec" id="sport">
-    <div class="sec-head"><span class="dot"></span><h2>حركة ورياضة</h2>
-      <span class="count">9 ألعاب</span><span class="more">ألعاب تُلعب بالحركة والتصويب</span></div>
-    <div class="grid">
-<a class="gcard" href="play.html?game=arc_race"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:0% 50%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><path d="M3 15 h18 v3 h-18 z" fill="#12294d"/><path d="M6 15 l2-5 h8 l2 5 z" fill="#2a5298"/><circle cx="7.5" cy="18.5" r="2" fill="#333"/><circle cx="16.5" cy="18.5" r="2" fill="#333"/><circle cx="12" cy="11" r="1.4" fill="#ffd22e"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>سباق سيارات 3D</h3><span class="meta"><span class="chip">حركة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_plane"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:25% 50%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><path d="M12 2 L14 11 L22 14 L14 15 L12 22 L10 15 L2 14 L10 11 Z" fill="#12294d"/><circle cx="12" cy="12" r="1.6" fill="#ffd22e"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>معركة الطائرات</h3><span class="meta"><span class="chip">حركة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_tank"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:50% 50%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><rect x="3" y="13" width="15" height="5" rx="1.5" fill="#12294d"/><rect x="6" y="9" width="8" height="4" rx="1.5" fill="#2a5298"/><path d="M14 10 h7" stroke="#12294d" stroke-width="2.2"/><circle cx="6" cy="19" r="1.8" fill="#333"/><circle cx="11" cy="19" r="1.8" fill="#333"/><circle cx="16" cy="19" r="1.8" fill="#333"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>ساحة الدبابات</h3><span class="meta"><span class="chip">حركة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_tug"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:75% 50%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><path d="M3 17 C7 8, 17 8, 21 17" fill="none" stroke="#c98a00" stroke-width="2.4" stroke-linecap="round"/><circle cx="3" cy="17" r="2" fill="#12294d"/><circle cx="21" cy="17" r="2" fill="#12294d"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>شد الحبل</h3><span class="meta"><span class="chip">رياضة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_penalty"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:100% 50%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><circle cx="12" cy="12" r="9" fill="#fff" stroke="#12294d" stroke-width="1.8"/><path d="M12 7 l4 3 -1.5 4.5 h-5 L8 10 z" fill="#12294d"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>ركلات الترجيح</h3><span class="meta"><span class="chip">رياضة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_bowl"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:0% 75%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><path d="M12 3 a4 4 0 0 1 4 4 c0 3-1.5 4-1.5 6 h-5 C9.5 11 8 10 8 7 a4 4 0 0 1 4-4z" fill="#fff" stroke="#12294d" stroke-width="1.7"/><path d="M9.5 13 h5 l0.8 8 h-6.6 z" fill="#12294d"/><path d="M10 5 h4" stroke="#c98a00" stroke-width="1.6"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>البولينج</h3><span class="meta"><span class="chip">رياضة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_basket"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:25% 75%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><circle cx="12" cy="12" r="9" fill="#c98a00" stroke="#12294d" stroke-width="1.6"/><path d="M3 12 h18 M12 3 v18 M6 6 a12 12 0 0 0 0 12 M18 6 a12 12 0 0 1 0 12" stroke="#12294d" stroke-width="1.2" fill="none"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>كرة السلة</h3><span class="meta"><span class="chip">رياضة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_tower"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:50% 75%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><rect x="5" y="15" width="14" height="4" fill="#12294d"/><rect x="7" y="10" width="10" height="4" fill="#2a5298"/><rect x="9" y="5" width="6" height="4" fill="#ffd22e"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>بناء البرج</h3><span class="meta"><span class="chip">رياضة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_dates"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:75% 75%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><path d="M12 21 V11" stroke="#c98a00" stroke-width="2.4"/><path d="M12 11 C8 6, 4 8, 3 10 C7 9, 10 10, 12 11 C12 6, 16 5, 19 6 C16 8, 14 9, 12 11 Z" fill="#1e9e5a"/><circle cx="12" cy="12" r="1.6" fill="#c98a00"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>جني التمر</h3><span class="meta"><span class="chip">رياضة</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-    </div>
-  </section>
-  <section class="sec" id="fast">
-    <div class="sec-head"><span class="dot"></span><h2>ألعاب سريعة</h2>
-      <span class="count">5 ألعاب</span><span class="more">جولات قصيرة بلا تجهيز</span></div>
-    <div class="grid">
-<a class="gcard" href="play.html?game=tf"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:100% 75%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><circle cx="12" cy="12" r="9" fill="#1e9e5a"/><path d="M7.5 12.5 l3 3 6-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>صح أم خطأ</h3><span class="meta"><span class="chip">سريع</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=cmap"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:0% 100%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><rect x="3" y="3" width="18" height="18" rx="2.5" fill="#fff" stroke="#12294d" stroke-width="1.8"/><path d="M9 3 V21 M15 3 V21 M3 9 H21 M3 15 H21" stroke="#12294d" stroke-width="1.2"/><rect x="3.6" y="3.6" width="4.8" height="4.8" fill="#ffd22e"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>خريطة المفاهيم</h3><span class="meta"><span class="chip">سريع</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=race"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:25% 100%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><path d="M12 2 c4 3 5 7 5 11 l-5 4 -5-4 c0-4 1-8 5-11z" fill="#12294d"/><circle cx="12" cy="10" r="2" fill="#ffd22e"/><path d="M9 17 l-2 5 4-2 M15 17 l2 5 -4-2" fill="#c98a00"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>سباق ضد الروبوت</h3><span class="meta"><span class="chip">سريع</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=hang"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:50% 100%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><rect x="3" y="4" width="18" height="16" rx="3" fill="#fff" stroke="#12294d" stroke-width="1.8"/><path d="M8 16 L12 8 L16 16 M9.6 13.5 h4.8" stroke="#12294d" stroke-width="1.9" fill="none"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>خمّن الكلمة</h3><span class="meta"><span class="chip">سريع</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-<a class="gcard" href="play.html?game=arc_board"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:75% 100%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><rect x="3" y="3" width="8" height="8" rx="2" fill="#ffd22e"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#2a5298"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#2a5298"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#ffd22e"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>لوحة الأرقام</h3><span class="meta"><span class="chip">سريع</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-    </div>
-  </section>
-  <section class="sec" id="group">
-    <div class="sec-head"><span class="dot"></span><h2>وضع جماعي</h2>
-      <span class="count">1 ألعاب</span><span class="more">للصف كله: فريقان ولوحة نقاط</span></div>
-    <div class="grid">
-<a class="gcard" href="play.html?game=teams"><span class="shot" style="background-image:url(img/cards-sprite.jpg);background-size:500% 500%;background-position:100% 100%;"></span><span class="emblem"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" ><path d="M4 3 l7 7 -2 2 -7-7 z" fill="#12294d"/><path d="M20 3 l-7 7 2 2 7-7 z" fill="#2a5298"/><path d="M7 15 l4 4 M17 15 l-4 4" stroke="#c98a00" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="playbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#17223c"/></svg></span><span class="cap"><h3>تحدي الفريقين</h3><span class="meta"><span class="chip team">جماعي</span><span class="chip">أسئلة تجريبية</span></span></span></a>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><span class="dot"></span><h2>ألعاب بسيطة تعمل فوراً</h2>
-      <span class="count">١٢ لعبة</span><span class="more">بلا إعداد</span></div>
-    <div class="mini-grid">
-    <a class="mini" href="cards.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>بطاقات الوميض</a>
-    <a class="mini" href="match.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>المطابقة</a>
-    <a class="mini" href="quiz.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>تحدي السرعة</a>
-    <a class="mini" href="wheel.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>عجلة الحظ</a>
-    <a class="mini" href="plane.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>طائرة الإجابات</a>
-    <a class="mini" href="race.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>سباق الأسئلة</a>
-    <a class="mini" href="flip.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>اقلب وطابق</a>
-    <a class="mini" href="cups.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>اختر كوباً</a>
-    <a class="mini" href="drag.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>اسحب وأفلت</a>
-    <a class="mini" href="whack.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>اضرب الجواب</a>
-    <a class="mini" href="balloon.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>فرقعة البالونات</a>
-    <a class="mini" href="truefalse.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#9fc0ff"/></svg></span>صح أم خطأ</a>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><span class="dot"></span><h2>كيف تصير لعبتك</h2></div>
-    <div class="steps3">
-      <div class="stepbox"><div class="n">١</div><h3>أسئلتك</h3>
-        <p>ألصق أسئلة الدرس، أو ولّدها بالذكاء الاصطناعي، أو استورد ملف أسئلة من الأداة.</p></div>
-      <div class="stepbox"><div class="n">٢</div><h3>اختر اللعبة</h3>
-        <p>٢٥ لعبة أمامك. عاين اللعبة بأسئلتك نفسها داخل الصفحة قبل التنزيل.</p></div>
-      <div class="stepbox"><div class="n">٣</div><h3>نزّل وارفع</h3>
-        <p>حزمة تُرفع في المنصة كما هي، أو ملف واحد يعمل بلا إنترنت. وخطوات الرفع مكتوبة بالعربية.</p></div>
-    </div>
-  </section>
-
-  <div class="cta-band">
+<div class="wrap">
+  <header>
+    <div class="bolt">⚡</div>
     <div>
-      <h2>جاهز لتجربة لعبتك الأولى؟</h2>
-      <p>أسئلة درسك ← لعبة تُلعب في الحصة نفسها. كل شيء في متصفحك، بلا حساب وبلا خادم.</p>
+      <h1>ألعاب برق — المكتبة الموحّدة</h1>
+      <small>كل ألعاب الحزم في مكان واحد، بلا إنترنت، وبأسئلة درسك</small>
     </div>
-    <div class="btns">
-      <a class="btn primary" href="maker.html">افتح صانع الألعاب</a>
-      <a class="btn ghost" href="play.html?game=arc_race">شاهد لعبة أولاً</a>
-    </div>
+  </header>
+
+  <div class="bar">
+    <label for="lessonSel">أسئلة الدرس</label>
+    <select id="lessonSel" title="اختر درسًا محفوظًا لتفتح به أي لعبة"></select>
+    <input class="search" id="q" type="search" placeholder="ابحث باسم اللعبة أو الآلية…">
+    <select id="packSel" title="تصفية بالحزمة"></select>
+    <span class="count" id="count"></span>
   </div>
 
-  <footer class="foot">
-    <span>برق — ألعاب تعليمية تُبنى من أسئلة الدرس.</span>
-    <span>·</span><a href="maker.html">صانع الألعاب</a>
-    <span>·</span><a href="privacy/index.html">الخصوصية</a>
-  </footer>
-</main>
+  <div class="chips" id="lessonChips"></div>
 
+  <div class="grid" id="grid"></div>
+  <div class="pager">
+    <button id="prev" type="button">السابق</button>
+    <span id="pageInfo" class="lesson-hint"></span>
+    <button id="next" type="button">التالي</button>
+  </div>
+
+  <p class="note">كل لعبة تُفتح من محرّك حزمتها كما هو. وأسئلة الدرس تُمرَّر للجلسة فقط ولا تُحفظ فوق بنك جهازك. الألعاب القديمة محذوفة، ولا يُعرض للعبة الواحدة أكثر من بطاقة.</p>
+</div>
+<script src="icons.js"></script>
+<script src="library-data.js"></script>
+<script src="bank.js"></script>
 </body>
 </html>

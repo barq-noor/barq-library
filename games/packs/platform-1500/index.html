@@ -1,0 +1,1418 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f59e0b">
+<meta name="description" content="منصة ألعاب برق التعليمية: 1500 لعبة بأسئلة درسك، تصفح بالبلد والمرحلة والصف والمادة والدرس، معالج أسئلة بالذكاء الاصطناعي، وضع فردي وجماعي، وتصدير PWA وأندرويد وSCORM وHTML5 من داخل الموقع.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="ألعاب برق التعليمية">
+<meta property="og:title" content="منصة ألعاب برق التعليمية — 1500 لعبة بأسئلة درسك">
+<meta property="og:description" content="اختر البلد والمرحلة والصف والمادة والدرس، جهّز الأسئلة بالذكاء الاصطناعي أو اللصق أو كتاب المدرسة، والعب فورًا فرديًا أو جماعيًا في الفصل.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="منصة ألعاب برق التعليمية — 1500 لعبة">
+<meta name="twitter:description" content="ألعاب تعليمية عربية بأسئلة درسك: دروس جاهزة بالمنهج، تعلّم تكيّفي، واجهة فصل، وتصدير تطبيق PWA وأندرويد وSCORM.">
+<link rel="icon" href="data:,">
+<title>منصة ألعاب برق التعليمية — 1500 لعبة</title>
+<style>
+:root{
+  --bg:#070b1f; --bg2:#0d1433; --panel:rgba(255,255,255,.06); --panel2:rgba(255,255,255,.1);
+  --line:rgba(255,255,255,.14); --text:#f8fafc; --muted:#b8c2e8; --amber:#fbbf24; --amber2:#f59e0b;
+  --cyan:#22d3ee; --pink:#f472b6; --green:#34d399; --red:#fb7185; --radius:18px;
+  --shadow:0 18px 45px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1100px 520px at 85% -10%,rgba(245,158,11,.22),transparent 60%),
+  radial-gradient(900px 520px at 8% 0%,rgba(34,211,238,.18),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+  color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button,select,input:not([type=checkbox],[type=radio]){min-height:2.6rem}
+a{color:var(--cyan)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 56px}
+header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+  background:rgba(7,11,31,.82);border-bottom:1px solid var(--line)}
+.topin{max-width:1280px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem}
+.brand .bolt{width:40px;height:40px;display:grid;place-items:center;font-size:1.5rem;border-radius:12px;
+  background:linear-gradient(135deg,var(--amber),var(--amber2));color:#451a03;box-shadow:0 6px 20px rgba(245,158,11,.45)}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
+nav.main{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+nav.main button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700}
+nav.main button.on{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#451a03;border-color:transparent}
+nav.main button:hover{border-color:var(--amber)}
+#scormChip{display:none;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.5);color:#a7f3d0;
+  border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700}
+.hero{padding:34px 0 8px;text-align:center}
+.hero h1{margin:0;font-size:clamp(1.9rem,5.4vw,3.4rem);font-weight:900;line-height:1.25}
+.hero h1 .grad{background:linear-gradient(90deg,var(--amber),var(--pink),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:820px;margin:12px auto 0;color:var(--muted);font-size:1.05rem}
+.formula{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:18px;
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:800}
+.formula b{color:var(--amber);font-size:1.25rem}
+.formula .op{color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:var(--amber)}
+.stat span{color:var(--muted);font-size:.9rem}
+.toolbar{position:sticky;top:64px;z-index:30;background:rgba(10,15,40,.92);backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:18px 0;box-shadow:var(--shadow)}
+.toolbar .row{display:flex;gap:10px;flex-wrap:wrap}
+.toolbar .row+.row{margin-top:10px}
+.searchbox{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);
+  border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.searchbox input{flex:1;background:none;border:0;outline:0;padding:10px 0;color:var(--text)}
+select,input[type=text],textarea{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.btn{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#451a03;border:0;border-radius:12px;
+  padding:10px 20px;font-weight:900;box-shadow:0 8px 22px rgba(245,158,11,.35)}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.cyan{background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;box-shadow:0 8px 22px rgba(37,99,235,.35)}
+.btn.danger{background:linear-gradient(135deg,#e11d48,#9f1239);color:#fff;box-shadow:none}
+.btn.small{padding:7px 14px;font-size:.9rem;min-height:2.4rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;min-height:2.6rem}
+.chip.on{background:var(--cyan);color:#083344;border-color:transparent}
+#resultCount{color:var(--muted);font-weight:700;margin-inline-start:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--amber)}
+.card .art{height:118px;position:relative;display:grid;place-items:center;overflow:hidden}
+.card .art .big{font-size:3.4rem;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));z-index:2}
+.card .art .scene{position:absolute;inset:auto 0 4px;display:flex;justify-content:space-between;padding:0 12px;
+  font-size:1.25rem;opacity:.85}
+.card .art .wid{position:absolute;top:8px;inset-inline-start:10px;background:rgba(0,0,0,.45);border-radius:999px;
+  padding:2px 10px;font-size:.72rem;font-weight:700;z-index:3}
+.favbtn{position:absolute;top:6px;inset-inline-end:8px;z-index:3;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(0,0,0,.45);font-size:1.1rem;color:#fff}
+.favbtn.on{color:var(--pink);border-color:var(--pink)}
+.card .body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{margin:0;font-size:1.06rem;line-height:1.4}
+.card .meta{color:var(--muted);font-size:.84rem}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:.74rem;font-weight:800;border-radius:999px;padding:3px 10px;background:rgba(34,211,238,.14);
+  border:1px solid rgba(34,211,238,.4);color:#a5f3fc}
+.badge.diff1{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.45);color:#a7f3d0}
+.badge.diff2{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.45);color:#fde68a}
+.badge.diff3{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.45);color:#fecdd3}
+.badge.cls{background:rgba(244,114,182,.14);border-color:rgba(244,114,182,.45);color:#fbcfe8}
+.card .play{margin-top:auto;width:100%}
+.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin:26px 0 4px;flex-wrap:wrap}
+.pager span{font-weight:800;color:var(--muted)}
+.empty{text-align:center;padding:52px 18px;color:var(--muted);background:var(--panel);
+  border:1px dashed var(--line);border-radius:var(--radius);grid-column:1/-1}
+.empty .big{font-size:2.6rem;display:block;margin-bottom:8px}
+section.view{display:none}
+section.view.on{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:18px 0}
+.panel h2{margin:0 0 6px;font-size:1.35rem}
+.panel h3{margin:20px 0 8px}
+.muted{color:var(--muted)}
+.gamehead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:20px 0 4px}
+.gamehead h2{margin:0;font-size:clamp(1.4rem,3.6vw,2.1rem)}
+.gamehead .sp{flex:1}
+.setupgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.field label{display:block;font-weight:800;margin-bottom:6px}
+.field input,.field select{width:100%}
+.seg{display:flex;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;background:none;border:0;color:inherit;text-align:center;padding:11px 6px;cursor:pointer;font-weight:800;min-height:2.8rem}
+.seg button.on{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#451a03}
+.howto{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.howto div{flex:1 1 200px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.howto b{color:var(--amber)}
+#hud{display:none;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(0,0,0,.4);
+  border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0 10px}
+#hud.on{display:flex}
+#hud .score{font-size:1.35rem;font-weight:900;color:var(--amber)}
+#hud .team{color:#fff;align-items:center;font-weight:900;border-radius:10px;padding:5px 12px;background:var(--panel2)}
+#hud .team.turn{outline:2px solid var(--amber)}
+.pips{display:flex;gap:5px;align-items:center}
+.pip{width:15px;height:15px;border-radius:50%;border:2px solid var(--muted);display:inline-block}
+.pip.done{background:var(--green);border-color:var(--green)}
+.pip.bad{background:var(--red);border-color:var(--red)}
+#progWrap{flex:1 1 140px;height:12px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+#progBar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--amber));transition:width .25s}
+.stage{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);background:#000}
+canvas#cv{display:block;width:100%;aspect-ratio:16/9;touch-action:none}
+#msgBar{position:absolute;top:46px;inset-inline:0;text-align:center;font-weight:900;font-size:clamp(1rem,3vw,1.5rem);
+  text-shadow:0 2px 12px #000;pointer-events:none;padding:0 12px}
+.touch{display:none;gap:10px;justify-content:space-between;margin-top:12px}
+.touch.on{display:flex}
+.touch .pad{display:flex;gap:10px}
+.tbtn{width:62px;height:62px;border-radius:18px;border:1px solid var(--line);background:var(--panel2);
+  font-size:1.5rem;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none}
+.tbtn:active{background:var(--amber);color:#451a03}
+.tbtn.act{width:auto;padding:0 22px;font-size:1.08rem;white-space:nowrap;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#451a03}
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:16px;
+  background:rgba(3,6,20,.78);backdrop-filter:blur(6px)}
+.modal.on{display:grid}
+.modal .box{background:linear-gradient(180deg,#141c45,#0b1130);border:1px solid var(--line);border-radius:22px;
+  max-width:640px;width:100%;max-height:92dvh;overflow:auto;padding:24px;box-shadow:var(--shadow)}
+.modal h2{margin:0 0 4px}
+#qTeam{display:none;text-align:center;font-weight:900;font-size:1.15rem;border-radius:12px;padding:9px;margin-bottom:12px;
+  background:linear-gradient(135deg,rgba(251,191,36,.25),rgba(244,114,182,.25));border:1px solid var(--amber)}
+#qTimerWrap{display:none;height:12px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-bottom:14px}
+#qTimerBar{height:100%;background:linear-gradient(90deg,var(--green),var(--amber),var(--red));width:100%}
+#qQuestion{font-size:1.35rem;font-weight:900;margin:10px 0 16px;line-height:1.6}
+.choices{display:grid;gap:10px}
+.choice{text-align:start;background:var(--panel2);border:2px solid var(--line);border-radius:14px;
+  padding:13px 16px;font-weight:800;font-size:1.05rem;min-height:3.2rem}
+.choice:hover{border-color:var(--cyan)}
+.choice .ltr{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:rgba(34,211,238,.2);margin-inline-end:9px;font-size:.9rem}
+.choice.right{background:rgba(52,211,153,.25);border-color:var(--green)}
+.choice.wrong{background:rgba(251,113,133,.25);border-color:var(--red)}
+.choice:disabled{opacity:.92;cursor:default}
+#qFeedback{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;font-weight:700}
+#qFeedback.good{display:block;background:rgba(52,211,153,.16);border:1px solid var(--green)}
+#qFeedback.bad{display:block;background:rgba(251,113,133,.16);border:1px solid var(--red)}
+.modal .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.modal .actions .btn{flex:1}
+#cardImg{width:100%;border-radius:14px;border:1px solid var(--line);margin-top:12px;display:none}
+.finishStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:14px}
+.finishStats div{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.finishStats b{display:block;font-size:1.4rem;color:var(--amber)}
+.winner{text-align:center;font-size:1.5rem;font-weight:900;margin:12px 0}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start}
+th{color:var(--amber)}
+.qlist{display:grid;gap:10px;margin-top:12px}
+.qitem{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+  display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.qitem .grow{flex:1 1 260px}
+.qitem .ans{color:#a7f3d0;font-weight:800}
+textarea{width:100%;min-height:150px;resize:vertical;line-height:1.7}
+textarea.prompt{min-height:120px}
+.errlist{background:rgba(251,113,133,.13);border:1px solid var(--red);border-radius:12px;padding:12px 16px;margin-top:12px;display:none}
+.oklist{background:rgba(52,211,153,.13);border:1px solid var(--green);border-radius:12px;padding:12px 16px;margin-top:12px;display:none}
+code{background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:6px;padding:1px 7px;direction:ltr;display:inline-block}
+#toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  inset-inline:0;margin:auto;width:fit-content;max-width:92vw;z-index:120;background:#111a42;color:#fff;
+  border:1px solid var(--amber);border-radius:999px;padding:11px 22px;font-weight:800;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
+#toast.on{opacity:1}
+footer{color:var(--muted);text-align:center;padding:26px 10px 8px;font-size:.92rem}
+body.embed header.top,body.embed footer{display:none}
+body.embed .toolbar{top:8px}
+@media(max-width:640px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
+  .card .art{height:92px}.card .art .big{font-size:2.6rem}
+  .toolbar{top:56px;padding:11px}
+  nav.main{margin-inline-start:0}
+  .brand small{display:none}
+  .tbtn{width:56px;height:56px}
+  .modal .box{padding:18px}
+  th:nth-child(5),td:nth-child(5){display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ===== إضافات: ذكاء اصطناعي، تحليلات، فصل، إتاحة ===== */
+input[type=password],input[type=number],input[type=url],input[type=datetime-local],input[type=date]{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
+.field textarea{width:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabbtn{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:800;min-height:2.6rem}
+.tabbtn.on{background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;border-color:transparent}
+.tabpane{display:none}.tabpane.on{display:block}
+.note{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.55);border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.8}
+.note.blue{background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.5)}
+.draft{background:rgba(0,0,0,.3);border:1px solid var(--cyan);border-radius:14px;padding:14px;margin:12px 0}
+.draft h4{margin:0 0 8px;color:var(--cyan)}
+.draft .setupgrid{margin-top:8px}
+.bar-row{display:grid;grid-template-columns:minmax(110px,1fr) 2fr auto;gap:10px;align-items:center;margin:8px 0}
+.bar-track{height:16px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:99px}
+.bar-fill.low{background:linear-gradient(90deg,var(--red),var(--amber))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.guide{display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:14px 0}
+.guide .face{flex:0 0 auto;width:64px;height:64px}
+.guide .speech{font-weight:700;line-height:1.7}
+.guide .speech b{color:var(--amber)}
+.badges-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.achv{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;background:var(--panel);opacity:.45}
+.achv.on{opacity:1;border-color:var(--amber);background:rgba(251,191,36,.16);color:#fde68a}
+.xp-track{height:14px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:8px}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--pink))}
+#sessionBanner{display:none;background:linear-gradient(135deg,rgba(6,182,212,.25),rgba(37,99,235,.25));border:1px solid var(--cyan);border-radius:14px;padding:14px 18px;margin:16px 0;font-weight:800;line-height:1.8}
+.bracket{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.match{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:14px}
+.match .vs{text-align:center;color:var(--muted);font-weight:900;margin:4px 0}
+.match .team-line{display:flex;justify-content:space-between;gap:8px;font-weight:800;padding:6px 0}
+.match .winner-line{color:#a7f3d0}
+.iconbtn{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;min-height:2.6rem}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden;display:none}
+#confetti i{position:absolute;top:-4vh;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+body.hc{--bg:#000;--bg2:#000;--panel:#111;--panel2:#1c1c1c;--line:#fff;--text:#fff;--muted:#e8e8e8;--amber:#ffd600;--cyan:#00e5ff;--pink:#ff80ab;--green:#69f0ae;--red:#ff8a80}
+body.hc .card,body.hc .panel,body.hc .toolbar{background:#0a0a0a}
+body.rm *,body.rm *::before,body.rm *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.setrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.setrow b{font-size:1.02rem}
+.qguide{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.qguide .face{width:52px;height:52px;flex:0 0 auto}
+.qguide .speech{font-weight:700;color:var(--muted)}
+@media(max-width:640px){.bar-row{grid-template-columns:1fr;gap:4px}.guide{flex-direction:row}.draft{padding:11px}}
+@media print{
+  header.top,footer,nav.main,.toolbar,.pager,#toast,.touch,#hud,.modal .actions{display:none!important}
+  body{background:#fff;color:#000}
+  .panel,.card{background:#fff;border-color:#999;color:#000}
+  .muted{color:#333}th{color:#000}
+  section.view{display:none!important}section.view.on{display:block!important}
+}
+
+
+/* ===== إعادة تصميم برق الفاخرة ===== */
+body{background:
+ radial-gradient(1200px 560px at 88% -12%,rgba(245,158,11,.30),transparent 60%),
+ radial-gradient(1000px 560px at 4% -4%,rgba(34,211,238,.24),transparent 60%),
+ radial-gradient(800px 500px at 50% 115%,rgba(244,114,182,.16),transparent 60%),
+ linear-gradient(180deg,#101a4d,var(--bg) 420px)}
+header.top{background:rgba(7,11,31,.88);box-shadow:0 10px 34px rgba(0,0,0,.35)}
+.brand .bolt{border-radius:14px;transform:rotate(-4deg)}
+nav.main button{transition:transform .15s,border-color .15s,background .15s}
+nav.main button:hover{transform:translateY(-1px)}
+.hero{padding:44px 0 10px;position:relative}
+.hero h1{letter-spacing:-.5px;text-shadow:0 6px 34px rgba(0,0,0,.45)}
+.heroStage{position:relative;max-width:980px;margin:26px auto 6px;border:1px solid rgba(251,191,36,.45);
+ border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);
+ background:linear-gradient(150deg,#1e1b6e,#0ea5e9 55%,#f59e0b 130%);min-height:190px}
+.heroStage .sky{position:absolute;inset:0;background:
+ radial-gradient(420px 180px at 18% 18%,rgba(255,255,255,.28),transparent 65%),
+ radial-gradient(520px 220px at 85% 8%,rgba(251,191,36,.4),transparent 65%)}
+.heroStage .ground{position:absolute;inset:auto 0 0;height:52px;background:linear-gradient(180deg,#166534,#052e16);
+ border-top:5px solid #fbbf24}
+.heroStage .actor{position:absolute;font-size:4.6rem;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5));
+ animation:heroFloat 3.6s ease-in-out infinite}
+.heroStage .a1{inset-inline-start:7%;bottom:44px}
+.heroStage .a2{inset-inline-start:38%;bottom:74px;font-size:5.6rem;animation-delay:.5s}
+.heroStage .a3{inset-inline-end:9%;bottom:48px;animation-delay:1s}
+.heroStage .spark{position:absolute;font-size:1.7rem;animation:heroSpark 2.6s ease-in-out infinite}
+@keyframes heroFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+@keyframes heroSpark{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+.heroCtas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.heroCtas .btn{font-size:1.05rem;padding:13px 26px;border-radius:16px}
+.stat{background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.04));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.stat b{font-size:2rem}
+.sectionHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 14px}
+.sectionHead h2{margin:0;font-size:1.55rem}
+.sectionHead .line{flex:1;height:2px;background:linear-gradient(90deg,var(--amber),transparent)}
+.dailyCard{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:1px solid rgba(251,191,36,.6);
+ background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(244,114,182,.12),rgba(34,211,238,.12));
+ border-radius:22px;padding:18px 20px;margin:18px 0;box-shadow:var(--shadow)}
+.dailyCard .big{font-size:3.4rem}
+.card{background:linear-gradient(170deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+ box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.card:hover{transform:translateY(-5px);border-color:var(--amber);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.card .art::before{content:"";position:absolute;inset:0;
+ background:radial-gradient(circle at 22% 18%,rgba(255,255,255,.42),transparent 42%),
+ radial-gradient(circle at 82% 8%,rgba(255,255,255,.26),transparent 38%)}
+.card .art::after{content:"";position:absolute;inset:auto 0 0;height:34px;
+ background:linear-gradient(180deg,transparent,rgba(0,0,0,.42))}
+.card .art .big{font-size:4rem;transition:transform .2s}
+.card:hover .art .big{transform:scale(1.12) rotate(-3deg)}
+.toolbar{border-radius:22px}
+.panel{border-radius:22px;background:linear-gradient(170deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+ box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.btn{border-radius:14px}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:3px solid var(--cyan);outline-offset:2px}
+/* معالج الأسئلة */
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.step{flex:1 1 130px;text-align:center;background:rgba(0,0,0,.3);border:1px solid var(--line);
+ border-radius:16px;padding:11px 8px;font-weight:900;color:var(--muted)}
+.step b{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 5px;border-radius:50%;
+ background:var(--panel2);color:var(--text)}
+.step.on{border-color:var(--amber);color:#fde68a;background:rgba(251,191,36,.14)}
+.step.on b{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#451a03}
+.srcGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.srcCard{text-align:start;background:rgba(0,0,0,.3);border:2px solid var(--line);border-radius:18px;
+ padding:16px;font-weight:800;line-height:1.7;min-height:118px}
+.srcCard .ic{font-size:2rem;display:block}
+.srcCard small{color:var(--muted);font-weight:600}
+.srcCard.on{border-color:var(--amber);background:rgba(251,191,36,.14);box-shadow:0 12px 30px rgba(245,158,11,.25)}
+.wzSummary{background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.5);border-radius:14px;
+ padding:12px 16px;line-height:1.9;font-weight:700}
+/* المشهد القصصي */
+#introOverlay{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:14px;
+ background:rgba(2,4,16,.9);backdrop-filter:blur(8px)}
+#introOverlay.on{display:grid}
+.introBox{width:min(920px,100%);border-radius:26px;overflow:hidden;border:1px solid rgba(251,191,36,.55);
+ box-shadow:0 34px 90px rgba(0,0,0,.65);background:#0b1130}
+.introScene{position:relative;aspect-ratio:16/9;max-height:62dvh;width:100%;overflow:hidden}
+.introScene .layer{position:absolute;inset:0;transition:transform 2.2s ease}
+.introScene .ground{position:absolute;inset:auto 0 0;height:15%}
+.introScene .heroA{position:absolute;bottom:13%;inset-inline-start:8%;font-size:clamp(4rem,13vw,8.5rem);
+ filter:drop-shadow(0 18px 22px rgba(0,0,0,.55));transition:inset-inline-start 2.1s ease,transform 2.1s ease}
+.introScene .foeA{position:absolute;bottom:14%;inset-inline-end:9%;font-size:clamp(3.4rem,10vw,6.5rem);
+ filter:drop-shadow(0 16px 20px rgba(0,0,0,.55));animation:introShake 1.1s ease-in-out infinite}
+.introScene .itemA{position:absolute;top:14%;inset-inline-start:46%;font-size:clamp(2.4rem,7vw,4.4rem);
+ animation:heroSpark 1.8s ease-in-out infinite}
+.introScene .sceneIcons{position:absolute;bottom:16%;inset-inline:0;display:flex;justify-content:space-between;
+ padding:0 5%;font-size:clamp(1.8rem,5vw,3.2rem);opacity:.92}
+.introScene .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.55))}
+@keyframes introShake{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-8px)}}
+.introText{padding:18px 22px 8px;text-align:center}
+.introText h2{margin:0 0 6px;font-size:clamp(1.3rem,3.6vw,2rem)}
+.introText p{margin:0 auto;max-width:720px;color:var(--muted);font-size:1.08rem;line-height:1.9;min-height:3.6em}
+.introBar{height:10px;background:rgba(255,255,255,.13);margin:14px 22px 0;border-radius:99px;overflow:hidden}
+.introBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--amber),var(--pink));
+ transition:width .3s linear}
+.introActions{display:flex;gap:10px;flex-wrap:wrap;padding:16px 22px 20px;align-items:center}
+.introActions .sp{flex:1}
+body.rm .heroStage .actor,body.rm .heroStage .spark,body.rm .introScene .foeA,body.rm .introScene .itemA{animation:none!important}
+@media(max-width:640px){
+ .hero{padding-top:26px}.heroStage{min-height:150px}.heroStage .actor{font-size:3.2rem}
+ .heroStage .a2{font-size:4rem}.sectionHead h2{font-size:1.3rem}
+ .introText p{font-size:1rem}.step{flex-basis:44%}
+}
+@media(min-width:1500px){.wrap,.topin{max-width:1460px}.grid{grid-template-columns:repeat(auto-fill,minmax(262px,1fr))}}
+
+
+/* ===== مركز تصدير التطبيق ===== */
+.exportHero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid rgba(52,211,153,.55);
+ background:linear-gradient(135deg,rgba(52,211,153,.16),rgba(34,211,238,.12),rgba(251,191,36,.14));
+ border-radius:22px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+.exportHero .phone{font-size:4.2rem;filter:drop-shadow(0 14px 20px rgba(0,0,0,.5))}
+.exportGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:16px 0}
+.exportCard{background:linear-gradient(170deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+ border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.3);
+ display:flex;flex-direction:column;gap:10px}
+.exportCard h3{margin:0;font-size:1.3rem}
+.exportCard .bigic{font-size:2.8rem}
+.exportCard ul{margin:4px 0;padding-inline-start:22px;line-height:2;color:var(--muted)}
+.exportCard .btn{margin-top:auto;font-size:1.05rem;padding:14px 20px}
+.iconPick{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.iconOpt{flex:1 1 104px;text-align:center;background:rgba(0,0,0,.3);border:2px solid var(--line);
+ border-radius:18px;padding:14px 8px;font-weight:900;min-height:112px}
+.iconOpt .ic{font-size:2.5rem;display:block;margin-bottom:6px}
+.iconOpt small{color:var(--muted);font-weight:700}
+.iconOpt.on{border-color:var(--amber);background:rgba(251,191,36,.15);box-shadow:0 12px 30px rgba(245,158,11,.25)}
+#appIconPreview{width:112px;height:112px;border-radius:26px;border:1px solid var(--line);
+ box-shadow:0 16px 36px rgba(0,0,0,.45);background:#0b1130}
+.colorRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.colorRow input[type=color]{width:64px;height:48px;border:1px solid var(--line);border-radius:12px;
+ background:rgba(0,0,0,.35);padding:4px;cursor:pointer}
+.swatch{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatch.on{border-color:#fff;outline:3px solid var(--cyan)}
+.fileList{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;
+ padding:12px 16px;line-height:2;font-weight:700}
+.fileList code{margin-inline-end:6px}
+.installSteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.installSteps .stepBox{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:18px;padding:16px;line-height:1.9}
+.installSteps h4{margin:0 0 8px;font-size:1.08rem}
+.installSteps ol{margin:0;padding-inline-start:22px;color:var(--muted)}
+#installNavBtn{display:none;background:linear-gradient(135deg,#059669,#34d399);color:#022c22;border-color:transparent}
+#installNavBtn.show{display:inline-block}
+@media(max-width:640px){.exportHero .phone{font-size:3rem}#appIconPreview{width:88px;height:88px}}
+
+/* ===== دروس جاهزة، واجهة فصل، خصوصية ===== */
+.crumb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:900;color:var(--muted);margin:12px 0}
+.crumb b{color:#fde68a;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.5);
+ border-radius:999px;padding:5px 14px}
+.crumb .sep{color:var(--cyan)}
+.lessonCard .playRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.lessonCard .playRow .btn{flex:1;min-width:104px}
+.hubGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.hubCard{background:linear-gradient(170deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+ border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.3);
+ display:flex;flex-direction:column;gap:9px}
+.hubCard h3{margin:0}.hubCard .bigic{font-size:2.6rem}
+.hubCard .btn{margin-top:auto}
+.privacyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.privacyCard{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:18px;padding:18px;line-height:1.9}
+.privacyCard h3{margin:0 0 8px}
+.leaderRow{display:flex;gap:12px;align-items:center;padding:11px 14px;border:1px solid var(--line);
+ border-radius:14px;background:rgba(0,0,0,.3);margin:8px 0;flex-wrap:wrap}
+.leaderRow .rank{font-size:1.5rem;min-width:44px;text-align:center}
+.leaderRow .pts{margin-inline-start:auto;font-weight:900;color:var(--amber);font-size:1.15rem}
+
+
+/* ===== فرصة يلعب: لعب حر، قوى، أحداث، صيغ أسئلة، خريطة تقدم ===== */
+.card .playRow{display:flex;gap:8px;margin-top:auto}
+.card .playRow .btn{flex:1}
+.card .playRow .freeBtn{flex:0 1 auto}
+#hudFreeBadge{display:none;background:linear-gradient(135deg,#059669,#34d399);color:#022c22;
+ border-radius:999px;padding:6px 14px;font-weight:900}
+#hudFreeBadge.on{display:inline-block}
+.powerBtn{background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+ padding:7px 13px;font-weight:900;min-height:2.5rem}
+.powerBtn:disabled{opacity:.38;cursor:not-allowed}
+.powerBtn:not(:disabled){border-color:var(--amber)}
+#hudChallenge{font-weight:900;color:#a5f3fc}
+.worldMap{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.worldNode{width:52px;height:52px;border-radius:16px;border:1px solid var(--line);
+ background:rgba(0,0,0,.32);font-size:1.45rem;display:grid;place-items:center;padding:0}
+.worldNode.locked{opacity:.38;filter:grayscale(1)}
+.worldNode.current{border-color:var(--amber);box-shadow:0 0 0 3px rgba(251,191,36,.35)}
+.matchGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.matchCol{display:grid;gap:9px;align-content:start}
+.matchBtn{text-align:start;background:var(--panel2);border:2px solid var(--line);
+ border-radius:14px;padding:12px 14px;font-weight:800;min-height:3.4rem;line-height:1.6}
+.matchBtn.sel{border-color:var(--cyan);background:rgba(34,211,238,.18)}
+.matchBtn.done{border-color:var(--green);background:rgba(52,211,153,.2);opacity:.75}
+.matchBtn.bad{border-color:var(--red);background:rgba(251,113,133,.2)}
+.orderSeq{min-height:3.2rem;border:2px dashed var(--line);border-radius:14px;
+ padding:12px 16px;font-weight:900;font-size:1.15rem;margin-bottom:12px;line-height:1.9}
+.orderTokens{display:flex;gap:9px;flex-wrap:wrap}
+.orderToken{background:var(--panel2);border:2px solid var(--line);border-radius:999px;
+ padding:10px 20px;font-weight:900;font-size:1.1rem;min-height:3rem}
+.orderToken:disabled{opacity:.3}
+.qFormatBadge{display:inline-block;background:rgba(167,139,250,.2);border:1px solid #a78bfa;
+ color:#ddd6fe;border-radius:999px;padding:3px 13px;font-weight:900;font-size:.85rem;margin-bottom:8px}
+@media(max-width:640px){.matchGrid{grid-template-columns:1fr}.worldNode{width:44px;height:44px}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="brand"><span class="bolt" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z" fill="#451a03"/></svg></span><span>ألعاب برق<small>منصة تعليمية عربية — أسئلة درسك في كل لعبة</small></span></div>
+    <span id="scormChip">🎓 متصل بسجل درجات LMS</span>
+    <nav class="main" aria-label="التنقل الرئيسي">
+      <button data-view="home" class="on">🎮 الكتالوج</button>
+      <button data-view="lessons">📚 دروس جاهزة</button>
+      <button data-view="wizard">🧙 معالج الأسئلة</button>
+      <button data-view="teacher">👩‍🏫 وضع المعلم</button>
+      <button data-view="results">🏆 سجل النتائج</button>
+      <button data-view="analytics">📊 تحليلات المعلم</button>
+      <button data-view="classroom">🏫 واجهة الفصل</button>
+      <button data-view="class">👥 الفصل والبطولات</button>
+      <button data-view="export">📤 تصدير التطبيق</button>
+      <button data-view="privacy">🔒 الخصوصية</button>
+      <button id="installNavBtn">📲 تثبيت التطبيق</button>
+      <button id="navRandom">🎲 لعبة عشوائية</button>
+      <button class="iconbtn" id="soundBtn" aria-label="تشغيل أو كتم المؤثرات الصوتية">🔊 الصوت</button>
+      <button class="iconbtn" id="musicBtn" aria-label="تشغيل أو إيقاف الموسيقى">🎵 الموسيقى</button>
+      <button class="iconbtn" id="a11yBtn" aria-label="إعدادات الإتاحة">♿ إتاحة</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div id="sessionBanner" role="status"></div>
+<!-- ============ HOME / CATALOG ============ -->
+<section id="view-home" class="view on">
+  <div class="hero">
+    <h1>1500 لعبة تعليمية <span class="grad">بأسئلة درسك</span></h1>
+    <p>منصة «ألعاب برق» الخاصة: اختر اللعبة والبلد والمرحلة والصف والدرس، وجهّز الأسئلة بالذكاء الاصطناعي أو اللصق أو البرومبت أو كتاب المدرسة، ثم العب فورًا. في قلب كل لعبة 6 بوابات أسئلة من بنك واحد يحرّره المعلم، وتبدأ بمشهد قصصي متحرك يشرح مهمتها. الإجابة الصحيحة <b>+150 نقطة</b> ودفعة قوة، وعند الخطأ <b>فرصة ثانية بتلميح</b> (+75 إن أصبت، وخصم مخفف −35 إن أخطأت مجددًا) قابلة للضبط من المعلم، أو العب حرًا تجريبيًا بلا أسئلة.</p>
+    <div class="formula" aria-label="طريقة توليد الـ1500 لعبة">
+      <span><b>60</b> آلية لعب</span><span class="op">×</span>
+      <span><b>25</b> عالمًا بصريًا</span><span class="op">=</span>
+      <span><b>1500</b> لعبة قابلة للعب</span>
+    </div>
+    <p class="muted" style="font-size:.92rem">بصراحة كاملة: الـ1500 لعبة مولّدة تركيبيًا من 60 محرك آلية حقيقيًا مضروبًا في 25 عالمًا يغيّر الخلفية والألوان والشخصية والعوائق والاسم — وليست 1500 محرك مختلف مكتوبًا يدويًا.</p>
+  
+    <div class="heroStage" aria-hidden="true"><div class="sky"></div>
+      <span class="spark" style="top:16%;inset-inline-start:22%">⭐</span>
+      <span class="spark" style="top:10%;inset-inline-end:24%;animation-delay:.7s">✨</span>
+      <span class="spark" style="top:34%;inset-inline-start:58%;animation-delay:1.2s">⚡</span>
+      <span class="actor a1">🏎️</span><span class="actor a2">🦸</span><span class="actor a3">🐍</span>
+      <div class="ground"></div></div>
+    <div class="heroCtas">
+      <button class="btn" id="heroWizardBtn">🧙 جهّز أسئلة درسك الآن</button>
+      <button class="btn cyan" id="heroPopularBtn">🔥 الأكثر انتشارًا</button>
+      <button class="btn ghost" id="heroDailyBtn">📅 تحدّي اليوم</button>
+      <button class="btn ghost" id="heroLessonsBtn">📚 دروس جاهزة بالمنهج</button>
+      <button class="btn ghost" id="heroExportBtn">📤 صدّر التطبيق</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="stGames">1500</b><span>لعبة في الكتالوج</span></div>
+    <div class="stat"><b>60</b><span>آلية لعب مختلفة</span></div>
+    <div class="stat"><b>25</b><span>عالمًا بصريًا</span></div>
+    <div class="stat"><b id="stBank">36</b><span>سؤالًا في البنك المشترك</span></div>
+    <div class="stat"><b id="stPlayed">0</b><span>جولة مسجلة على هذا الجهاز</span></div>
+  </div>
+
+
+  <div class="dailyCard" id="dailyCard"></div>
+  <div class="sectionHead" id="popularHead"><h2>🔥 الأكثر انتشارًا الآن</h2><span class="line"></span>
+    <button class="btn ghost small" id="popularAllBtn">عرض كل آليات الأكثر انتشارًا</button></div>
+  <p class="muted" style="margin-top:-6px">20 آلية جديدة أصلية مستوحاة من آليات الألعاب الشعبية العامة — عدّاء لا نهائي، مطابقة حلوى، أفعى تنمو، دفاع أبراج، كلمات متقاطعة وغيرها — وكل واحدة منها في 25 عالمًا.</p>
+  <div id="popularGrid" class="grid" style="margin-bottom:8px"></div>
+  <div class="guide"><span class="face" data-guide></span>
+    <div class="speech"><b>برق المرشد:</b> <span id="homeGuideText">أهلًا بك! اختر لعبة، وأجب عن بوابات الأسئلة الست. كل إجابة صحيحة ترفع مستواك، وكل خطأ يعلّمك ويعيد لك المهارة بصيغة جديدة حتى تتقنها.</span>
+    <div id="profileBox"></div></div></div>
+
+  <div class="toolbar" role="search">
+    <div class="row">
+      <div class="searchbox"><span aria-hidden="true">🔎</span>
+        <input id="search" type="text" placeholder="ابحث باسم اللعبة أو الآلية أو العالم… مثال: سباق الصحراء" aria-label="بحث في الألعاب"></div>
+      <button class="btn cyan" id="randomBtn">🎲 لعبة عشوائية</button>
+    </div>
+    <div class="row">
+      <select id="fCat" aria-label="تصفية بالفئة"><option value="">كل الفئات</option></select>
+      <select id="fMech" aria-label="تصفية بالآلية"><option value="">كل الآليات الستون</option></select>
+      <select id="fWorld" aria-label="تصفية بالعالم"><option value="">كل العوالم الخمسة والعشرون</option></select>
+      <select id="fDiff" aria-label="تصفية بالصعوبة">
+        <option value="">كل الصعوبات</option><option value="1">🟢 سهل</option>
+        <option value="2">🟡 متوسط</option><option value="3">🔴 صعب</option></select>
+      <select id="fMode" aria-label="تصفية بنمط اللعب">
+        <option value="">فردي وجماعي</option><option value="solo">👤 فردي</option>
+        <option value="class">👥 الأفضل جماعيًا للفصل</option></select>
+    </div>
+    <div class="row chips">
+      <button class="chip on" data-tab="all">🎮 كل الألعاب</button>
+      <button class="chip" data-tab="fav">❤️ المفضلة</button>
+      <button class="chip" data-tab="recent">🕘 لُعبت مؤخرًا</button>
+      <span id="resultCount"></span>
+    </div>
+  </div>
+
+  <div id="grid" class="grid" aria-live="polite"></div>
+  <div class="pager">
+    <button class="btn ghost small" id="prevPage">⬅ السابق</button>
+    <span id="pageInfo"></span>
+    <button class="btn ghost small" id="nextPage">التالي ➡</button>
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section id="view-game" class="view">
+  <div class="gamehead">
+    <button class="btn ghost small" id="backBtn">⬅ الكتالوج</button>
+    <div>
+      <h2 id="gameTitle">اللعبة</h2>
+      <div class="badges" id="gameBadges"></div>
+    </div>
+    <div class="sp"></div>
+    <button class="btn ghost small" id="favBtn">🤍 المفضلة</button>
+    <button class="btn ghost small" id="anotherBtn">🎲 لعبة أخرى</button>
+  </div>
+  <p class="muted" id="gameDesc"></p>
+
+  <div class="panel" id="setupPanel" style="margin-top:8px">
+    <h2>🚀 تجهيز الجولة</h2>
+    <div class="setupgrid">
+      <div class="field"><label>نمط اللعب</label>
+        <div class="seg" role="radiogroup" aria-label="نمط اللعب">
+          <button type="button" role="radio" aria-checked="true" data-mode="solo" class="on">👤 فردي</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="class">👥 جماعي للفصل</button>
+        </div>
+      </div>
+      <div class="field" id="soloField"><label for="studentName">اسم الطالب</label>
+        <input id="studentName" type="text" placeholder="مثال: سارة محمد" autocomplete="name"></div>
+      <div class="field" id="teamField1" style="display:none"><label for="team1">الفريق الأول 🔵</label>
+        <input id="team1" type="text" value="فريق الصقور"></div>
+      <div class="field" id="teamField2" style="display:none"><label for="team2">الفريق الثاني 🔴</label>
+        <input id="team2" type="text" value="فريق الأسود"></div>
+      <div class="field"><label for="levelSel">مستوى الأسئلة</label>
+        <select id="levelSel">
+          <option value="auto">تلقائي حسب صعوبة اللعبة</option>
+          <option value="1">🟢 المستوى الأول — أساسي</option>
+          <option value="2">🟡 المستوى الثاني — متوسط</option>
+          <option value="3">🔴 المستوى الثالث — متقدم</option>
+          <option value="mix">🎲 مختلط من كل المستويات</option>
+        </select></div>
+    </div>
+    <div class="howto">
+      <div><b>🎯 الهدف:</b> <span id="howObjective"></span></div>
+      <div><b>🕹️ التحكم:</b> <span id="howControl"></span></div>
+      <div><b>❓ البوابات:</b> 6 أسئلة أثناء اللعب بصيغ متنوعة — الصحيحة +150 ودفعة قوة ⚡، وعند الخطأ فرصة ثانية بتلميح (+75 إن أصبت، وخصم مخفف −35 إن أخطأت مجددًا) يضبطها المعلم، ولا تنزل النقاط تحت الصفر.</div>
+      <div><b>🎮 فرصة يلعب:</b> اللعب الحر التجريبي بلا أسئلة وبلا تسجيل رسمي لتتعرف على التحكم وتستمتع، وفي وضع الأسئلة عندك فرصة ثانية بتلميح عند الخطأ، وأحداث مفاجئة وقوى خاصة وتحديات قصيرة حتى لا تمل أبدًا.</div>
+      <div><b>🧠 تعلّم تكيّفي:</b> الصعوبة ترتفع مع التفوق وتنخفض عند التعثر، والمهارة التي تخطئ فيها تعود بعد سؤالين بصيغة أخرى للتثبيت.</div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-weight:800">
+      <label><input type="checkbox" id="introToggle" checked> 🎬 المشهد القصصي قبل اللعب</label>
+      <label><input type="checkbox" id="introVoiceToggle"> 🔊 تعليق صوتي على القصة</label>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="startBtn" style="flex:1;min-width:200px;font-size:1.1rem">▶ ابدأ اللعب بالأسئلة</button>
+      <button class="btn cyan" id="freePlayBtn" style="font-size:1.05rem">🎮 لعب حر تجريبي</button>
+      <button class="btn cyan" id="storyBtn">🎬 شاهد قصة اللعبة</button>
+      <button class="btn ghost" id="teacherFromGame">👩‍🏫 تحرير الأسئلة</button>
+    </div>
+  </div>
+
+  <div id="hud" aria-live="polite">
+    <span class="score" id="hudScore">⭐ 0</span>
+    <span id="hudStreak" style="font-weight:900;color:#fdba74"></span>
+    <span class="team" id="hudTeam1" style="display:none"></span>
+    <span class="team" id="hudTeam2" style="display:none"></span>
+    <span class="pips" id="hudPips" title="بوابات الأسئلة"></span>
+    <div id="progWrap"><div id="progBar"></div></div>
+<span id="hudFreeBadge">🎮 لعب حر تجريبي</span>
+    <span id="hudChallenge"></span>
+    <button type="button" class="powerBtn" data-power="shield" title="تفعيل الدرع">🛡️ درع ×0</button>
+    <button type="button" class="powerBtn" data-power="boost" title="تفعيل دفعة القوة">⚡ دفعة قوة ×0</button>
+    <button type="button" class="powerBtn" data-power="freeze" title="تفعيل التجميد">❄️ تجميد ×0</button>
+    <button class="btn ghost small" id="hudQuestionsBtn" style="display:none">❓ العب بالأسئلة</button>
+    <button class="btn ghost small" id="pauseBtn">⏸ إيقاف</button>
+    <button class="btn ghost small" id="endBtn">🏁 إنهاء الجولة</button>
+  </div>
+
+  <div class="stage">
+    <canvas id="cv" width="960" height="540" aria-label="ساحة اللعب"></canvas>
+    <div id="msgBar"></div>
+  </div>
+
+  <div class="touch" id="touchBtns">
+    <div class="pad">
+      <button class="tbtn" data-k="right" aria-label="يمين">▶</button>
+      <button class="tbtn" data-k="left" aria-label="يسار">◀</button>
+    </div>
+    <div class="pad">
+      <button class="tbtn" data-k="up" aria-label="أعلى">▲</button>
+      <button class="tbtn" data-k="down" aria-label="أسفل">▼</button>
+      <button class="tbtn act" data-k="action" aria-label="إجراء">⚡ إجراء</button>
+    </div>
+  </div>
+  <p class="muted" style="text-align:center">⌨️ الأسهم أو WASD للحركة، ومسافة للإجراء — أو اللمس والسحب على الشاشة والأزرار أعلاه.</p>
+</section>
+
+<!-- ============ TEACHER ============ -->
+<section id="view-teacher" class="view">
+  <div class="panel">
+    <h2>👩‍🏫 وضع المعلم — بنك الأسئلة المشترك</h2>
+    <p class="muted">بنك واحد يخدم الـ1500 لعبة كلها. الأسئلة المعدّلة تُحفظ على هذا الجهاز وتبقى بعد الإغلاق وإعادة الفتح. عدد الأسئلة الحالي: <b id="bankCount" style="color:var(--amber)"></b></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <button class="btn cyan small" id="previewBtn">👁️ معاينة فورية: العب بأسئلتي الآن</button>
+      <button class="btn ghost small" id="copyBtn">📋 نسخ الأسئلة كنص</button>
+      <button class="btn ghost small" id="exportBtn">⬇ تصدير ملف نصي</button>
+      <button class="btn danger small" id="resetBtn">↩ استعادة الأسئلة الافتراضية</button>
+      <button class="btn small" data-goto="export">📤 مركز تصدير التطبيق</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>💛 فرصة الطالب: الفرصة الثانية وصيغ الأسئلة</h2>
+    <p class="muted">عند إجابة خاطئة يحصل الطالب على تلميح ومهلة قصيرة ومحاولة ثانية بنقاط أقل (+75 بدل +150) وخصم مخفف إن أخطأ مجددًا (−35 بدل −75)، بدل الخصم الكامل فورًا. وتتنوع صيغ بوابات الأسئلة بين اختيار من متعدد وصح/خطأ وإكمال فراغ وترتيب ومطابقة حيث يدعمها بنكك، مع عدّ تنازلي للعودة السريعة إلى اللعب.</p>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-weight:800">
+      <label><input type="checkbox" id="scEnabled" checked> 💛 تفعيل الفرصة الثانية</label>
+      <label>عدد الفرص الإضافية لكل سؤال:
+        <select id="scChances" style="width:auto"><option value="1">فرصة واحدة</option><option value="2">فرصتان</option></select></label>
+      <label><input type="checkbox" id="qFormatsEnabled" checked> 🎲 تنويع صيغ الأسئلة</label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 id="qFormTitle">➕ إضافة سؤال</h2>
+    <div class="setupgrid">
+      <div class="field" style="grid-column:1/-1"><label for="qText">نص السؤال</label>
+        <input id="qText" type="text" placeholder="مثال: ما جمع كلمة «مدرسة»؟"></div>
+      <div class="field"><label for="qC1">الاختيار أ</label><input id="qC1" type="text"></div>
+      <div class="field"><label for="qC2">الاختيار ب</label><input id="qC2" type="text"></div>
+      <div class="field"><label for="qC3">الاختيار ج</label><input id="qC3" type="text"></div>
+      <div class="field"><label for="qC4">الاختيار د</label><input id="qC4" type="text"></div>
+      <div class="field"><label for="qAns">الإجابة الصحيحة</label>
+        <select id="qAns"><option value="0">أ</option><option value="1">ب</option><option value="2">ج</option><option value="3">د</option></select></div>
+      <div class="field"><label for="qLevel">المستوى</label>
+        <select id="qLevel"><option value="1">🟢 الأول — أساسي</option><option value="2">🟡 الثاني — متوسط</option><option value="3">🔴 الثالث — متقدم</option></select></div>
+      <div class="field"><label for="qSkill">المهارة</label>
+        <input id="qSkill" type="text" placeholder="مثال: الجموع"></div>
+      <div class="field"><label for="qLesson">الدرس</label>
+        <input id="qLesson" type="text" placeholder="مثال: جمع المؤنث السالم"></div>
+      <div class="field"><label for="qBloom">مستوى التفكير</label>
+        <select id="qBloom"><option>تذكّر</option><option>فهم</option><option>تطبيق</option><option>تحليل</option><option>تقويم</option><option>إبداع</option></select></div>
+      <div class="field" style="grid-column:1/-1"><label for="qExplain">الشرح الذي يظهر بعد الإجابة</label>
+        <input id="qExplain" type="text" placeholder="مثال: جمع مؤنث سالم ينتهي بـ«ات»."></div>
+      <div class="field" style="grid-column:1/-1"><label for="qMistake">سبب الخطأ الشائع (تغذية راجعة علاجية)</label>
+        <input id="qMistake" type="text" placeholder="مثال: يخلط الطالب بين جمع التكسير وجمع المذكر السالم."></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn" id="qSave">💾 حفظ السؤال</button>
+      <button class="btn ghost" id="qCancelEdit" style="display:none">إلغاء التحرير</button>
+    </div>
+    <div class="errlist" id="qFormErr"></div>
+  </div>
+
+  <div class="panel">
+    <h2>📥 إدراج جماعي باللصق أو من ملف</h2>
+    <p class="muted">الصق أسئلة درسك بالصيغة التالية (سؤال في كل مجموعة، ويفصل بينها سطر فارغ)، أو استورد ملفًا نصيًا <code>.txt</code> بنفس الصيغة. تُستورد الأسئلة السليمة وتُسمّى الأخطاء بالعربية سؤالًا سؤالًا.</p>
+    <pre dir="rtl" style="background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;line-height:1.9">س: ما جمع كلمة «كتاب»؟
+أ) كُتُب
+ب) كاتِبون
+ج) مكاتب
+د) كتابة
+الإجابة: أ
+شرح: «كُتُب» جمع تكسير.
+مهارة: الجموع
+درس: جمع التكسير
+خطأ شائع: الخلط بينه وبين جمع المذكر السالم
+مستوى: 1</pre>
+    <p class="muted">صيغة بديلة بسطر واحد: <code>السؤال | اختيار1 | اختيار2 | اختيار3 | اختيار4 | رقم الصحيحة</code></p>
+    <h3>🤖 برومبت جاهز لأي ذكاء اصطناعي</h3>
+    <textarea class="prompt" id="promptText" readonly></textarea>
+    <button class="btn ghost small" id="copyPrompt" style="margin-top:8px">📋 نسخ البرومبت</button>
+    <h3>الصق الأسئلة هنا</h3>
+    <textarea id="importText" placeholder="س: …&#10;أ) …&#10;ب) …&#10;ج) …&#10;د) …&#10;الإجابة: ب"></textarea>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px">
+      <label style="font-weight:800"><input type="radio" name="importMode" value="add" checked> إضافة إلى الأسئلة الحالية</label>
+      <label style="font-weight:800"><input type="radio" name="importMode" value="replace"> استبدال كل الأسئلة</label>
+      <label class="btn ghost small" style="display:inline-grid;place-items:center">📂 استيراد من ملف نصي
+        <input id="importFile" type="file" accept=".txt,text/plain" style="display:none"></label>
+      <button class="btn" id="importBtn">📥 تنفيذ الإدراج</button>
+    </div>
+    <div class="oklist" id="importOk"></div>
+    <div class="errlist" id="importErr"></div>
+  </div>
+
+
+  <div class="panel" id="aiStudio">
+    <h2>🤖 استوديو توليد الأسئلة بالذكاء الاصطناعي</h2>
+    <p class="muted">ثلاث طرق لتوليد الأسئلة، وكلها تمرّ بمراجعتك وتحريرك قبل أن تدخل البنك — لا يُضاف شيء تلقائيًا دون مراجعة.</p>
+    <div class="tabs" role="tablist" aria-label="طرق توليد الأسئلة">
+      <button class="tabbtn on" data-aitab="prompt">✨ مولّد برومبت ذكي</button>
+      <button class="tabbtn" data-aitab="local">📄 توليد محلي من نص الدرس</button>
+      <button class="tabbtn" data-aitab="api">🔑 ذكاء اصطناعي بمفتاحك</button>
+    </div>
+
+    <div class="tabpane on" id="aitab-prompt">
+      <p class="muted">اختر مواصفات الأسئلة، فيُولّد برومبت عربي جاهز تنسخه إلى أي ذكاء اصطناعي (ChatGPT أو Gemini أو غيرهما)، ثم تلصق نتيجته هنا فتُحلَّل وتُعرض للمراجعة.</p>
+      <div class="setupgrid">
+        <div class="field"><label for="aiSubject">المادة</label><input id="aiSubject" type="text" value="اللغة العربية"></div>
+        <div class="field"><label for="aiLesson">الدرس</label><input id="aiLesson" type="text" placeholder="مثال: كان وأخواتها"></div>
+        <div class="field"><label for="aiGrade">الصف</label><input id="aiGrade" type="text" placeholder="مثال: الصف السادس الابتدائي"></div>
+        <div class="field"><label for="aiSkill">المهارة المستهدفة</label><input id="aiSkill" type="text" placeholder="مثال: النواسخ"></div>
+        <div class="field"><label for="aiCount">عدد الأسئلة</label><input id="aiCount" type="number" aria-label="عدد الأسئلة" min="1" max="40" value="12"></div>
+        <div class="field"><label for="aiLevel">المستوى</label>
+          <select id="aiLevel"><option value="mix">مختلط 1–3</option><option value="1">🟢 الأول — أساسي</option><option value="2">🟡 الثاني — متوسط</option><option value="3">🔴 الثالث — متقدم</option></select></div>
+        <div class="field"><label for="aiBloom">مستوى التفكير</label>
+          <select id="aiBloom"><option value="mix">متنوع</option><option>تذكّر</option><option>فهم</option><option>تطبيق</option><option>تحليل</option><option>تقويم</option></select></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn cyan" id="genPromptBtn">✨ توليد البرومبت</button>
+        <button class="btn ghost" id="copyAiPrompt">📋 نسخ البرومبت</button>
+      </div>
+      <h3>البرومبت المولّد</h3>
+      <textarea class="prompt" id="aiPromptOut" readonly placeholder="اضغط «توليد البرومبت» وسيظهر هنا…"></textarea>
+      <h3>الصق نتيجة الذكاء الاصطناعي هنا للمراجعة</h3>
+      <textarea id="aiPaste" placeholder="س: …&#10;أ) …&#10;ب) …&#10;ج) …&#10;د) …&#10;الإجابة: ب&#10;شرح: …&#10;مهارة: …&#10;درس: …&#10;مستوى: 1"></textarea>
+      <button class="btn" id="aiPreviewBtn" style="margin-top:10px">👁️ تحليل وعرض للمراجعة قبل الإضافة</button>
+      <div class="errlist" id="aiPasteErr"></div>
+    </div>
+
+    <div class="tabpane" id="aitab-local">
+      <p class="muted">الصق نص الدرس أو ارفع ملفًا نصيًا، فتستخرج المنصة <b>محليًا على جهازك دون إنترنت</b> التعريفات والجمل وتبني منها مسودة أسئلة اختيار من متعدد مع إجابة وشرح من النص نفسه. هذه مسودة آلية قد تحتاج تحريرًا — راجعها سؤالًا سؤالًا قبل الإضافة.</p>
+      <div class="setupgrid">
+        <div class="field"><label for="localSkill">المهارة</label><input id="localSkill" type="text" placeholder="مثال: فهم المقروء"></div>
+        <div class="field"><label for="localLesson">الدرس</label><input id="localLesson" type="text" placeholder="اسم الدرس"></div>
+        <div class="field"><label for="localCount">عدد الأسئلة المطلوب</label><input id="localCount" type="number" aria-label="عدد الأسئلة المطلوب" min="1" max="30" value="10"></div>
+        <div class="field"><label for="localLevel">المستوى</label>
+          <select id="localLevel"><option value="1">🟢 الأول</option><option value="2" selected>🟡 الثاني</option><option value="3">🔴 الثالث</option></select></div>
+      </div>
+      <h3>نص الدرس</h3>
+      <textarea id="lessonText" placeholder="الصق هنا نص الدرس كاملًا… كلما كان النص أوضح وفيه تعريفات وجمل مكتملة، كانت المسودة أفضل."></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
+        <label class="btn ghost small" style="display:inline-grid;place-items:center">📂 رفع ملف نصي للدرس
+          <input id="lessonFile" type="file" accept=".txt,text/plain" style="display:none"></label>
+        <button class="btn" id="localGenBtn">⚙️ توليد مسودة الأسئلة محليًا</button>
+      </div>
+      <div class="errlist" id="localErr"></div>
+      <div class="oklist" id="localOk"></div>
+    </div>
+
+    <div class="tabpane" id="aitab-api">
+      <div class="note">⚠️ <b>اختياري تمامًا:</b> الطريقتان السابقتان تعملان كاملتين دون مفتاح ودون إنترنت. إن أردت التوليد المباشر، ضع مفتاح API الخاص بك لخدمة متوافقة مع OpenAI. يُحفظ المفتاح <b>على جهازك فقط</b> ولا يُضمَّن في أي تصدير أو رابط واجب أو فصل، لكنه يبقى مسؤوليتك: لا تستخدمه على جهاز مشترك، واحذفه بعد الانتهاء إن شئت. التوليد المباشر يحتاج إنترنت، وقد تمنعه بعض الخدمات من المتصفح (CORS) — عندها استخدم طريقة البرومبت.</div>
+      <div class="setupgrid">
+        <div class="field"><label for="apiBase">رابط الخدمة (Base URL)</label><input id="apiBase" type="url" dir="ltr" value="https://api.openai.com/v1"></div>
+        <div class="field"><label for="apiModel">النموذج</label><input id="apiModel" type="text" dir="ltr" placeholder="مثال: gpt-4o-mini"></div>
+        <div class="field" style="grid-column:1/-1"><label for="apiKey">مفتاح API الخاص بك</label><input id="apiKey" type="password" dir="ltr" autocomplete="off" placeholder="sk-…"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn ghost" id="apiSaveBtn">💾 حفظ الإعدادات على هذا الجهاز</button>
+        <button class="btn danger" id="apiClearBtn">🗑 حذف المفتاح</button>
+        <button class="btn" id="apiGenBtn">🤖 توليد الأسئلة الآن بمواصفات تبويب البرومبت</button>
+      </div>
+      <div class="errlist" id="apiErr"></div>
+      <div class="oklist" id="apiOk"></div>
+    </div>
+
+    <div id="draftArea"></div>
+  </div>
+
+  <div class="panel" id="homeworkPanel">
+    <h2>🏠 واجب منزلي برابط</h2>
+    <p class="muted">يُولّد رابطًا يحمل اللعبة والأسئلة والإعدادات وموعد التسليم داخل عنوانه نفسه، فيفتحه الطالب ويلعب فورًا دون حساب.</p>
+    <div class="note blue">بصراحة: وصول نتيجة الطالب إليك تلقائيًا يحتاج منصة LMS عبر SCORM. دونها، يرسل الطالب لك بطاقة النتيجة PNG أو ملف النتيجة من شاشة النهاية. الرابط نفسه يحمل الأسئلة، فلا تشاركه مع من لا تريده أن يراها.</div>
+    <div class="setupgrid">
+      <div class="field"><label for="hwBase">عنوان صفحتك المنشورة</label><input id="hwBase" type="url" dir="ltr" value="https://barq-noor.github.io/barq-library/games/"></div>
+      <div class="field"><label for="hwGame">اللعبة</label><select id="hwGame"></select></div>
+      <div class="field"><label for="hwTitle">عنوان الواجب</label><input id="hwTitle" type="text" placeholder="مثال: واجب درس كان وأخواتها"></div>
+      <div class="field"><label for="hwDue">موعد التسليم</label><input id="hwDue" type="datetime-local" aria-label="موعد تسليم الواجب"></div>
+      <div class="field"><label for="hwLevel">مستوى الأسئلة</label>
+        <select id="hwLevel"><option value="auto">تلقائي تكيّفي</option><option value="1">🟢 الأول</option><option value="2">🟡 الثاني</option><option value="3">🔴 الثالث</option><option value="mix">🎲 مختلط</option></select></div>
+      <div class="field"><label for="hwCount">عدد الأسئلة داخل الرابط</label>
+        <select id="hwCount"><option value="12">12 سؤالًا (رابط أقصر)</option><option value="18">18 سؤالًا</option><option value="24">24 سؤالًا</option><option value="0">كل البنك</option></select></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" id="hwGenBtn">🔗 توليد رابط الواجب</button>
+      <button class="btn ghost" id="hwCopyBtn">📋 نسخ الرابط</button>
+    </div>
+    <textarea id="hwOut" readonly dir="ltr" style="min-height:90px;margin-top:12px" placeholder="سيظهر رابط الواجب هنا…"></textarea>
+    <div class="errlist" id="hwErr"></div>
+  </div>
+
+  <div class="panel">
+    <h2>📚 أسئلة البنك</h2>
+    <div class="qlist" id="qList"></div>
+  </div>
+</section>
+
+
+<!-- ============ WIZARD ============ -->
+<section id="view-wizard" class="view">
+  <div class="panel">
+    <h2>🧙 معالج إعداد الأسئلة داخل الموقع</h2>
+    <p class="muted">خطوات واضحة من اختيار اللعبة حتى اللعب بأسئلة درسك: اللعبة ← البلد والمنهج ← المرحلة والصف ← المادة والدرس ← مصدر الإعداد ← مراجعة وتحرير ← حفظ في البنك واللعب فورًا.</p>
+    <div class="steps" aria-label="خطوات المعالج">
+      <div class="step on"><b>1</b>اللعبة</div>
+      <div class="step on"><b>2</b>البلد والمرحلة والصف</div>
+      <div class="step on"><b>3</b>المادة والدرس</div>
+      <div class="step"><b>4</b>مصدر الأسئلة</div>
+      <div class="step"><b>5</b>مراجعة وحفظ ولعب</div>
+    </div>
+    <h3>🎮 الخطوة 1 — اختر اللعبة</h3>
+    <div class="setupgrid">
+      <div class="field" style="grid-column:span 2"><label for="wzGameSearch">ابحث في الكتالوج باسم اللعبة</label>
+        <input id="wzGameSearch" type="text" list="wzGameList" placeholder="مثال: الأفعى التي تنمو في الغابة">
+        <datalist id="wzGameList"></datalist></div>
+      <div class="field"><label for="wzMech">آلية اللعب</label><select id="wzMech"></select></div>
+      <div class="field"><label for="wzWorld">العالم البصري</label><select id="wzWorld"></select></div>
+    </div>
+    <h3>🌍 الخطوة 2 — البلد والمرحلة والصف</h3>
+    <div class="setupgrid">
+      <div class="field"><label for="wzCountry">البلد (المنهج)</label><select id="wzCountry"></select></div>
+      <div class="field"><label for="wzStage">المرحلة الدراسية</label>
+        <select id="wzStage"><option>روضة</option><option selected>ابتدائية</option><option>إعدادية / متوسطة</option><option>ثانوية</option></select></div>
+      <div class="field"><label for="wzGrade">الصف</label><select id="wzGrade"></select></div>
+    </div>
+    <h3>📚 الخطوة 3 — المادة والدرس والمواصفات</h3>
+    <div class="setupgrid">
+      <div class="field"><label for="wzSubject">المادة</label>
+        <select id="wzSubject"><option>اللغة العربية</option><option>الرياضيات</option><option>العلوم</option><option>الدراسات الاجتماعية</option><option>اللغة الإنجليزية</option><option>التربية الإسلامية</option><option>الحاسوب</option><option>مادة أخرى</option></select></div>
+      <div class="field" style="grid-column:span 2"><label for="wzLesson">اسم الدرس كاملًا</label>
+        <input id="wzLesson" type="text" placeholder="مثال: الدرس الثالث: كان وأخواتها — دخولها على الجملة الاسمية"></div>
+      <div class="field"><label for="wzCount">عدد الأسئلة</label><input id="wzCount" type="number" min="1" max="40" value="12" aria-label="عدد الأسئلة في المعالج"></div>
+      <div class="field"><label for="wzLevel">المستوى</label>
+        <select id="wzLevel"><option value="mix">مختلط 1–3</option><option value="1">🟢 الأول — أساسي</option><option value="2">🟡 الثاني — متوسط</option><option value="3">🔴 الثالث — متقدم</option></select></div>
+      <div class="field"><label for="wzSkill">المهارات المستهدفة</label>
+        <input id="wzSkill" type="text" placeholder="مثال: النواسخ، الإعراب، فهم المقروء"></div>
+      <div class="field"><label for="wzBloom">مستوى التفكير</label>
+        <select id="wzBloom"><option value="mix">متنوع</option><option>تذكّر</option><option>فهم</option><option>تطبيق</option><option>تحليل</option><option>تقويم</option></select></div>
+    </div>
+    <div class="wzSummary" id="wzSummary" style="margin-top:14px"></div>
+
+    <h3>🛠️ الخطوة 4 — اختر مصدر إعداد الأسئلة</h3>
+    <div class="srcGrid" role="tablist" aria-label="مصادر إعداد الأسئلة">
+      <button class="srcCard on" data-wzsrc="prompt"><span class="ic">📋</span>نسخ برومبت لموقع آخر<small>برومبت كامل من اختياراتك، الصقه في أي ذكاء اصطناعي ثم الصق الناتج هنا</small></button>
+      <button class="srcCard" data-wzsrc="paste"><span class="ic">📥</span>الإلصاق المباشر<small>عندك أسئلة جاهزة؟ الصقها وحلّلها فورًا</small></button>
+      <button class="srcCard" data-wzsrc="book"><span class="ic">📖</span>من كتاب المدرسة<small>الصق نص صفحات الدرس أو ارفع ملفًا نصيًا وولّد مسودة محليًا</small></button>
+      <button class="srcCard" data-wzsrc="api"><span class="ic">🤖</span>ذكاء اصطناعي مباشر<small>بمفتاح API اختياري خاص بك، يُحفظ على جهازك فقط</small></button>
+    </div>
+
+    <div class="tabpane on" id="wzsrc-prompt">
+      <p class="muted">يُولّد البرومبت من اللعبة والبلد والمرحلة والصف والمادة والدرس والمهارات أعلاه. انسخه إلى أي موقع ذكاء اصطناعي، ثم الصق نتيجته في المربع الثاني.</p>
+      <button class="btn cyan" id="wzGenPrompt">✨ توليد البرومبت الكامل</button>
+      <button class="btn ghost" id="wzCopyPrompt">📋 نسخ البرومبت</button>
+      <textarea class="prompt" id="wzPromptOut" readonly placeholder="سيظهر البرومبت الكامل هنا…" style="margin-top:12px"></textarea>
+      <h3>الصق ناتج الذكاء الاصطناعي هنا</h3>
+      <textarea id="wzPromptPaste" placeholder="س: …&#10;أ) …&#10;ب) …&#10;ج) …&#10;د) …&#10;الإجابة: ب"></textarea>
+      <button class="btn" id="wzPromptPreview" style="margin-top:10px">👁️ تحليل الناتج وعرضه للمراجعة</button>
+    </div>
+
+    <div class="tabpane" id="wzsrc-paste">
+      <p class="muted">الصق أسئلتك الجاهزة بصيغة «س: / أ) ب) ج) د) / الإجابة:» ويفصل بين الأسئلة سطر فارغ، أو صيغة السطر الواحد بالفواصل |. تُسمّى الأخطاء بالعربية سؤالًا سؤالًا.</p>
+      <textarea id="wzPaste" placeholder="س: ما جمع كلمة «كتاب»؟&#10;أ) كُتُب&#10;ب) كاتبون&#10;ج) مكاتب&#10;د) كتابة&#10;الإجابة: أ&#10;شرح: جمع تكسير"></textarea>
+      <button class="btn" id="wzPastePreview" style="margin-top:10px">👁️ تحليل الأسئلة وعرضها للمراجعة</button>
+    </div>
+
+    <div class="tabpane" id="wzsrc-book">
+      <div class="note blue">📖 <b>من كتاب المدرسة:</b> الصق نص صفحات الدرس، أو ارفع ملفًا نصيًا <code>.txt</code>. إن كان الكتاب PDF، افتحه وانسخ نص الصفحات (تحديد ثم نسخ) والصقه هنا — المتصفح لا يقرأ نص PDF الممسوح ضوئيًا مباشرة، والنسخ اليدوي هو الطريق المضمون. التوليد محلي على جهازك دون إنترنت، والناتج مسودة تراجعها قبل الحفظ.</div>
+      <textarea id="wzBookText" placeholder="الصق هنا نص درس كتاب المدرسة كاملًا… التعريفات بصيغة «المصطلح هو…» والجمل المكتملة تعطي أفضل مسودة."></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
+        <label class="btn ghost small" style="display:inline-grid;place-items:center">📂 رفع ملف نصي من الكتاب
+          <input id="wzBookFile" type="file" accept=".txt,text/plain" style="display:none"></label>
+        <button class="btn" id="wzBookGen">⚙️ توليد مسودة الأسئلة من نص الكتاب</button>
+      </div>
+    </div>
+
+    <div class="tabpane" id="wzsrc-api">
+      <div class="note">⚠️ <b>اختياري تمامًا:</b> الطرق الثلاث الأخرى تعمل كاملة دون مفتاح. التوليد المباشر يحتاج مفتاح API خاصًا بك لخدمة متوافقة مع OpenAI واتصال إنترنت، ويُحفظ المفتاح <b>على جهازك فقط</b> ولا يدخل في أي رابط أو تصدير. لا تستخدمه على جهاز مشترك.</div>
+      <div class="setupgrid">
+        <div class="field"><label for="wzApiBase">رابط الخدمة (Base URL)</label><input id="wzApiBase" type="url" dir="ltr" value="https://api.openai.com/v1"></div>
+        <div class="field"><label for="wzApiModel">النموذج</label><input id="wzApiModel" type="text" dir="ltr" placeholder="مثال: gpt-4o-mini"></div>
+        <div class="field" style="grid-column:1/-1"><label for="wzApiKey">مفتاح API الخاص بك</label><input id="wzApiKey" type="password" dir="ltr" autocomplete="off" placeholder="sk-…"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn" id="wzApiGen">🤖 توليد الأسئلة الآن من اختيارات المعالج</button>
+        <button class="btn ghost" id="wzApiSave">💾 حفظ الإعدادات على هذا الجهاز</button>
+        <button class="btn danger" id="wzApiClear">🗑 حذف المفتاح</button>
+      </div>
+    </div>
+    <div class="errlist" id="wzErr"></div>
+    <div class="oklist" id="wzOk"></div>
+    <div id="wzDraftArea"></div>
+    <div id="wzDoneArea"></div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="view-results" class="view">
+  <div class="panel">
+    <h2>🏆 سجل نتائج الطلاب</h2>
+    <p class="muted">يُحفظ السجل على هذا الجهاز ويبقى بعد الإغلاق. صدّره جدولًا عند الحاجة.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px">
+      <button class="btn cyan small" id="exportCsv">⬇ تصدير CSV</button>
+      <button class="btn danger small" id="clearResults">🗑 مسح السجل</button>
+    </div>
+    <div id="resultsWrap"></div>
+  </div>
+</section>
+
+
+<!-- ============ ANALYTICS ============ -->
+<section id="view-analytics" class="view">
+  <div class="panel">
+    <h2>📊 لوحة تحليلات المعلم</h2>
+    <p class="muted">تُبنى من إجابات الطلاب المسجلة على هذا الجهاز: إتقان كل مهارة، وأكثر الأخطاء تكرارًا، وتقدم كل طالب. كلما لعب الطلاب على هذا الجهاز أو داخل SCORM ازدادت الصورة وضوحًا.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <button class="btn cyan small" id="analyticsCsv">⬇ تصدير التحليلات CSV</button>
+      <button class="btn ghost small" id="analyticsReport">⬇ تنزيل تقرير HTML للطباعة</button>
+      <button class="btn danger small" id="clearAnswers">🗑 مسح سجل الإجابات</button>
+    </div>
+    <div id="analyticsWrap"></div>
+  </div>
+</section>
+
+<!-- ============ CLASS & TOURNAMENT ============ -->
+<section id="view-class" class="view">
+  <div class="panel">
+    <h2>👥 رمز الفصل ورابط الجولة الجماعية</h2>
+    <p class="muted">ولّد رمز فصل قصيرًا ورابطًا يحمل إعدادات الجولة والأسئلة وأسماء الفريقين، واعرضه على شاشة الفصل أو أرسله للطلاب.</p>
+    <div class="note blue">بصراحة: اللعب المتزامن لحظيًا من أجهزة متعددة مع لوحة صدارة حية يحتاج خادمًا، وهو غير موجود في ملف HTML/SCORM. ما يعمل هنا: رابط يحمل الجولة كاملة لأي جهاز يفتحه، وبطولة فرق على نفس الجهاز والشاشة أدناه. رمز QR لم يُرسم لأن الأسئلة داخل الرابط تتجاوز سعة QR؛ الرابط القابل للنسخ يحمل البيانات كاملة.</div>
+    <div class="setupgrid">
+      <div class="field"><label for="classBase">عنوان صفحتك المنشورة</label><input id="classBase" type="url" dir="ltr" value="https://barq-noor.github.io/barq-library/games/"></div>
+      <div class="field"><label for="classGame">اللعبة</label><select id="classGame"></select></div>
+      <div class="field"><label for="classCode">رمز الفصل</label><input id="classCode" type="text" dir="ltr" readonly></div>
+      <div class="field"><label for="classLevel">مستوى الأسئلة</label>
+        <select id="classLevel"><option value="auto">تلقائي تكيّفي</option><option value="1">🟢 الأول</option><option value="2">🟡 الثاني</option><option value="3">🔴 الثالث</option><option value="mix">🎲 مختلط</option></select></div>
+      <div class="field"><label for="classTeam1">الفريق الأول 🔵</label><input id="classTeam1" type="text" value="فريق الصقور"></div>
+      <div class="field"><label for="classTeam2">الفريق الثاني 🔴</label><input id="classTeam2" type="text" value="فريق الأسود"></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn ghost" id="classCodeBtn">🎲 رمز جديد</button>
+      <button class="btn" id="classGenBtn">🔗 توليد رابط الفصل</button>
+      <button class="btn ghost" id="classCopyBtn">📋 نسخ الرابط</button>
+    </div>
+    <textarea id="classOut" readonly dir="ltr" style="min-height:90px;margin-top:12px" placeholder="سيظهر رابط الفصل هنا…"></textarea>
+  </div>
+
+  <div class="panel">
+    <h2>🏆 بطولة إقصائية بين الفرق — على نفس الجهاز</h2>
+    <p class="muted">أدخل 4 أو 8 فرق (فريق في كل سطر)، فيُولّد جدول إقصائي. العب كل مباراة جماعيًا، ويتقدّم الفائز تلقائيًا، وتُبنى لوحة الصدارة من الانتصارات والنقاط.</p>
+    <div class="setupgrid">
+      <div class="field"><label for="tourGame">لعبة المباريات</label><select id="tourGame"></select></div>
+      <div class="field" style="grid-column:span 2"><label for="tourTeams">أسماء الفرق (4 أو 8 — سطر لكل فريق)</label>
+        <textarea id="tourTeams" style="min-height:110px">فريق الصقور
+فريق الأسود
+فريق النجوم
+فريق الأبطال</textarea></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn" id="tourCreateBtn">🏆 إنشاء جدول البطولة</button>
+      <button class="btn danger" id="tourClearBtn">🗑 إنهاء البطولة الحالية</button>
+    </div>
+    <div class="errlist" id="tourErr"></div>
+    <div id="tourWrap"></div>
+  </div>
+</section>
+
+
+<!-- ============ EXPORT CENTER ============ -->
+<section id="view-export" class="view">
+  <div class="exportHero">
+    <span class="phone" aria-hidden="true">📱</span>
+    <div style="flex:1;min-width:240px">
+      <h2 style="margin:0 0 6px;font-size:1.7rem">📤 مركز تصدير التطبيق</h2>
+      <p style="margin:0;line-height:1.9">من داخل الموقع نفسه، ودون أي خادم، صدّر منصتك بأربعة أشكال:
+      <b>تطبيق PWA قابل للتثبيت</b> على الهاتف، و<b>مشروع أندرويد</b> جاهز للبناء،
+      و<b>حزمة SCORM 1.2</b> لمنصة التعلم، و<b>ملف HTML5 واحد</b> مستقل يعمل بلا إنترنت.
+      كلها بنفس اسم التطبيق ولونه وأيقونته وبنك أسئلتك الحالي إن اخترت تضمينه.</p>
+    </div>
+    <img id="appIconPreview" alt="معاينة أيقونة التطبيق">
+  </div>
+
+  <div class="panel">
+    <h2>⚙️ إعدادات التطبيق قبل التصدير</h2>
+    <p class="muted">تُستخدم هذه الإعدادات في المخرجات الأربعة كلها، وتُحفظ على هذا الجهاز لتجدها جاهزة في المرة القادمة. مفتاح API الخاص بك لا يدخل في أي تصدير أبدًا.</p>
+    <div class="setupgrid">
+      <div class="field"><label for="appName">اسم التطبيق الكامل</label>
+        <input id="appName" type="text" value="ألعاب برق التعليمية" maxlength="60"></div>
+      <div class="field"><label for="appShortName">الاسم المختصر (تحت الأيقونة)</label>
+        <input id="appShortName" type="text" value="ألعاب برق" maxlength="24"></div>
+      <div class="field"><label for="appSiteUrl">رابط موقعك المنشور (مكان رفع التطبيق)</label>
+        <input id="appSiteUrl" type="url" dir="ltr" value="https://barq-noor.github.io/barq-library/games/"></div>
+      <div class="field"><label for="appPackageId">معرّف حزمة أندرويد (Package ID)</label>
+        <input id="appPackageId" type="text" dir="ltr" value="io.github.barqnoor.games"></div>
+      <div class="field"><label for="appVersionName">رقم إصدار التطبيق</label>
+        <input id="appVersionName" type="text" dir="ltr" value="1.0.0"></div>
+      <div class="field"><label for="appVersionCode">رمز الإصدار (رقم صحيح يزداد مع كل تحديث)</label>
+        <input id="appVersionCode" type="number" dir="ltr" min="1" value="1"></div>
+      <div class="field"><label for="appBankMode">بنك الأسئلة داخل التصدير</label>
+        <select id="appBankMode">
+          <option value="include">✅ تضمين بنك أسئلتي الحالي</option>
+          <option value="default">الأسئلة الافتراضية الـ36</option>
+          <option value="empty">البدء فارغًا (يضيف المعلم أسئلته)</option>
+        </select></div>
+      <div class="field"><label>اللون الرئيسي للتطبيق</label>
+        <div class="colorRow">
+          <input id="appThemeColor" type="color" value="#f59e0b" aria-label="اختيار اللون الرئيسي">
+          <button type="button" class="swatch on" data-color="#f59e0b" style="background:#f59e0b" aria-label="كهرماني برق"></button>
+          <button type="button" class="swatch" data-color="#059669" style="background:#059669" aria-label="أخضر"></button>
+          <button type="button" class="swatch" data-color="#2563eb" style="background:#2563eb" aria-label="أزرق"></button>
+          <button type="button" class="swatch" data-color="#7c3aed" style="background:#7c3aed" aria-label="بنفسجي"></button>
+          <button type="button" class="swatch" data-color="#e11d48" style="background:#e11d48" aria-label="وردي غامق"></button>
+          <button type="button" class="swatch" data-color="#0f766e" style="background:#0f766e" aria-label="فيروزي"></button>
+          <code id="appThemeHex" dir="ltr">#f59e0b</code>
+        </div></div>
+    </div>
+    <h3>🖼️ أيقونة التطبيق</h3>
+    <div class="iconPick" role="radiogroup" aria-label="اختيار أيقونة التطبيق">
+      <button type="button" class="iconOpt on" data-icon="bolt" role="radio" aria-checked="true"><span class="ic">⚡</span>صاعقة برق<small>مرسومة محليًا</small></button>
+      <button type="button" class="iconOpt" data-icon="gamepad" role="radio" aria-checked="false"><span class="ic">🎮</span>يد تحكم<small>ألعاب</small></button>
+      <button type="button" class="iconOpt" data-icon="rocket" role="radio" aria-checked="false"><span class="ic">🚀</span>صاروخ<small>انطلاق</small></button>
+      <button type="button" class="iconOpt" data-icon="trophy" role="radio" aria-checked="false"><span class="ic">🏆</span>كأس<small>تفوق</small></button>
+      <button type="button" class="iconOpt" data-icon="book" role="radio" aria-checked="false"><span class="ic">📚</span>كتاب<small>تعليم</small></button>
+      <label class="iconOpt" style="display:grid;place-items:center;cursor:pointer">
+        <span><span class="ic">📤</span>رفع صورتي<small id="appIconUploadName">PNG أو JPG مربعة</small></span>
+        <input id="appIconUpload" type="file" accept="image/png,image/jpeg,image/webp" style="display:none">
+      </label>
+    </div>
+    <p class="muted" id="appBankInfo" style="margin-top:12px"></p>
+    <div class="errlist" id="exportErr"></div>
+    <div class="oklist" id="exportOk"></div>
+  </div>
+
+  <div class="exportGrid">
+    <article class="exportCard">
+      <span class="bigic" aria-hidden="true">📲</span>
+      <h3>1) تطبيق PWA قابل للتثبيت</h3>
+      <p class="muted" style="margin:0">ملف مضغوط جاهز للرفع إلى موقعك. بعد رفعه يفتح الطالب الرابط مرة واحدة فيثبّت التطبيق على شاشة هاتفه، ويعمل بعدها بلا إنترنت على أندرويد وآيفون.</p>
+      <ul>
+        <li><code>index.html</code> المنصة كاملة بأسئلتك</li>
+        <li><code>manifest.webmanifest</code> هوية التطبيق</li>
+        <li><code>sw.js</code> تخزين مؤقت للعمل بلا إنترنت</li>
+        <li>أيقونات 192 و512 وMaskable وApple</li>
+        <li>صفحة شرح عربية خطوة بخطوة</li>
+      </ul>
+      <button class="btn" id="exportPwaBtn">⬇ توليد وتنزيل حزمة PWA ‏(ZIP)</button>
+    </article>
+
+    <article class="exportCard">
+      <span class="bigic" aria-hidden="true">🤖</span>
+      <h3>2) مشروع تطبيق أندرويد</h3>
+      <p class="muted" style="margin:0">حزمة مشروع Trusted Web Activity عبر Bubblewrap، بإعدادات موقعك واسم تطبيقك ومعرّف الحزمة والألوان والأيقونة، جاهزة للبناء والتوقيع والنشر.</p>
+      <ul>
+        <li><code>twa-manifest.json</code> إعدادات المشروع</li>
+        <li><code>assetlinks.json</code> قالب ربط النطاق</li>
+        <li>أيقونات التطبيق بكل المقاسات</li>
+        <li>سكربتا بناء وشرح عربي كامل</li>
+      </ul>
+      <div class="note" style="margin:0">بصراحة: بناء APK/AAB موقّع نهائي يحتاج أدوات أندرويد ومفتاح توقيعك خارج المتصفح، ولا يمكن إنتاجه داخل صفحة HTML وحدها. هذه الحزمة تجهّز كل شيء قبل تلك الخطوة.</div>
+      <button class="btn cyan" id="exportAndroidBtn">⬇ توليد وتنزيل مشروع أندرويد ‏(ZIP)</button>
+      <button class="btn ghost" id="openPwaBuilderBtn">🌐 أو ولّد الحزمة عبر PWABuilder</button>
+    </article>
+
+    <article class="exportCard">
+      <span class="bigic" aria-hidden="true">🎓</span>
+      <h3>3) حزمة SCORM 1.2 لمنصة التعلم</h3>
+      <p class="muted" style="margin:0">حزمة SCORM 1.2 كاملة تُرفع إلى Moodle أو أي منصة LMS، فتصل نتيجة الطالب إلى سجل الدرجات تلقائيًا عند انتهاء الجولة.</p>
+      <ul>
+        <li><code>imsmanifest.xml</code> وصف الحزمة القياسي</li>
+        <li><code>index.html</code> المنصة بأسئلتك الحالية</li>
+        <li>ربط جاهز بسجل درجات LMS</li>
+        <li>شرح عربي للرفع إلى المنصة</li>
+      </ul>
+      <button class="btn" id="exportScormBtn">⬇ توليد وتنزيل حزمة SCORM ‏(ZIP)</button>
+    </article>
+
+    <article class="exportCard">
+      <span class="bigic" aria-hidden="true">🌐</span>
+      <h3>4) ملف HTML5 واحد مستقل</h3>
+      <p class="muted" style="margin:0">المنصة كلها — الـ1500 لعبة وبنك أسئلتك — في ملف واحد يعمل بلا إنترنت وبلا أي ملفات مساعدة. أرسله واتساب أو بريدًا أو ضعه على ذاكرة USB.</p>
+      <ul>
+        <li>ملف واحد فقط، يُفتح بأي متصفح</li>
+        <li>يعمل كاملًا دون اتصال</li>
+        <li>يحفظ الأسئلة والنتائج على الجهاز</li>
+      </ul>
+      <button class="btn cyan" id="exportHtmlBtn">⬇ تنزيل ملف HTML5 المستقل</button>
+    </article>
+  </div>
+
+  <div class="panel" id="exportResultPanel" style="display:none">
+    <h2>✅ آخر تصدير</h2>
+    <div id="exportResult"></div>
+  </div>
+
+  <div class="panel">
+    <h2>📲 تثبيت التطبيق على هذا الجهاز</h2>
+    <p class="muted" id="pwaStatus">جارٍ فحص حالة التثبيت…</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+      <button class="btn" id="installAppBtn">📲 تثبيت التطبيق الآن</button>
+      <button class="btn ghost" id="copySiteUrlBtn">📋 نسخ رابط الموقع</button>
+    </div>
+    <div class="installSteps">
+      <div class="stepBox">
+        <h4>🤖 أندرويد — Chrome</h4>
+        <ol>
+          <li>افتح رابط موقعك بعد رفع حزمة PWA إليه.</li>
+          <li>اضغط زر «تثبيت التطبيق» إن ظهر، أو قائمة ⋮ في المتصفح.</li>
+          <li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+          <li>سيظهر التطبيق بأيقونته ويعمل بلا إنترنت.</li>
+        </ol>
+      </div>
+      <div class="stepBox">
+        <h4>🍎 آيفون وآيباد — Safari</h4>
+        <ol>
+          <li>افتح رابط موقعك في متصفح Safari تحديدًا.</li>
+          <li>اضغط زر المشاركة ⬆️ أسفل الشاشة.</li>
+          <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+          <li>اضغط «إضافة» — سيظهر التطبيق بأيقونته ويعمل بلا إنترنت.</li>
+        </ol>
+      </div>
+      <div class="stepBox">
+        <h4>💻 كمبيوتر — Chrome أو Edge</h4>
+        <ol>
+          <li>افتح رابط موقعك بعد رفع حزمة PWA.</li>
+          <li>اضغط أيقونة التثبيت في شريط العنوان، أو زر «تثبيت التطبيق» أعلاه.</li>
+          <li>سيُثبَّت كبرنامج مستقل على سطح المكتب.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="note blue">ملاحظة صادقة: زر التثبيت المباشر يظهر فقط عندما تكون ملفات PWA ‏(manifest + service worker) مرفوعة بجانب الصفحة على موقعك عبر HTTPS. إن لم تظهر لك إمكانية التثبيت هنا، صدّر حزمة PWA أعلاه وارفع محتوياتها إلى موقعك أولًا، ثم افتح الرابط من هاتفك.</div>
+  </div>
+</section>
+
+
+<!-- ============ LESSONS BROWSER ============ -->
+<section id="view-lessons" class="view">
+  <div class="panel">
+    <h2>📚 دروس جاهزة — تصفح حسب منهجك</h2>
+    <p class="muted">اختر <b>البلد ← المرحلة ← الصف ← المادة</b> فتظهر دروس جاهزة بلعبة مقترحة لكل درس، أو ابحث بالعربية مباشرة. نقرة على الدرس تفتح صفحته، ومنها تلعب فورًا أو تجهّز أسئلته في المعالج مضبوطة على منهجك، أو تنسخ رابطًا عميقًا للدرس تشاركه مع طلابك وزملائك.</p>
+    <div class="toolbar" style="position:static;margin:14px 0">
+      <div class="row">
+        <div class="searchbox"><span aria-hidden="true">🔎</span>
+          <input id="lsSearch" type="text" placeholder="بحث عربي سريع في الدروس… مثال: كان وأخواتها، الكسور، أفلاج عُمان" aria-label="بحث سريع في الدروس"></div>
+      </div>
+      <div class="row">
+        <select id="lsCountry" aria-label="اختيار البلد والمنهج"></select>
+        <select id="lsStage" aria-label="اختيار المرحلة الدراسية">
+          <option>روضة</option><option selected>ابتدائية</option>
+          <option>إعدادية / متوسطة</option><option>ثانوية</option></select>
+        <select id="lsGrade" aria-label="اختيار الصف"></select>
+        <select id="lsSubject" aria-label="اختيار المادة">
+          <option value="">كل المواد</option><option>اللغة العربية</option><option>الرياضيات</option>
+          <option>العلوم</option><option>الدراسات الاجتماعية</option><option>اللغة الإنجليزية</option>
+          <option>التربية الإسلامية</option><option>الحاسوب</option></select>
+      </div>
+    </div>
+    <div class="crumb" id="lsCrumb" aria-live="polite"></div>
+    <div id="lessonDetail"></div>
+    <div id="lessonGrid" class="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ CLASSROOM HUB ============ -->
+<section id="view-classroom" class="view">
+  <div class="panel">
+    <h2>🏫 واجهة الفصل — كل أدوات الحصة في مكان واحد</h2>
+    <p class="muted">من هنا تدير حصتك: رمز دخول ورابط جولة جماعية، بطولة فرق، واجب منزلي برابط، لوحة صدارة، وتقرير معلم بالتحليلات — دون التنقل بين الشاشات.</p>
+    <div class="hubGrid">
+      <article class="hubCard"><span class="bigic">👥</span>
+        <h3>رمز الفصل والجولة الجماعية</h3>
+        <p class="muted" style="margin:0">رمز قصير ورابط يحمل اللعبة والأسئلة وأسماء الفريقين، اعرضه على شاشة الفصل أو أرسله للطلاب.</p>
+        <button class="btn" data-goto="class">👥 فتح رمز الفصل</button></article>
+      <article class="hubCard"><span class="bigic">🏆</span>
+        <h3>بطولة الفرق</h3>
+        <p class="muted" style="margin:0">جدول إقصائي لأربعة أو ثمانية فرق على نفس الشاشة، يتقدم فيه الفائز تلقائيًا.</p>
+        <button class="btn cyan" data-goto="class">🏆 إنشاء بطولة</button></article>
+      <article class="hubCard"><span class="bigic">🏠</span>
+        <h3>واجب منزلي برابط</h3>
+        <p class="muted" style="margin:0">رابط يحمل اللعبة والأسئلة وموعد التسليم، يفتحه الطالب ويلعب فورًا دون حساب.</p>
+        <button class="btn" id="hubHomeworkBtn">🏠 إنشاء واجب برابط</button></article>
+      <article class="hubCard"><span class="bigic">📊</span>
+        <h3>تقرير المعلم والتحليلات</h3>
+        <p class="muted" style="margin:0">إتقان كل مهارة، أكثر الأخطاء تكرارًا، وتقدم كل طالب، مع تصدير CSV وتقرير للطباعة.</p>
+        <button class="btn cyan" data-goto="analytics">📊 فتح تقرير المعلم</button></article>
+      <article class="hubCard"><span class="bigic">🧙</span>
+        <h3>جهّز أسئلة درس اليوم</h3>
+        <p class="muted" style="margin:0">معالج بالبلد والمرحلة والصف والدرس: ذكاء اصطناعي أو لصق أو برومبت أو كتاب المدرسة.</p>
+        <button class="btn" data-goto="wizard">🧙 معالج الأسئلة</button></article>
+      <article class="hubCard"><span class="bigic">📤</span>
+        <h3>صدّر التطبيق لطلابك</h3>
+        <p class="muted" style="margin:0">PWA قابل للتثبيت، مشروع أندرويد، حزمة SCORM، أو ملف HTML5 واحد — من داخل الموقع.</p>
+        <button class="btn cyan" data-goto="export">📤 مركز تصدير التطبيق</button></article>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>🥇 لوحة الصدارة</h2>
+    <p class="muted">أعلى نتائج الجولات المسجلة على هذا الجهاز — اعرضها على شاشة الفصل لتحفيز طلابك.</p>
+    <div id="leaderboardWrap"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn ghost small" data-goto="results">🏆 سجل النتائج الكامل</button>
+      <button class="btn ghost small" data-goto="analytics">📊 تحليلات المهارات</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY / TRUST ============ -->
+<section id="view-privacy" class="view">
+  <div class="panel">
+    <h2>🔒 الثقة والخصوصية — بصراحة كاملة</h2>
+    <p style="line-height:2">صُممت «ألعاب برق» لتعمل في الفصل دون أن تطلب من الطالب أي بيانات شخصية، ودون أن ترسل شيئًا إلى أي خادم. هذه الصفحة توضح بالضبط ما الذي يُحفظ، وأين، وما الذي لا يحدث أبدًا.</p>
+    <div class="privacyGrid">
+      <div class="privacyCard"><h3>🚫 لا حسابات للطلاب</h3>
+        <p class="muted" style="margin:0">لا تسجيل، لا بريد إلكتروني، لا كلمة مرور. يكتب الطالب اسمه فقط إن أراد المعلم ظهوره على بطاقة النتيجة، ويبقى الاسم على الجهاز نفسه.</p></div>
+      <div class="privacyCard"><h3>🚫 لا تتبّع ولا إعلانات</h3>
+        <p class="muted" style="margin:0">لا أدوات تحليلات خارجية، لا ملفات تعريف ارتباط تتبعية، لا إعلانات. المنصة ملف واحد يعمل كاملًا بلا إنترنت بعد تحميله.</p></div>
+      <div class="privacyCard"><h3>💾 البيانات على جهاز المعلم</h3>
+        <p class="muted" style="margin:0">بنك الأسئلة وسجل النتائج والتحليلات والمفضلة وإعدادات الإتاحة تُحفظ في تخزين المتصفح المحلي على الجهاز نفسه فقط، ولا تغادره إلا إن صدّرتها أنت بنفسك ملفًا أو رابطًا.</p></div>
+      <div class="privacyCard"><h3>🔑 مفتاح API اختياري وسرّي</h3>
+        <p class="muted" style="margin:0">إن أدخلت مفتاح ذكاء اصطناعي خاصًا بك، يُحفظ على جهازك فقط، ولا يدخل أبدًا في أي تصدير (PWA أو أندرويد أو SCORM أو HTML5) أو رابط واجب أو فصل. لا تستخدمه على جهاز مشترك، واحذفه من المعالج متى شئت.</p></div>
+      <div class="privacyCard"><h3>🔗 الروابط تحمل الأسئلة</h3>
+        <p class="muted" style="margin:0">رابط الواجب ورابط الفصل ورابط الدرس يحملان الأسئلة والإعدادات داخل الرابط نفسه ليعملا دون خادم — فلا تشارك رابط الواجب مع من لا تريد أن يرى أسئلته.</p></div>
+      <div class="privacyCard"><h3>🎓 SCORM عند طلبك فقط</h3>
+        <p class="muted" style="margin:0">لا تُرسل أي نتيجة إلى منصة تعلم إلا إذا رفعت أنت حزمة SCORM إلى منصتك ولعب الطالب داخلها؛ عندها تصل درجته واسمه من المنصة نفسها إلى سجل درجاتها كما هو متعارف في SCORM.</p></div>
+    </div>
+    <h3>ما الذي يُحفظ أين؟</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>البيان</th><th>أين يُحفظ</th><th>من يراه</th></tr></thead>
+      <tbody>
+        <tr><td>بنك الأسئلة المعدّل</td><td>تخزين المتصفح على الجهاز</td><td>من يستخدم هذا الجهاز</td></tr>
+        <tr><td>اسم الطالب ونتيجته</td><td>تخزين المتصفح على الجهاز</td><td>المعلم على نفس الجهاز، أو من يرسل له الطالب بطاقة النتيجة</td></tr>
+        <tr><td>تحليلات المهارات والأخطاء</td><td>تخزين المتصفح على الجهاز</td><td>المعلم على نفس الجهاز</td></tr>
+        <tr><td>مفتاح API (إن أدخلته)</td><td>تخزين المتصفح على الجهاز</td><td>أنت فقط — لا يُصدَّر أبدًا</td></tr>
+        <tr><td>أسئلة الواجب والفصل</td><td>داخل الرابط نفسه</td><td>كل من يملك الرابط</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="line-height:2">حذف البيانات: امسح سجل النتائج والتحليلات من شاشاتها داخل المنصة، أو امسح بيانات الموقع من إعدادات المتصفح فيزول كل شيء محفوظ على الجهاز. على أجهزة مدرسية مشتركة، صدّر نتائجك ثم امسح السجل بعد الحصة.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn ghost small" data-goto="results">🏆 إدارة سجل النتائج</button>
+      <button class="btn ghost small" data-goto="analytics">📊 إدارة التحليلات</button>
+      <button class="btn ghost small" data-goto="export">📤 مركز تصدير التطبيق</button>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  ⚡ ألعاب برق التعليمية — ملف واحد يعمل بلا إنترنت بعد التحميل، ويُضمَّن في موقعك أو منصتك:
+  <code>?game=car-city</code> لفتح لعبة بعينها، و<code>?embed=1</code> للعرض المضمّن، وحقن الأسئلة برسالة <code>postMessage</code>، وربط SCORM 1.2 بسجل درجات LMS، وتوليد أسئلة بالذكاء الاصطناعي أو محليًا من نص الدرس، وتعلّم تكيّفي وتحليلات معلم وبطولات فصل.
+  <div style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button class="btn ghost small" data-goto="lessons">📚 دروس جاهزة</button>
+    <button class="btn ghost small" data-goto="classroom">🏫 واجهة الفصل</button>
+    <button class="btn ghost small" data-goto="export">📤 تصدير التطبيق</button>
+    <button class="btn ghost small" data-goto="privacy">🔒 الثقة والخصوصية</button>
+  </div>
+</footer>
+</div>
+
+
+<!-- Intro cinematic -->
+<div id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="introBox">
+    <div class="introScene" id="introScene">
+      <div class="layer" id="introLayer"></div>
+      <div class="sceneIcons" id="introIcons"></div>
+      <div class="ground" id="introGround"></div>
+      <div class="itemA" id="introItem">⭐</div>
+      <div class="foeA" id="introFoe">👹</div>
+      <div class="heroA" id="introHero">🦸</div>
+      <div class="vignette"></div>
+    </div>
+    <div class="introText"><h2 id="introTitle">قصة اللعبة</h2><p id="introLine"></p></div>
+    <div class="introBar"><i id="introBarFill"></i></div>
+    <div class="introActions">
+      <button class="btn" id="introSkip">⏩ تخطي وابدأ اللعب</button>
+      <button class="btn ghost" id="introVoiceBtn">🔊 التعليق الصوتي: إيقاف</button>
+      <span class="sp"></span>
+      <label style="font-weight:800"><input type="checkbox" id="introNever"> إيقاف المقدمات دائمًا</label>
+    </div>
+  </div>
+</div>
+
+<!-- Question modal -->
+<div class="modal" id="qModal" role="dialog" aria-modal="true" aria-labelledby="qQuestion">
+  <div class="box">
+    <div id="qTeam"></div>
+    <div id="qTimerWrap"><div id="qTimerBar"></div></div>
+    <div class="qguide"><span class="face" data-guide></span><span class="speech" id="qGuideText">ركّز يا بطل، فكّر قبل أن تختار!</span></div>
+    <div class="muted" id="qGateLabel" style="font-weight:800"></div>
+    <button class="btn ghost small" id="qReadBtn" style="margin-top:8px">🔊 اقرأ السؤال والخيارات</button>
+    <div id="qQuestion"></div>
+    <div class="choices" id="qChoices"></div>
+    <div id="qFeedback"></div>
+    <div class="actions"><button class="btn" id="qNext" style="display:none">متابعة اللعب ▶</button><button class="btn ghost" id="qHoldBtn" style="display:none;flex:0 1 auto">⏸ أحتاج وقتًا لقراءة الشرح</button></div>
+  </div>
+</div>
+
+<!-- Finish modal -->
+<div class="modal" id="finishModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2 id="finishTitle">🏁 انتهت الجولة!</h2>
+    <div id="finishBody"></div>
+    <img id="cardImg" alt="بطاقة نتيجة الطالب">
+    <div class="actions">
+      <button class="btn" id="dlCard">⬇ تنزيل بطاقة النتيجة PNG</button>
+      <button class="btn cyan" id="againBtn">🔁 العب مجددًا</button>
+      <button class="btn" id="finishQuestionsBtn" style="display:none">❓ الآن العب بالأسئلة</button>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="dlCert">🎓 شهادة تقدير PNG</button>
+      <button class="btn ghost" id="dlResultFile">📄 ملف نتيجة للمعلم</button>
+      <button class="btn ghost" id="finishTour" style="display:none">🏆 عرض جدول البطولة</button>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="finishRandom">🎲 لعبة عشوائية أخرى</button>
+      <button class="btn ghost" id="finishCatalog">🎮 عودة للكتالوج</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm modal -->
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="box" style="max-width:460px">
+    <h2>⚠️ تأكيد</h2>
+    <p id="confirmText"></p>
+    <div class="actions">
+      <button class="btn danger" id="confirmYes">نعم، نفّذ</button>
+      <button class="btn ghost" id="confirmNo">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal" id="a11yModal" role="dialog" aria-modal="true" aria-labelledby="a11yTitle">
+  <div class="box" style="max-width:520px">
+    <h2 id="a11yTitle">♿ إعدادات الإتاحة والصوت</h2>
+    <p class="muted">تُحفظ على هذا الجهاز وتعمل بلا إنترنت.</p>
+    <div class="setrow"><b>حجم الخط</b><span>
+      <button class="btn ghost small" id="fontDown">A− تصغير</button>
+      <button class="btn ghost small" id="fontUp">A+ تكبير</button></span></div>
+    <div class="setrow"><b>تباين عالٍ</b><button class="btn ghost small" id="hcToggle" aria-pressed="false">إيقاف</button></div>
+    <div class="setrow"><b>تقليل الحركة والاهتزاز البصري</b><button class="btn ghost small" id="rmToggle" aria-pressed="false">إيقاف</button></div>
+    <div class="setrow"><b>قراءة صوتية تلقائية للأسئلة</b><button class="btn ghost small" id="ttsToggle" aria-pressed="false">إيقاف</button></div>
+    <div class="setrow"><b>اهتزاز الجوال عند المكافأة</b><button class="btn ghost small" id="vibToggle" aria-pressed="true">تشغيل</button></div>
+    <div class="setrow"><b>المؤثرات الصوتية</b><button class="btn ghost small" id="sndToggle" aria-pressed="true">تشغيل</button></div>
+    <div class="actions"><button class="btn" id="a11yClose">✔ تم</button></div>
+  </div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<script src="app-1.js"></script>
+  <script src="../../icons.js"></script>
+  <script src="../../js/pack-gate.js"></script>
+</body>
+</html>

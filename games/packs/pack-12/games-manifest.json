@@ -1,0 +1,62 @@
+[
+  {
+    "id": "slingshot",
+    "title": "قاذفة المقلاع",
+    "file": "games/slingshot.html"
+  },
+  {
+    "id": "garden-defense",
+    "title": "دفاع الحديقة",
+    "file": "games/garden-defense.html"
+  },
+  {
+    "id": "candy-rope",
+    "title": "الحلوى والحبل",
+    "file": "games/candy-rope.html"
+  },
+  {
+    "id": "fruit-slice",
+    "title": "تقطيع الفاكهة",
+    "file": "games/fruit-slice.html"
+  },
+  {
+    "id": "flow-connect",
+    "title": "توصيل المسارات",
+    "file": "games/flow-connect.html"
+  },
+  {
+    "id": "vertical-jumper",
+    "title": "القافز العمودي",
+    "file": "games/vertical-jumper.html"
+  },
+  {
+    "id": "traffic-rider",
+    "title": "سائق المرور",
+    "file": "games/traffic-rider.html"
+  },
+  {
+    "id": "galaxy-defense",
+    "title": "دفاع المجرة",
+    "file": "games/galaxy-defense.html"
+  },
+  {
+    "id": "flip-diving",
+    "title": "الغوص البهلواني",
+    "file": "games/flip-diving.html"
+  },
+  {
+    "id": "unit-arena",
+    "title": "ساحة الوحدات",
+    "file": "games/unit-arena.html"
+  },
+  {
+    "id": "star-catcher",
+    "title": "صائد النجوم",
+    "file": "games/star-catcher.html"
+  },
+  {
+    "id": "tower-balance",
+    "title": "برج التوازن",
+    "file": "games/tower-balance.html"
+  }
+]

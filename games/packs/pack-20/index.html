@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>مكتبة 20 لعبة تعليمية</title>
+<style>
+:root{
+  --bg:#eef3ff; --bg2:#dce9ff; --card:#ffffff; --ink:#17203a; --muted:#5b6a8c;
+  --line:#d5def2; --accent:#6c3df4; --accent2:#ff7a1a; --good:#12a150; --bad:#e23b3b;
+  --gold:#f5a623; --shadow:0 10px 30px rgba(30,45,100,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1026;--bg2:#141b3d;--card:#1a2148;--ink:#f2f5ff;--muted:#a9b6dd;--line:#2e3870;--shadow:0 10px 30px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 48px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 26px;color:#fff;background:linear-gradient(120deg,#3b1d9e,#6c3df4 45%,#c026d3 80%,#ff7a1a);box-shadow:var(--shadow)}
+.hero::after{content:"🏎️ ⚽ ✈️ 🥷 🚀 🐉";position:absolute;inset-inline-end:14px;bottom:6px;font-size:clamp(26px,5vw,46px);opacity:.9;letter-spacing:6px;pointer-events:none}
+.hero h1{margin:0 0 8px;font-size:clamp(30px,5.4vw,52px);line-height:1.15;font-weight:900}
+.hero p{margin:0;max-width:640px;font-size:clamp(15px,2.4vw,19px);line-height:1.7;color:#f3efff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px;margin-top:18px}
+.setup{display:grid;grid-template-columns:1.4fr 1fr auto auto;gap:12px;align-items:end}
+label.f{display:block;font-weight:800;margin-bottom:6px;font-size:15px}
+input[type=text],select,textarea{width:100%;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:11px 14px;min-height:48px}
+input[type=text]:focus,select:focus,textarea:focus{outline:3px solid rgba(108,61,244,.35);border-color:var(--accent)}
+.btn{border:0;border-radius:14px;padding:11px 20px;font-weight:900;background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(108,61,244,.35);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.orange{background:linear-gradient(120deg,#ff7a1a,#f43f5e)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.green{background:var(--good)}
+.btn.red{background:var(--bad)}
+.btn.small{min-height:40px;padding:7px 14px;font-size:14px}
+.hint{color:var(--muted);font-size:14px;line-height:1.7;margin:10px 2px 0}
+h2.sec{font-size:clamp(22px,3.6vw,32px);margin:30px 4px 6px;font-weight:900}
+p.secsub{margin:0 4px 16px;color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.gcard{position:relative;border:0;text-align:right;color:#fff;border-radius:22px;padding:18px 16px 16px;min-height:188px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s}
+.gcard:hover{transform:translateY(-4px)}
+.gcard:active{transform:scale(.98)}
+.gcard .emo{font-size:56px;line-height:1.1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.gcard .t{font-size:21px;font-weight:900}
+.gcard .d{font-size:14px;line-height:1.6;color:rgba(255,255,255,.92)}
+.gcard .play{margin-top:auto;font-weight:900;background:rgba(255,255,255,.22);align-self:flex-start;padding:5px 14px;border-radius:999px;font-size:14px}
+.gcard .num{position:absolute;top:12px;inset-inline-end:14px;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 11px;font-weight:900;font-size:14px}
+.hidden{display:none!important}
+/* ===== شاشة اللعب ===== */
+#gameScreen{max-width:1020px;margin:0 auto;padding:12px 10px 40px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:900;font-size:15px;box-shadow:var(--shadow)}
+.chip.score{color:var(--accent)}
+.chip.energy{color:var(--bad)}
+.hud .spacer{flex:1}
+.stage{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:#0b1026}
+canvas#cv{display:block;width:100%;height:auto;touch-action:none}
+.segbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 2px 0}
+.segbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),#f43f5e);transition:width .2s linear}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:9px}
+.dots span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-weight:900;font-size:14px}
+.dots span.done{background:var(--good);color:#fff;border-color:var(--good)}
+.dots span.miss{background:var(--bad);color:#fff;border-color:var(--bad)}
+.dots span.now{border-color:var(--accent);color:var(--accent)}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;direction:ltr}
+.pad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px}
+.pad button,.actbtn{border:0;border-radius:16px;background:var(--card);color:var(--ink);font-size:24px;font-weight:900;box-shadow:var(--shadow);border:1px solid var(--line);min-height:58px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button:active,.actbtn:active{background:var(--accent);color:#fff}
+.actbtn{width:92px;height:92px;border-radius:50%;background:linear-gradient(140deg,#ff7a1a,#f43f5e);color:#fff;font-size:17px;line-height:1.25;padding:6px}
+.ctrlhint{text-align:center;color:var(--muted);font-size:14px;margin-top:8px;line-height:1.7}
+/* ===== بوابة السؤال ===== */
+.overlay{position:fixed;inset:0;background:rgba(8,10,32,.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:40}
+.qbox{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(620px,100%);max-height:92vh;overflow:auto;box-shadow:var(--shadow)}
+.qtag{display:inline-block;background:linear-gradient(120deg,var(--accent),#c026d3);color:#fff;font-weight:900;border-radius:999px;padding:4px 16px;font-size:14px}
+.qtext{font-size:clamp(20px,3.4vw,27px);font-weight:900;line-height:1.6;margin:14px 0 16px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.choice{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;font-size:18px;font-weight:800;text-align:right;line-height:1.5;min-height:58px}
+.choice:hover{border-color:var(--accent)}
+.choice.right{background:#dcf7e7;border-color:var(--good);color:#0b6b34}
+.choice.wrong{background:#ffe1e1;border-color:var(--bad);color:#9c1c1c}
+.choice:disabled{cursor:default;opacity:.95}
+.feedback{margin-top:15px;border-radius:16px;padding:14px 16px;line-height:1.8;font-size:16px}
+.feedback.ok{background:#dcf7e7;color:#0b6b34}
+.feedback.no{background:#ffe1e1;color:#9c1c1c}
+.feedback b{font-size:19px}
+/* ===== النتيجة والمعلم ===== */
+.finishcard{text-align:center;padding:30px 20px}
+.finishcard .big{font-size:74px;line-height:1.1}
+.finishcard h2{margin:6px 0;font-size:clamp(26px,4.5vw,38px);font-weight:900}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 20px;min-width:118px}
+.stat .v{font-size:27px;font-weight:900;color:var(--accent)}
+.stat .k{color:var(--muted);font-size:14px;font-weight:700}
+.stars{font-size:38px;letter-spacing:4px;color:var(--gold)}
+.rowbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.scormok{display:inline-block;margin-top:12px;background:#dcf7e7;color:#0b6b34;font-weight:900;border-radius:999px;padding:6px 18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--muted);font-size:14px}
+.tablewrap{overflow-x:auto}
+.qlist{display:grid;gap:10px;margin-top:14px}
+.qitem{border:1px solid var(--line);border-radius:16px;padding:13px 15px;background:var(--bg)}
+.qitem .qt{font-weight:900;line-height:1.6}
+.qitem .qm{color:var(--muted);font-size:14px;line-height:1.8}
+.qitem .qa{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formgrid .full{grid-column:1/-1}
+textarea{min-height:130px;line-height:1.8;resize:vertical}
+.errbox{background:#ffe1e1;color:#9c1c1c;border-radius:14px;padding:12px 16px;line-height:1.9;margin-top:12px;font-weight:700}
+.okbox{background:#dcf7e7;color:#0b6b34;border-radius:14px;padding:12px 16px;line-height:1.9;margin-top:12px;font-weight:700}
+.radioRow{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;font-weight:800}
+.radioRow label{display:flex;gap:7px;align-items:center;min-height:44px;cursor:pointer}
+.radioRow input{width:20px;height:20px}
+code.fmt{display:block;background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:13px 16px;line-height:1.9;white-space:pre-wrap;font-family:inherit;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(8,10,32,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .box{background:var(--card);border-radius:22px;padding:24px;width:min(460px,100%);box-shadow:var(--shadow);line-height:1.8}
+.modal h3{margin:0 0 8px;font-size:21px}
+#toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#17203a;color:#fff;font-weight:800;border-radius:999px;padding:12px 24px;z-index:60;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
+#toast.show{opacity:1}
+@media (max-width:760px){
+  .setup{grid-template-columns:1fr 1fr}
+  .setup .btn{width:100%}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:12px}
+  .gcard{min-height:168px;padding:14px 13px}
+  .gcard .emo{font-size:44px}
+  .gcard .t{font-size:18px}
+  .choices{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  .pad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px)}
+  .actbtn{width:82px;height:82px}
+  .hero{padding:24px 18px 64px}
+  th,td{padding:8px 5px;font-size:14px}
+}
+body.embed .hero{display:none}
+body.embed .wrap{padding-top:10px}
+.singlecard{text-align:center;padding:34px 22px;color:#fff;border-radius:28px;box-shadow:var(--shadow)}
+.singlecard .big{font-size:92px;line-height:1.15;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.singlecard h1{margin:6px 0;font-size:clamp(30px,5vw,46px);font-weight:900}
+.singlecard p{margin:0 auto;max-width:560px;line-height:1.8;font-size:17px;color:rgba(255,255,255,.95)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ الشاشة الرئيسية ============ -->
+<main id="home" class="wrap">
+  <section class="hero">
+    <h1>مكتبة 20 لعبة تعليمية 🎮</h1>
+    <p>عشرون مغامرة مختلفة: سباق وقدم وطائرات وقتال وفضاء وكنوز… العب، وتوقّف عند بوابات الأسئلة العربية: الإجابة الصحيحة <b>+150 نقطة</b> ودفعة قوة، والخاطئة <b>−75 نقطة</b> وإبطاء!</p>
+  </section>
+
+  <section class="panel">
+    <div class="setup">
+      <div>
+        <label class="f" for="studentName">👤 اسم الطالب</label>
+        <input type="text" id="studentName" placeholder="اكتب اسمك هنا…" autocomplete="name">
+      </div>
+      <div>
+        <label class="f" for="difficulty">🎯 مستوى الأسئلة</label>
+        <select id="difficulty">
+          <option value="easy">سهل 🌱</option>
+          <option value="medium" selected>متوسط ⭐</option>
+          <option value="hard">صعب 🏆</option>
+        </select>
+      </div>
+      <button class="btn ghost" id="btnResults" type="button">🏅 سجل النتائج</button>
+      <button class="btn orange" id="btnTeacher" type="button">🧑‍🏫 وضع المعلم</button>
+    </div>
+    <p class="hint">كل لعبة فيها 6 بوابات أسئلة لغة عربية من بنك واحد مشترك. اكتب اسمك، اختر المستوى، ثم اضغط أي لعبة للبدء. التحكم بالأسهم ومسافة، أو بأزرار اللمس على الجوال.</p>
+  </section>
+
+  <h2 class="sec">اختر لعبتك</h2>
+  <p class="secsub">عشرون لعبة في ثلاثة عوالم، وكلها جاهزة للعب فورًا بأسئلة عربية تجريبية — أو بأسئلة درسك من وضع المعلم. ملف واحد يعمل بلا إنترنت بعد تحميله.</p>
+  <div id="gamesGrid"></div>
+</main>
+
+<!-- ============ شاشة بدء لعبة مفردة (?game= أو __DEFAULT_GAME) ============ -->
+<main id="singleScreen" class="wrap hidden">
+  <section class="singlecard" id="singleCard">
+    <div class="big" id="singleEmoji">🎮</div>
+    <h1 id="singleTitle"></h1>
+    <p id="singleDesc"></p>
+    <p style="margin-top:10px">6 بوابات أسئلة لغة عربية: الصحيحة <b>+150</b> ودفعة قوة، والخاطئة <b>−75</b> وإبطاء.</p>
+  </section>
+  <section class="panel">
+    <div class="setup">
+      <div>
+        <label class="f" for="singleName">👤 اسم الطالب</label>
+        <input type="text" id="singleName" placeholder="اكتب اسمك هنا…" autocomplete="name">
+      </div>
+      <div>
+        <label class="f" for="singleDifficulty">🎯 مستوى الأسئلة</label>
+        <select id="singleDifficulty">
+          <option value="easy">سهل 🌱</option>
+          <option value="medium" selected>متوسط ⭐</option>
+          <option value="hard">صعب 🏆</option>
+        </select>
+      </div>
+      <button class="btn orange" id="btnSingleStart" type="button">▶️ ابدأ اللعب</button>
+      <button class="btn ghost" id="btnSingleLibrary" type="button">🏠 مكتبة الألعاب</button>
+    </div>
+    <div class="rowbtns" style="justify-content:flex-start">
+      <button class="btn ghost small" id="btnSingleTeacher" type="button">🧑‍🏫 وضع المعلم (تعديل الأسئلة)</button>
+      <button class="btn ghost small" id="btnSingleResults" type="button">🏅 سجل النتائج</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ شاشة اللعب ============ -->
+<main id="gameScreen" class="hidden">
+  <div class="hud">
+    <span class="chip" id="hudGame">🎮</span>
+    <span class="chip" id="hudName">👤</span>
+    <span class="chip score" id="hudScore">⭐ 0</span>
+    <span class="chip energy" id="hudEnergy">❤️❤️❤️</span>
+    <span class="chip" id="hudGate">بوابة 1 من 6</span>
+    <span class="spacer"></span>
+    <button class="btn ghost small" id="btnPause" type="button">⏸️ إيقاف</button>
+    <button class="btn ghost small" id="btnExit" type="button">🏠 خروج</button>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="cv" width="960" height="540"></canvas>
+    <div class="overlay hidden" id="qOverlay">
+      <div class="qbox" role="dialog" aria-label="سؤال">
+        <span class="qtag" id="qTag">🚪 بوابة السؤال</span>
+        <div class="qtext" id="qText"></div>
+        <div class="choices" id="qChoices"></div>
+        <div class="feedback hidden" id="qFeedback"></div>
+        <div class="rowbtns hidden" id="qContinueWrap">
+          <button class="btn orange" id="btnContinue" type="button">تابع اللعب ▶️</button>
+        </div>
+      </div>
+    </div>
+    <div class="overlay hidden" id="pauseOverlay">
+      <div class="qbox" style="text-align:center">
+        <div style="font-size:56px">⏸️</div>
+        <h3 style="margin:8px 0;font-size:24px">اللعبة متوقفة مؤقتًا</h3>
+        <div class="rowbtns">
+          <button class="btn" id="btnResume" type="button">▶️ استئناف</button>
+          <button class="btn ghost" id="btnQuit2" type="button">🏠 الخروج للمكتبة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="segbar"><i id="segFill"></i></div>
+  <div class="dots" id="gateDots"></div>
+  <div class="controls">
+    <div class="pad" id="pad">
+      <span></span><button type="button" data-k="up" aria-label="أعلى">⬆️</button><span></span>
+      <button type="button" data-k="left" aria-label="يسار">⬅️</button>
+      <button type="button" data-k="down" aria-label="أسفل">⬇️</button>
+      <button type="button" data-k="right" aria-label="يمين">➡️</button>
+    </div>
+    <button class="actbtn" id="btnAction" type="button">⚡<br>حركة</button>
+  </div>
+  <p class="ctrlhint" id="ctrlHint"></p>
+</main>
+
+<!-- ============ شاشة النتيجة ============ -->
+<main id="finishScreen" class="wrap hidden">
+  <section class="panel finishcard">
+    <div class="big" id="finEmoji">🏆</div>
+    <h2 id="finTitle">أحسنت!</h2>
+    <div class="stars" id="finStars">★★★</div>
+    <p class="hint" id="finSub" style="font-size:17px"></p>
+    <div class="stats">
+      <div class="stat"><div class="v" id="finScore">0</div><div class="k">النقاط</div></div>
+      <div class="stat"><div class="v" id="finCorrect">0/6</div><div class="k">إجابات صحيحة</div></div>
+      <div class="stat"><div class="v" id="finWrong">0</div><div class="k">إجابات خاطئة</div></div>
+      <div class="stat"><div class="v" id="finTime">0:00</div><div class="k">الزمن</div></div>
+    </div>
+    <div id="scormNote"></div>
+    <div class="rowbtns">
+      <button class="btn orange" id="btnDownloadCard" type="button">🖼️ تنزيل بطاقة نتيجتي</button>
+      <button class="btn green hidden" id="btnShareCard" type="button">📤 مشاركة البطاقة</button>
+      <button class="btn" id="btnPlayAgain" type="button">🔁 العب مرة أخرى</button>
+      <button class="btn ghost" id="btnHome2" type="button">🏠 مكتبة الألعاب</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ سجل النتائج ============ -->
+<main id="resultsScreen" class="wrap hidden">
+  <section class="panel">
+    <h2 style="margin:0 0 6px;font-size:26px">🏅 سجل نتائج الطلاب</h2>
+    <p class="hint">كل جولة منتهية تُسجَّل هنا وتبقى محفوظة على هذا الجهاز بعد إغلاق اللعبة.</p>
+    <div class="tablewrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th>الطالب</th><th>اللعبة</th><th>النقاط</th><th>صحيح</th><th>خطأ</th><th>المستوى</th><th>الزمن</th><th>التاريخ</th></tr></thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+      <p class="hint hidden" id="resultsEmpty">لا توجد نتائج بعد — العب أول جولة لتظهر نتيجتك هنا.</p>
+    </div>
+    <div class="rowbtns" style="justify-content:flex-start">
+      <button class="btn ghost" id="btnBackHome1" type="button">🏠 عودة للمكتبة</button>
+      <button class="btn red" id="btnClearResults" type="button">🗑️ مسح السجل</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ وضع المعلم ============ -->
+<main id="teacherScreen" class="wrap hidden">
+  <section class="panel">
+    <h2 style="margin:0 0 6px;font-size:26px">🧑‍🏫 وضع المعلم — بنك الأسئلة المشترك</h2>
+    <p class="hint">بنك واحد يخدم الألعاب العشرين كلها. أي تعديل هنا ينعكس فورًا على جميع الألعاب، ويبقى محفوظًا على هذا الجهاز بعد الإغلاق. عدد الأسئلة الحالي: <b id="qCount">0</b></p>
+    <div class="rowbtns" style="justify-content:flex-start">
+      <button class="btn ghost" id="btnBackHome2" type="button">🏠 عودة للمكتبة</button>
+      <button class="btn" id="btnNewQ" type="button">➕ سؤال جديد</button>
+      <button class="btn ghost" id="btnResetBank" type="button">↩️ استعادة الأسئلة الافتراضية</button>
+    </div>
+    <div class="qlist" id="qList"></div>
+  </section>
+
+  <section class="panel hidden" id="qFormPanel">
+    <h3 style="margin:0 0 14px;font-size:21px" id="qFormTitle">➕ سؤال جديد</h3>
+    <div class="formgrid">
+      <div class="full"><label class="f" for="fQ">نص السؤال</label><input type="text" id="fQ" placeholder="مثال: ما مرادف كلمة «سعيد»؟"></div>
+      <div><label class="f" for="fC0">الخيار أ</label><input type="text" id="fC0"></div>
+      <div><label class="f" for="fC1">الخيار ب</label><input type="text" id="fC1"></div>
+      <div><label class="f" for="fC2">الخيار ج</label><input type="text" id="fC2"></div>
+      <div><label class="f" for="fC3">الخيار د</label><input type="text" id="fC3"></div>
+      <div><label class="f" for="fAns">الإجابة الصحيحة</label>
+        <select id="fAns"><option value="0">أ</option><option value="1">ب</option><option value="2">ج</option><option value="3">د</option></select></div>
+      <div><label class="f" for="fLevel">المستوى</label>
+        <select id="fLevel"><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></div>
+      <div class="full"><label class="f" for="fExp">شرح قصير يظهر بعد الإجابة (اختياري)</label><input type="text" id="fExp" placeholder="مثال: «مسرور» بمعنى سعيد."></div>
+    </div>
+    <div id="qFormMsg"></div>
+    <div class="rowbtns" style="justify-content:flex-start">
+      <button class="btn green" id="btnSaveQ" type="button">💾 حفظ السؤال</button>
+      <button class="btn ghost" id="btnCancelQ" type="button">إلغاء</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3 style="margin:0 0 8px;font-size:21px">📥 إدراج جماعي للأسئلة</h3>
+    <p class="hint">الصق أسئلة كثيرة دفعة واحدة بهذا التنسيق، وافصل بين كل سؤال وآخر بسطر فيه <b>---</b> :</p>
+    <code class="fmt">س: ما مرادف كلمة «سعيد»؟
+أ) حزين
+ب) مسرور
+ج) غاضب
+د) متعب
+الإجابة: ب
+شرح: «مسرور» بمعنى سعيد.
+مستوى: سهل
+---</code>
+    <div class="rowbtns" style="justify-content:flex-start">
+      <button class="btn orange" id="btnCopyPrompt" type="button">🤖 نسخ برومبت جاهز لأي ذكاء اصطناعي</button>
+    </div>
+    <p class="hint">انسخ البرومبت وأعطه لأي مساعد ذكاء اصطناعي مع الدرس أو الموضوع، ثم الصق نتيجته هنا.</p>
+    <div class="rowbtns" style="justify-content:flex-start">
+      <label class="btn ghost" for="importFile" style="display:inline-flex;align-items:center;min-height:44px">📂 استيراد من ملف نصي (.txt)</label>
+      <input type="file" id="importFile" accept=".txt,.md,text/plain" class="hidden">
+    </div>
+    <p class="hint">اختر ملفًا نصيًا فيه الأسئلة بنفس التنسيق، وسيُقرأ محتواه هنا لتختار الإضافة أو الاستبدال قبل الإدراج.</p>
+    <label class="f" for="importText" style="margin-top:14px">نص الأسئلة للإدراج</label>
+    <textarea id="importText" placeholder="الصق الأسئلة هنا بالتنسيق الموضح أعلاه، أو استوردها من ملف…"></textarea>
+    <div class="radioRow">
+      <label><input type="radio" name="importMode" value="add" checked> إضافة إلى الأسئلة الحالية</label>
+      <label><input type="radio" name="importMode" value="replace"> استبدال كل الأسئلة الحالية</label>
+    </div>
+    <button class="btn" id="btnImport" type="button">📥 إدراج الأسئلة</button>
+    <div id="importMsg"></div>
+  </section>
+
+  <section class="panel">
+    <h3 style="margin:0 0 8px;font-size:21px">👁️ معاينة فورية بأسئلتك</h3>
+    <p class="hint">بعد إدخال أسئلتك أو إدراجها، جرّب أي لعبة بها مباشرة هنا قبل أن يلعبها الطلاب أو قبل تنزيل النسخة — الأسئلة محفوظة تلقائيًا في البنك المشترك.</p>
+    <div class="setup" style="grid-template-columns:1fr auto">
+      <div>
+        <label class="f" for="previewGame">اختر لعبة للمعاينة</label>
+        <select id="previewGame"></select>
+      </div>
+      <button class="btn orange" id="btnPreview" type="button">▶️ جرّب الآن بأسئلتي</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3 style="margin:0 0 8px;font-size:21px">📤 نسخ / تصدير الأسئلة الحالية</h3>
+    <p class="hint">انسخ هذا النص للاحتفاظ بنسخة احتياطية أو لنقله إلى جهاز آخر، ويمكن لصقه في الإدراج الجماعي لاحقًا.</p>
+    <textarea id="exportText" readonly></textarea>
+    <div class="rowbtns" style="justify-content:flex-start">
+      <button class="btn green" id="btnCopyExport" type="button">📋 نسخ الأسئلة</button>
+      <button class="btn ghost" id="btnRefreshExport" type="button">🔄 تحديث النص</button>
+    </div>
+  </section>
+</main>
+
+<div class="modal hidden" id="confirmModal">
+  <div class="box">
+    <h3 id="confirmTitle">تأكيد</h3>
+    <p id="confirmText"></p>
+    <div class="rowbtns" style="justify-content:flex-start">
+      <button class="btn red" id="btnConfirmYes" type="button">نعم، تابع</button>
+      <button class="btn ghost" id="btnConfirmNo" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="barq-bridge.js"></script><script src="app-1.js"></script>
+<script src="app-2.js"></script>
+<script src="app-3.js"></script>
+<script src="app-4.js"></script>
+<script src="app-5.js"></script>
+  <script src="../../js/pack-gate.js"></script>
+</body>
+</html>

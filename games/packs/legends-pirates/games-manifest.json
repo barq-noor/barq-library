@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sindbad",
+    "title": "سندباد والبحار السبعة",
+    "file": "games/sindbad.html"
+  },
+  {
+    "id": "treasure-island",
+    "title": "جزيرة الكنز وخريطة القراصنة",
+    "file": "games/treasure-island.html"
+  },
+  {
+    "id": "ghost-ship",
+    "title": "سفينة الأشباح",
+    "file": "games/ghost-ship.html"
+  },
+  {
+    "id": "golden-city",
+    "title": "مدينة الذهب المفقودة",
+    "file": "games/golden-city.html"
+  },
+  {
+    "id": "pharaoh-tomb",
+    "title": "مقبرة الفراعنة والألغاز",
+    "file": "games/pharaoh-tomb.html"
+  },
+  {
+    "id": "atlantis",
+    "title": "أطلانتس الغارقة",
+    "file": "games/atlantis.html"
+  },
+  {
+    "id": "castle-dragon",
+    "title": "فرسان القلعة والتنين",
+    "file": "games/castle-dragon.html"
+  },
+  {
+    "id": "magic-lamp",
+    "title": "مصباح الأمنيات",
+    "file": "games/magic-lamp.html"
+  },
+  {
+    "id": "compass",
+    "title": "بوصلة الكنز والجزر",
+    "file": "games/compass.html"
+  },
+  {
+    "id": "sea-monster",
+    "title": "وحش البحر العملاق",
+    "file": "games/sea-monster.html"
+  },
+  {
+    "id": "ali-baba-cave",
+    "title": "كهف علي بابا والألغاز",
+    "file": "games/ali-baba-cave.html"
+  },
+  {
+    "id": "phoenix",
+    "title": "أسطورة العنقاء والجبال",
+    "file": "games/phoenix.html"
+  }
+]
